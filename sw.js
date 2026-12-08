@@ -1,8 +1,8 @@
-/* GSA · Gestión de Stock Asistida — service worker (v2.3.0)
+/* GSA · Gestión de Stock Asistida — service worker (v2.5.1)
    - Funciona sin Internet: guarda la app en caché y la sirve aunque no haya red.
    - Avisos en la barra del teléfono (sincronización periódica de Chrome con la app instalada):
      lee el resumen que deja la app en IndexedDB (ControlStockDB → meta → notifEstado) y avisa como mucho una vez por día y tema. */
-const VER = 'gsa-2.3.0', CACHE = VER;
+const VER = 'gsa-2.5.1', CACHE = VER;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/badge-96.png', './icons/apple-touch-icon.png'];
 
 /* cache: 'reload' = siempre del servidor (si no, el navegador puede entregar la versión anterior que tenía guardada) */
