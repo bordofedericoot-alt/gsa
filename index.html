@@ -522,7 +522,7 @@ Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/L
 /* =====================================================================
    CONTROL DE STOCK — módulo núcleo
    ===================================================================== */
-const APP_VERSION = '2.5.1'; /* 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
+const APP_VERSION = '2.6.0'; /* 2.6.0: los dos informes piden la clave del administrador; «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
 const APP_NAME = 'GSA · Gestión de Stock Asistida';
 const GSA_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/><rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/><rect x="100" y="226" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><rect x="100" y="392" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><text x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></svg>';
 const BACKUP_FORMAT = 7; /* 7 (2.4.0) = en ITEMS: ítem crítico, lote mínimo y múltiplo de compra, y columnas calculadas del modelo de reposición. Los formatos 1 a 6 siguen importándose.
@@ -656,6 +656,14 @@ const V = {
     if (s === '') return null;
     if (!/^\d{1,7}([.,]\d{1,2})?$/.test(s)) throw new UserError('El consumo mensual aproximado debe ser un número (por ejemplo 40 o 12,5), o quedar vacío.');
     return Math.round(parseFloat(s.replace(',', '.')) * 100) / 100;
+  },
+  /* Valor de la unidad en AR$ (opcional): acepta 1234,56 · 1.234,56 · 1234.56 · $ 1.234 */
+  valor(v) {
+    if (v == null) return null; if (typeof v === 'number') { if (!isFinite(v) || v < 0 || v > 1e12) throw new UserError('El valor de la unidad debe ser un número mayor o igual a 0.'); return Math.round(v * 100) / 100; }
+    let t = String(v).trim().replace(/^ar\$|^\$|\s/gi, '').replace(/^\$/, ''); if (t === '') return null;
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, ''); else t = t.replace(',', '.');
+    if (!/^\d{1,12}(\.\d+)?$/.test(t)) throw new UserError('El valor de la unidad debe ser un número en pesos (por ejemplo 1250 o 1.250,50), o quedar vacío.');
+    return Math.round(parseFloat(t) * 100) / 100;
   },
   /* Entero opcional (vacío = null) entre lo y hi */
   enteroOpt(v, label, lo, hi) {
@@ -896,7 +904,7 @@ const Repo = {
   },
 
   /* Ítems */
-  async createItem(gid, { descripcion, codigo, posicion, proveedor, esperada, frecuencia, consumo, critico, loteMin, multiplo }) {
+  async createItem(gid, { descripcion, codigo, posicion, proveedor, esperada, frecuencia, consumo, critico, loteMin, multiplo, valorUnit }) {
     Lock.free();
     if (!Repo.group(gid)) throw new UserError('El grupo ya no existe.');
     const now = U.localISO(), esp0 = V.entero(esperada, 'El punto de pedido (PP)', 'o'), iid = U.uid('I'), cm = V.consumo(consumo);
@@ -911,6 +919,7 @@ const Repo = {
       frecuenciaDias: V.frecuencia(frecuencia == null ? FREQ_DEFAULT : frecuencia),
       consumoBase: cm == null ? null : { mes: cm, at: now }, /* consumo mensual aproximado que dio el usuario (punto de partida; ver Consumo) */
       critico: critico === true, loteMin: V.enteroOpt(loteMin, 'El lote mínimo de compra', 1, 999999), multiplo: V.enteroOpt(multiplo, 'El múltiplo de compra', 1, 999999), /* modelo de reposición (2.4) */
+      valorUnit: V.valor(valorUnit), /* 2.6: valor de la unidad en AR$ (para «Valorizar pañol») */
       real: null, ultimoControl: null, venceEl: null, pedir: null,
       creadoEn: now, modificadoEn: now,
       orden: S.items.reduce((m, x) => Math.max(m, x.orden || 0), 0) + 1
@@ -921,8 +930,9 @@ const Repo = {
   },
   /* Editar NO toca el historial: cada registro conserva su instantánea */
   /* consumo: undefined = no se tocó · '' = se borró · número = nuevo punto de partida desde hoy. freqNo: recomendación de frecuencia que el usuario no tomó */
-  async updateItem(id, { descripcion, codigo, posicion, proveedor, esperada, frecuencia, consumo, freqNo, critico, loteMin, multiplo }) {
+  async updateItem(id, { descripcion, codigo, posicion, proveedor, esperada, frecuencia, consumo, freqNo, critico, loteMin, multiplo, valorUnit }) {
     Lock.free();
+    const vu = valorUnit === undefined ? undefined : V.valor(valorUnit);
     const lm = loteMin === undefined ? undefined : V.enteroOpt(loteMin, 'El lote mínimo de compra', 1, 999999), mu = multiplo === undefined ? undefined : V.enteroOpt(multiplo, 'El múltiplo de compra', 1, 999999);
     const d = V.nombre(descripcion, 'La descripción'), c = V.texto(codigo, 60), p = V.texto(posicion, 120), e = V.entero(esperada, 'El punto de pedido (PP)', 'o'), pv = V.texto(proveedor, 80);
     const fr = frecuencia == null ? null : V.frecuencia(frecuencia), cm = consumo === undefined ? undefined : V.consumo(consumo);
@@ -947,6 +957,7 @@ const Repo = {
         if (critico !== undefined) it.critico = critico === true;
         if (lm !== undefined) it.loteMin = lm;
         if (mu !== undefined) it.multiplo = mu;
+        if (vu !== undefined) it.valorUnit = vu;
         if (espAntes !== eF) it.ppHist = (Array.isArray(it.ppHist) ? it.ppHist : []).concat([{ id: U.uid('PP'), at: nowM, antes: espAntes, nuevo: eF, origen: 'manual' }]); /* P.P. inteligente: queda registrado el cambio manual */
         /* Si cambia la frecuencia y hay un control vigente, el vencimiento se recalcula desde ese control */
         if (nf !== antes && it.real != null && it.ultimoControl) it.venceEl = U.addDays(it.ultimoControl.slice(0, 10), nf);
@@ -2928,9 +2939,9 @@ const Exporter = {
       name: 'ITEMS',
       header: ['ID ítem', 'ID grupo', 'Grupo', 'Descripción', 'Código', 'Posición', 'Proveedor', 'Punto de pedido (PP)', 'Frecuencia de control (días)', 'Cantidad real vigente', 'Último control', 'Próximo vencimiento', 'Estado', 'Orden', 'Fecha de creación (ISO)', 'Último control (ISO)', 'Próximo vencimiento (ISO)', 'Pedir cantidad faltante', 'Pedir desde (ISO)', 'Pedido realizado el (ISO)', 'Pedido saldo pendiente', 'Consumo mensual (calculado)', 'Cantidad esperada hoy (calculado)', 'Duración estimada en días (calculado)', 'Ingresos detectados (calculado)', 'P.P. inicial', 'Origen del P.P. inicial', 'Última modificación del P.P.', 'Última modificación del P.P. (ISO)', 'Plazo de reposición (días)', 'Días de seguridad', 'Plazos de reposición observados (días)', 'P.P. recomendado (calculado)', 'Estado P.P. inteligente (calculado)', 'qrId', 'qrData', 'Pedido cantidad total', 'Última entrega parcial (ISO)', 'Cantidad a pedir sugerida', 'Cantidad a pedir modificada', 'Frecuencia automática', 'Modificado (ISO)',
         'Consumo mensual aproximado (cargado)', 'Consumo aproximado cargado el (ISO)', 'Frecuencia recomendada (calculado)', 'Frecuencia recomendada descartada', 'Descartada el (ISO)',
-        'Ítem crítico', 'Lote mínimo de compra', 'Múltiplo de compra', 'Último pedido agregado (ISO)', 'Punto de pedido hoy (calculado)', 'Stock objetivo (calculado)', 'Consumo diario actual (calculado)', 'Tendencia mensual del consumo (calculado)', 'Cantidad a pedir hoy (calculado)', 'Pedido aplazado hasta (ISO)', 'Consumo cargado: peso (días)', 'Frecuencia cargada a mano (días)', 'Frecuencia cargada a mano el (ISO)', 'Plazos observados antes del plazo cargado (días)', 'Marcas de cambio (JSON)'],
-      types: ['txt', 'txt', 's', 's', 'txt', 's', 's', 'n', 'n', 'n', 'dt', 'd', 's', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'n', 'n', 'n', 'n', 'n', 'n', 's', 'dt', 'txt', 'n', 'n', 'txt', 'n', 's', 'txt', 'txt', 'n', 'txt', 'n', 's', 's', 'txt', 'n', 'txt', 'n', 'n', 'txt', 's', 'n', 'n', 'txt', 'n', 'n', 'n', 'n', 'n', 'txt', 'n', 'n', 'txt', 'txt', 'txt'],
-      widths: [26, 26, 22, 38, 16, 26, 22, 12, 12, 12, 20, 14, 12, 8, 26, 26, 14, 12, 26, 26, 12, 12, 12, 12, 12, 12, 22, 20, 26, 12, 12, 22, 14, 14, 30, 64, 12, 26, 12, 12, 12, 26, 14, 26, 14, 14, 26, 10, 12, 12, 26, 14, 14, 14, 14, 14, 26, 12, 12, 26, 22, 30],
+        'Ítem crítico', 'Lote mínimo de compra', 'Múltiplo de compra', 'Último pedido agregado (ISO)', 'Punto de pedido hoy (calculado)', 'Stock objetivo (calculado)', 'Consumo diario actual (calculado)', 'Tendencia mensual del consumo (calculado)', 'Cantidad a pedir hoy (calculado)', 'Pedido aplazado hasta (ISO)', 'Consumo cargado: peso (días)', 'Frecuencia cargada a mano (días)', 'Frecuencia cargada a mano el (ISO)', 'Plazos observados antes del plazo cargado (días)', 'Marcas de cambio (JSON)', 'Valor de la unidad (AR$)'],
+      types: ['txt', 'txt', 's', 's', 'txt', 's', 's', 'n', 'n', 'n', 'dt', 'd', 's', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'n', 'n', 'n', 'n', 'n', 'n', 's', 'dt', 'txt', 'n', 'n', 'txt', 'n', 's', 'txt', 'txt', 'n', 'txt', 'n', 's', 's', 'txt', 'n', 'txt', 'n', 'n', 'txt', 's', 'n', 'n', 'txt', 'n', 'n', 'n', 'n', 'n', 'txt', 'n', 'n', 'txt', 'txt', 'txt', 'n'],
+      widths: [26, 26, 22, 38, 16, 26, 22, 12, 12, 12, 20, 14, 12, 8, 26, 26, 14, 12, 26, 26, 12, 12, 12, 12, 12, 12, 22, 20, 26, 12, 12, 22, 14, 14, 30, 64, 12, 26, 12, 12, 12, 26, 14, 26, 14, 14, 26, 10, 12, 12, 26, 14, 14, 14, 14, 14, 26, 12, 12, 26, 22, 30, 16],
       rows: items.map(i => [i.id, i.grupoId, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', i.posicion || '', i.proveedor || '',
         i.esperada, freqOf(i), i.real, i.ultimoControl, i.venceEl, Status.label[Status.of(i, today)], i.orden || 0, i.creadoEn, i.ultimoControl, i.venceEl].concat(Analytics.cols(i), Smart.cols(i), [i.qrId || null, i.qrData || null,
           i.pedidoTotal > 0 ? i.pedidoTotal : null, i.pedidoParcialEn || null, i.pedir && i.pedir.sugerido != null ? i.pedir.sugerido : null, i.pedir && i.pedir.manual ? 'Sí' : null, i.freqAuto ? 'Sí' : null, i.modificadoEn || null].concat((() => {
@@ -2941,7 +2952,7 @@ const Exporter = {
             i.critico ? 'Sí' : null, Number.isInteger(i.loteMin) ? i.loteMin : null, Number.isInteger(i.multiplo) ? i.multiplo : null, i.pedidoUltEn || null,
             m ? m.s : null, m ? m.S : null, m ? r2(m.mu) : null, m && m.gMes != null ? r2(m.gMes * 100) : null, m && m.pedir ? m.q : null,
             i.aplazadoHasta || null, b && b.w > 0 ? b.w : null, i.freqUser && freqOk(i.freqUser.f) ? i.freqUser.f : null, i.freqUser && freqOk(i.freqUser.f) ? i.freqUser.at : null,
-            Array.isArray(i.plazosObsAnt) && i.plazosObsAnt.length ? i.plazosObsAnt.join(', ') : null, i._ts && Object.keys(i._ts).length ? JSON.stringify(i._ts) : null];
+            Array.isArray(i.plazosObsAnt) && i.plazosObsAnt.length ? i.plazosObsAnt.join(', ') : null, i._ts && Object.keys(i._ts).length ? JSON.stringify(i._ts) : null, typeof i.valorUnit === 'number' ? i.valorUnit : null];
         })())))
     };
     /* INGRESOS: recepciones de mercadería (desde 1.9.0), separadas de los conteos */
@@ -3187,6 +3198,8 @@ const Importer = {
       /* Modelo de reposición (formato 7; opcionales) */
       const lmi = Importer.int(rec.get('Lote mínimo de compra')), mlt = Importer.int(rec.get('Múltiplo de compra')), pult = Importer.dateOf(rec, 'Último pedido agregado (ISO)', 'Último pedido agregado');
       const critico = U.norm(Importer.str(rec.get('Ítem crítico'))) === 'si' || undefined;
+      /* 2.6: valor de la unidad (opcional: las copias de la 2.5.x no lo traen) */
+      let valorUnit = null; { const vv = rec.get('Valor de la unidad (AR$)'); if (vv != null && String(vv).trim() !== '') { try { valorUnit = V.valor(vv); } catch (_) { warn(`ITEMS fila ${rec.row}: el valor de la unidad no es un número; se dejó vacío.`); } } }
       if (rl.bad) return err('ITEMS', rec.row, 'La cantidad real vigente debe ser un entero mayor o igual a 0 (o vacía).');
       let ultimo = Importer.dateOf(rec, 'Último control (ISO)', 'Último control');
       let vence = Importer.dateOf(rec, 'Próximo vencimiento (ISO)', 'Próximo vencimiento'); vence = vence ? vence.slice(0, 10) : null;
@@ -3222,7 +3235,7 @@ const Importer = {
         creadoEn: Importer.str(rec.get('Fecha de creación (ISO)')) ? (U.parseDateAny(Importer.str(rec.get('Fecha de creación (ISO)'))) || now) : ((curI.get(id) || {}).creadoEn || now),
         modificadoEn: Importer.dateOf(rec, 'Modificado (ISO)', 'Modificado') || now, orden: o.ok ? o.n : items.length + 1,
         freqAuto: U.norm(Importer.str(rec.get('Frecuencia automática'))) === 'si' || undefined, salidas: [], pedLog: [], consumoBase, freqNo, freqUser, plazosObsAnt: poa.length ? poa : undefined, _ts,
-        critico, loteMin: lmi.ok && lmi.n >= 1 ? lmi.n : null, multiplo: mlt.ok && mlt.n >= 1 ? mlt.n : null, pedidoUltEn: pult || null,
+        critico, loteMin: lmi.ok && lmi.n >= 1 ? lmi.n : null, multiplo: mlt.ok && mlt.n >= 1 ? mlt.n : null, valorUnit, pedidoUltEn: pult || null,
         pedir: hasP ? (pf.ok && pf.n > 0 ? Object.assign({ faltan: pf.n, desde: pd || ultimo || now }, pman && psug.ok ? { manual: true, sugerido: psug.n } : {}) : null) : undefined, pedidoEn: pe || null, pedidoFaltan: pq.ok ? pq.n : null,
         pedidoTotal: pe && ptot.ok && ptot.n > 0 ? ptot.n : (pe && pq.ok ? pq.n : null), pedidoParcialEn: pe && pq.ok && pq.n > 0 && ppar ? ppar : null, ingresos: [],
         aplazadoHasta: (() => { const a = Importer.str(rec.get('Pedido aplazado hasta (ISO)')); const v = a ? U.parseDateAny(a) : null; return v || undefined; })()
@@ -4625,6 +4638,9 @@ function viewOptions() {
       ${seg('Al confirmar un control escaneado', 'ronda', [['si', 'Escanear el siguiente'], ['no', 'Terminar']], S.prefs.ronda ? 'si' : 'no')}
       <p class="hint left">«Escanear el siguiente»: después de cada confirmación aparece la meta siguiente («Buscá este ítem») y desde ahí se abre la cámara. Al terminar la ronda se muestra un resumen. «Terminar»: se registra y se vuelve a la pantalla.</p>
       ${row('qrpdf', ICON.qr, 'Imprimir etiquetas QR (PDF A4)', '6, 12 o 24 etiquetas por hoja con líneas de corte, de todo el inventario o de un grupo')}</section>
+    <section class="ocard"><h2>Informes</h2>
+      ${row('informe', ICON.down, 'Descargar informe', 'Con clave del administrador · PDF del mes que elijas: índice navegable y una hoja por ítem con gráfico de consumos, ingresos y punto de pedido')}
+      ${row('valorizar', ICON.box, 'Valorizar pañol', (() => { const n = S.items.filter(i => typeof i.valorUnit === 'number').length; return `Con clave del administrador · Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total · ${n} de ${S.items.length} ítems con valor de la unidad cargado`; })())}</section>
     <section class="ocard"><h2>Pedidos</h2>
       ${row('aviso-saldo', ICON.clock, 'Aviso de saldos pendientes', `Cuando un pedido llega incompleto, cada ${Prefs.nAviso(S.prefs.avisoSaldo)} días aparece un aviso para consultar al administrador · toca para cambiarlo`)}
       ${row('admin-key', ICON.shield, 'Clave del administrador', AdminKey.v ? `Clave propia desde ${U.fmtDate(AdminKey.v.at)} · toca para cambiarla` : 'Se usa la clave de fábrica · toca para poner una propia')}</section>
@@ -4742,6 +4758,7 @@ function openItemForm(gid, it) {
     <label class="chk"><input type="checkbox" name="critico"${it && it.critico ? ' checked' : ''}> Ítem crítico (más seguridad: nivel de servicio ${String(Math.round(PPCfg.v.servicioCrit * 1000) / 10).replace('.', ',')} %)</label>
     <div class="frw2"><label class="fld">Lote mínimo de compra <span class="opt">(opcional)</span><input name="loteMin" inputmode="numeric" pattern="[0-9]*" data-digits maxlength="6" value="${it && it.loteMin ? it.loteMin : ''}" placeholder="—"></label>
     <label class="fld">Se compra de a (múltiplo) <span class="opt">(opcional)</span><input name="multiplo" inputmode="numeric" pattern="[0-9]*" data-digits maxlength="6" value="${it && it.multiplo ? it.multiplo : ''}" placeholder="1"></label></div>
+    <label class="fld">Valor de la unidad (AR$) <span class="opt">(opcional, para valorizar el pañol)</span><input name="valorUnit" inputmode="decimal" maxlength="18" value="${it && typeof it.valorUnit === 'number' ? String(it.valorUnit).replace('.', ',') : ''}" placeholder="Ej.: 1250,50"></label>
     <label class="fld">Repetir el control cada (días)<span class="frw"><input name="frecuencia" inputmode="numeric" pattern="[0-9]*" data-digits maxlength="3" required value="${f0}" aria-label="Cada cuántos días se repite el control">${FREQS.map(d => `<button type="button" class="fqb${d === f0 ? ' on' : ''}" data-act="freq-quick" data-v="${d}" aria-label="Cada ${d} días">${d}</button>`).join('')}</span></label>
     ${recBox}${autoHint}
     <label class="fld">Consumo mensual aproximado (opcional)<input name="consumo" inputmode="decimal" maxlength="10" value="${ESC(c0)}" placeholder="Ej.: 40"></label>
@@ -4754,7 +4771,7 @@ function openItemForm(gid, it) {
     ev.preventDefault(); const f = ev.target, b = f.querySelector('[type=submit]'); if (b.disabled) return; b.disabled = true;
     try {
       const d = { descripcion: f.descripcion.value, codigo: f.codigo.value, posicion: f.posicion.value, proveedor: f.proveedor.value, esperada: f.esperada.value, frecuencia: f.frecuencia.value,
-        critico: f.critico.checked, loteMin: f.loteMin.value, multiplo: f.multiplo.value };
+        critico: f.critico.checked, loteMin: f.loteMin.value, multiplo: f.multiplo.value, valorUnit: f.valorUnit.value };
       const cv = String(f.consumo.value).trim(); if (!it || cv !== c0) d.consumo = cv; /* sin cambios: se conserva el punto de partida */
       const nf = parseInt(String(f.frecuencia.value).trim(), 10);
       const gu = it ? await Repo.updateItem(it.id, d) : (await Repo.createItem(gid, d), null);
@@ -4973,6 +4990,7 @@ const AddXl = {
     pp: ['pp', 'punto de pedido', 'punto de pedido pp', 'cantidad esperada', 'minimo', 'stock minimo', 'punto de reposicion'],
     freq: ['frecuencia', 'frecuencia de control', 'frecuencia de control dias', 'control cada', 'cada', 'frecuencia dias'],
     consumo: ['consumo mensual', 'consumo mensual aproximado', 'consumo mensual aproximado opcional', 'consumo por mes', 'consumo mes', 'consumo aproximado', 'consumo', 'consumo mensual aproximado cargado'],
+    valor: ['valor de la unidad', 'valor de la unidad ar', 'valor unitario', 'precio unitario', 'precio unitario ar', 'precio', 'costo unitario', 'valor'],
     cant: ['cantidad', 'stock', 'cantidad actual', 'stock actual', 'existencia', 'existencias', 'conteo', 'real', 'cantidad real', 'cantidad actual opcional', 'cantidad real vigente', 'cantidad encontrada']
   },
   esBackup(by) { return !!(by.grupos && by.items && by.historialcompleto); },
@@ -4998,7 +5016,8 @@ const AddXl = {
       const d = V.texto(Importer.str(val(row, 'descripcion')), 120);
       if (!d) { errs.push(`Fila ${r + 1}: sin descripción; se omitió.`); continue; }
       recs.push({ row: r + 1, descripcion: d, grupo: V.texto(Importer.str(val(row, 'grupo')), 60), codigo: V.texto(Importer.str(val(row, 'codigo')), 60), posicion: V.texto(Importer.str(val(row, 'posicion')), 120),
-        proveedor: V.texto(Importer.str(val(row, 'proveedor')), 80), pp: Importer.int(val(row, 'pp')), fq: Importer.int(val(row, 'freq')), cant: Importer.int(val(row, 'cant')), cm: (() => { const v = val(row, 'consumo'); if (v == null || String(v).trim() === '') return { blank: true }; try { return { ok: true, n: V.consumo(typeof v === 'number' ? String(Math.round(v * 100) / 100) : v) }; } catch (e) { return { bad: true }; } })() });
+        proveedor: V.texto(Importer.str(val(row, 'proveedor')), 80), pp: Importer.int(val(row, 'pp')), fq: Importer.int(val(row, 'freq')), cant: Importer.int(val(row, 'cant')), cm: (() => { const v = val(row, 'consumo'); if (v == null || String(v).trim() === '') return { blank: true }; try { return { ok: true, n: V.consumo(typeof v === 'number' ? String(Math.round(v * 100) / 100) : v) }; } catch (e) { return { bad: true }; } })(),
+        vu: (() => { const v = val(row, 'valor'); if (v == null || String(v).trim() === '') return null; try { return V.valor(v); } catch (e) { return undefined; } })() });
     }
     return { hoja: sh.name, cols: Object.keys(m), recs, errs };
   },
@@ -5026,6 +5045,7 @@ const AddXl = {
     });
     if (ppBlank) plan.warn.push(`${ppBlank} ${U.plural(ppBlank, 'fila no tiene', 'filas no tienen')} Punto de Pedido (PP) válido: se cargan con PP 0. Revisalos después (o dejá que el P.P. inteligente los proponga).`);
     if (fqBad) plan.warn.push(`${fqBad} ${U.plural(fqBad, 'fila tiene', 'filas tienen')} una frecuencia que no es un número entero de ${FREQ_MIN} a ${FREQ_MAX} días: se usó ${FREQ_DEFAULT} días.`);
+    { const vb = t.recs.filter(x => x.vu === undefined).length; if (vb) plan.warn.push(`${vb} ${U.plural(vb, 'fila tiene', 'filas tienen')} un valor de la unidad que no es un número: se ignoró.`); }
     if (cmBad) plan.warn.push(`${cmBad} ${U.plural(cmBad, 'fila tiene', 'filas tienen')} un consumo mensual que no es un número: se ignoró.`);
     if (cantBad) plan.warn.push(`${cantBad} ${U.plural(cantBad, 'cantidad no es válida', 'cantidades no son válidas')} (deben ser enteros ≥ 0): esos ítems quedan sin contar.`);
     return plan;
@@ -5047,7 +5067,7 @@ const AddXl = {
         const iid = U.uid('I');
         const it = { id: iid, grupoId: gid(x.gref), qrId: QRC.newId(), qrData: QRC.payload(iid), descripcion: V.nombre(x.descripcion, 'La descripción'), codigo: x.codigo, posicion: x.posicion, proveedor: x.proveedor,
           esperada: x.pp, ppInicial: x.pp, ppInicialOrigen: 'archivo', ppHist: [], plazoRep: null, diasSeg: null, plazosObs: [], frecuenciaDias: x.fq,
-          consumoBase: x.cm != null ? { mes: x.cm, at: now } : null,
+          consumoBase: x.cm != null ? { mes: x.cm, at: now } : null, valorUnit: x.vu != null ? x.vu : null,
           real: null, ultimoControl: null, venceEl: null, pedir: null, creadoEn: now, modificadoEn: now, orden: ++ordI, ingresos: [], salidas: [], pedLog: [], _gref: x.gref };
         contar(it, x.cant); delete it._gref; items.push(it);
       });
@@ -5055,6 +5075,7 @@ const AddXl = {
         const it = JSON.parse(JSON.stringify(Repo.item(x.item.id) || x.item)); let ch = false;
         ['codigo', 'posicion', 'proveedor'].forEach(k => { if (x[k] && x[k] !== it[k]) { it[k] = x[k]; ch = true; } });
         if (x.cm != null && !(it.consumoBase && it.consumoBase.mes === x.cm)) { it.consumoBase = { mes: x.cm, at: now }; ch = true; }
+        if (x.vu != null && x.vu !== it.valorUnit) { it.valorUnit = x.vu; ch = true; }
         if (x.fqOk && x.fq !== it.frecuenciaDias) { it.frecuenciaDias = x.fq; delete it.freqAuto; delete it.freqNo; it.freqUser = { f: x.fq, at: U.localISO() }; if (it.real != null && it.ultimoControl) it.venceEl = U.addDays(it.ultimoControl.slice(0, 10), x.fq); ch = true; }
         if (x.ppOk && x.pp !== it.esperada) { it.ppHist = (it.ppHist || []).concat([{ id: U.uid('PP'), at: now, antes: it.esperada, nuevo: x.pp, origen: 'manual' }]); it.esperada = x.pp; ch = true;
           if (it.real != null && it.pedir) { const f = x.pp - it.real; it.pedir = f > 0 ? Object.assign({}, it.pedir, { faltan: f }) : null; } }
@@ -5072,7 +5093,7 @@ const AddXl = {
      2.5.0: cada dato de un ítem o grupo gana por su propia marca de cambio (_ts), así no se pisan cambios distintos hechos en
      distintos teléfonos; lo borrado no vuelve (lápidas); los registros automáticos repetidos (el mismo cambio del P.P. del modelo
      o el mismo pase a pedir por estimación, calculados en dos teléfonos) se cuentan una sola vez. */
-  DATOS: ['descripcion', 'codigo', 'posicion', 'proveedor', 'esperada', 'frecuenciaDias', 'freqAuto', 'plazoRep', 'diasSeg', 'plazosObs', 'plazosObsAnt', 'consumoBase', 'freqNo', 'freqUser', 'critico', 'loteMin', 'multiplo', 'alerta'],
+  DATOS: ['descripcion', 'codigo', 'posicion', 'proveedor', 'esperada', 'frecuenciaDias', 'freqAuto', 'plazoRep', 'diasSeg', 'plazosObs', 'plazosObsAnt', 'consumoBase', 'freqNo', 'freqUser', 'critico', 'loteMin', 'multiplo', 'valorUnit', 'alerta'],
   PEDIDO: ['pedir', 'pedidoEn', 'pedidoFaltan', 'pedidoTotal', 'pedidoParcialEn', 'pedidoUltEn', 'sugNo', 'pedNo', 'aplazadoHasta'],
   CONTEO: ['real', 'ultimoControl', 'venceEl'],
   ult(it) { return [it.ultimoControl, ...(it.pedLog || []).map(x => x.at), ...(it.ingresos || []).map(x => x.at), it.pedir && it.pedir.modificadoEn].filter(Boolean).sort().pop() || ''; },
@@ -5178,9 +5199,9 @@ const AddXl = {
   },
   /* Plantilla para completar en Excel */
   async plantilla() {
-    const sh = { name: 'ITEMS NUEVOS', header: ['Grupo', 'Descripción', 'Código', 'Posición', 'Proveedor', 'Punto de pedido (PP)', 'Frecuencia de control (días)', 'Cantidad actual (opcional)', 'Consumo mensual aproximado (opcional)'],
-      types: ['s', 's', 'txt', 's', 's', 'n', 'n', 'n', 'n'], widths: [22, 40, 16, 26, 22, 14, 14, 14, 16],
-      rows: [['Bulonería', 'Bulón 1/4 x 2"', 'BU-0142', 'Estante 1 - Izquierda', 'Ferretería Sur', 50, 15, 64, 40], ['Bulonería', 'Tuerca 1/4"', 'TU-014', 'Estante 1 - Izquierda', 'Ferretería Sur', 100, 30, null, null]] };
+    const sh = { name: 'ITEMS NUEVOS', header: ['Grupo', 'Descripción', 'Código', 'Posición', 'Proveedor', 'Punto de pedido (PP)', 'Frecuencia de control (días)', 'Cantidad actual (opcional)', 'Consumo mensual aproximado (opcional)', 'Valor de la unidad (AR$, opcional)'],
+      types: ['s', 's', 'txt', 's', 's', 'n', 'n', 'n', 'n', 'n'], widths: [22, 40, 16, 26, 22, 14, 14, 14, 16, 16],
+      rows: [['Bulonería', 'Bulón 1/4 x 2"', 'BU-0142', 'Estante 1 - Izquierda', 'Ferretería Sur', 50, 15, 64, 40, 185.5], ['Bulonería', 'Tuerca 1/4"', 'TU-014', 'Estante 1 - Izquierda', 'Ferretería Sur', 100, 30, null, null, null]] };
     const blob = await Xlsx.build([sh]), name = 'Plantilla_agregar_items_GSA.xlsx';
     const r = await Exporter.share(new File([blob], name, { type: XLSX_MIME, lastModified: Date.now() }));
     if (r.status !== 'shared' && r.status !== 'cancelled') { Exporter.download(blob, name); toast('Plantilla descargada'); }
@@ -5327,6 +5348,360 @@ const QRPdf = {
     return QRPdf.pdf(jpgs, w, h);
   }
 };
+/* =====================================================================
+   INFORMES (desde 2.6.0): «Descargar informe» (PDF mensual con índice navegable y una hoja por ítem)
+   y «Valorizar pañol» (Excel tipo presupuesto en AR$ con el valor de la unidad de cada ítem).
+   ===================================================================== */
+
+/* ---------- PDF vectorial mínimo: texto Helvetica (WinAnsi), líneas, rectángulos, enlaces internos y marcadores ---------- */
+const PdfW = {
+  /* Anchos Helvetica / Helvetica-Bold (1/1000 em) para los códigos 32..126 */
+  WR: [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
+  WB: [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584],
+  SP: { '€': 128, '…': 133, '‹': 139, '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, '›': 155, '→': 155, '←': 139 },
+  code(ch) { if (PdfW.SP[ch]) return PdfW.SP[ch]; const c = ch.charCodeAt(0); if (c >= 32 && c <= 126) return c; if (c >= 160 && c <= 255) return c; return 63; },
+  base(c) { /* letra base para medir acentos */ const m = { 225: 97, 233: 101, 237: 105, 243: 111, 250: 117, 241: 110, 252: 117, 193: 65, 201: 69, 205: 73, 211: 79, 218: 85, 209: 78, 220: 85 }; return m[c] || c; },
+  width(s, size, bold) { const t = bold ? PdfW.WB : PdfW.WR; let w = 0; for (const ch of String(s)) { const c = PdfW.base(PdfW.code(ch)); w += c >= 32 && c <= 126 ? t[c - 32] : 556; } return w * size / 1000; },
+  str(s) { let o = '('; for (const ch of String(s)) { const c = PdfW.code(ch); if (c === 40 || c === 41 || c === 92) o += '\\' + String.fromCharCode(c); else if (c < 32 || c > 126) o += '\\' + c.toString(8).padStart(3, '0'); else o += String.fromCharCode(c); } return o + ')'; },
+  fit(s, size, bold, max) { s = String(s); if (PdfW.width(s, size, bold) <= max) return s; while (s.length > 1 && PdfW.width(s + '…', size, bold) > max) s = s.slice(0, -1); return s.trimEnd() + '…'; },
+  wrap(s, size, bold, max, lines) {
+    const ws = String(s).split(/\s+/), out = []; let cur = '';
+    ws.forEach(w => { const t = cur ? cur + ' ' + w : w; if (PdfW.width(t, size, bold) <= max || !cur) cur = t; else { out.push(cur); cur = w; } });
+    if (cur) out.push(cur);
+    if (out.length > lines) { const keep = out.slice(0, lines); keep[lines - 1] = PdfW.fit(out.slice(lines - 1).join(' '), size, bold, max); return keep; }
+    return out;
+  },
+  rgb(hex) { const n = parseInt(hex.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255].map(v => +v.toFixed(3)).join(' '); }
+};
+class PdfDoc {
+  constructor() { this.W = 595.28; this.H = 841.89; this.pages = []; this.p = null; this.marks = []; }
+  page() { this.p = { ops: [], links: [] }; this.pages.push(this.p); return this.pages.length - 1; }
+  Y(y) { return +(this.H - y).toFixed(2); }
+  rect(x, y, w, h, o = {}) {
+    const P = this.p.ops, r = Math.min(o.r || 0, w / 2, h / 2), X = +x.toFixed(2), Y0 = this.Y(y + h);
+    if (o.fill) P.push(PdfW.rgb(o.fill) + ' rg'); if (o.stroke) P.push(PdfW.rgb(o.stroke) + ' RG ' + (o.lw || 0.6) + ' w');
+    if (!r) P.push(`${X} ${Y0} ${+w.toFixed(2)} ${+h.toFixed(2)} re`);
+    else { const k = 0.5523 * r, x1 = x, x2 = x + w, y1 = this.Y(y), y2 = this.Y(y + h), f = v => +v.toFixed(2);
+      P.push(`${f(x1 + r)} ${f(y1)} m ${f(x2 - r)} ${f(y1)} l ${f(x2 - r + k)} ${f(y1)} ${f(x2)} ${f(y1 - r + k)} ${f(x2)} ${f(y1 - r)} c ${f(x2)} ${f(y2 + r)} l ${f(x2)} ${f(y2 + r - k)} ${f(x2 - r + k)} ${f(y2)} ${f(x2 - r)} ${f(y2)} c ${f(x1 + r)} ${f(y2)} l ${f(x1 + r - k)} ${f(y2)} ${f(x1)} ${f(y2 + r - k)} ${f(x1)} ${f(y2 + r)} c ${f(x1)} ${f(y1 - r)} l ${f(x1)} ${f(y1 - r + k)} ${f(x1 + r - k)} ${f(y1)} ${f(x1 + r)} ${f(y1)} c h`); }
+    P.push(o.fill && o.stroke ? 'B' : o.fill ? 'f' : 'S');
+  }
+  line(x1, y1, x2, y2, color, lw = 0.6, dash) { this.p.ops.push(`${PdfW.rgb(color)} RG ${lw} w ${dash ? '[' + dash.join(' ') + '] 0 d' : '[] 0 d'} ${+x1.toFixed(2)} ${this.Y(y1)} m ${+x2.toFixed(2)} ${this.Y(y2)} l S [] 0 d`); }
+  poly(pts, color, lw = 1, dash) { if (pts.length < 2) return; this.p.ops.push(`${PdfW.rgb(color)} RG ${lw} w 1 j 1 J ${dash ? '[' + dash.join(' ') + '] 0 d' : '[] 0 d'} ` + pts.map((q, i) => `${+q[0].toFixed(2)} ${this.Y(q[1])} ${i ? 'l' : 'm'}`).join(' ') + ' S [] 0 d 0 j 0 J'); }
+  dot(cx, cy, r, fill) { this.rect(cx - r, cy - r, 2 * r, 2 * r, { fill, r }); }
+  text(x, y, s, o = {}) {
+    const size = o.size || 10, bold = !!o.bold, w = PdfW.width(s, size, bold), xx = o.align === 'right' ? x - w : o.align === 'center' ? x - w / 2 : x;
+    this.p.ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${PdfW.rgb(o.color || '#1F2933')} rg ${+xx.toFixed(2)} ${this.Y(y)} Td ${PdfW.str(s)} Tj ET`);
+    return w;
+  }
+  link(x, y, w, h, page) { this.p.links.push({ r: [x, this.Y(y + h), x + w, this.Y(y)].map(v => +v.toFixed(2)), page }); }
+  mark(title, page, parent) { const m = { title, page, kids: [] }; (parent ? parent.kids : this.marks).push(m); return m; }
+  async build() {
+    const enc = s => { const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; };
+    const deflate = async s => { if (typeof CompressionStream === 'undefined') return null; return new Uint8Array(await new Response(new Blob([enc(s)]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer()); };
+    /* 1 catálogo, 2 páginas, 3 marcadores, 4 Helvetica, 5 Helvetica-Bold; después página/contenido de a pares */
+    const objs = ['<< /Type /Catalog /Pages 2 0 R /Outlines 3 0 R /PageMode /UseOutlines >>', null, null,
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+    const nPages = this.pages.length;
+    const P0 = 6, pObj = i => P0 + i * 2;
+    for (let i = 0; i < nPages; i++) {
+      const pg = this.pages[i], s = pg.ops.join('\n'), z = await deflate(s);
+      const annots = pg.links.length ? ` /Annots [${pg.links.map(l => `<< /Type /Annot /Subtype /Link /Rect [${l.r.join(' ')}] /Border [0 0 0] /Dest [${pObj(l.page)} 0 R /Fit] >>`).join(' ')}]` : '';
+      objs[pObj(i) - 1] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents ${pObj(i) + 1} 0 R${annots} >>`;
+      objs[pObj(i)] = z ? { dict: `<< /Length ${z.length} /Filter /FlateDecode >>`, data: z } : { dict: `<< /Length ${s.length} >>`, data: enc(s) };
+    }
+    objs[1] = `<< /Type /Pages /Kids [${this.pages.map((_, i) => pObj(i) + ' 0 R').join(' ')}] /Count ${nPages} >>`;
+    /* marcadores (panel lateral del lector de PDF) */
+    const u16 = t => '<FEFF' + Array.from(String(t)).map(c => { const n = c.codePointAt(0); return n > 0xFFFF ? 'FFFD' : n.toString(16).toUpperCase().padStart(4, '0'); }).join('') + '>';
+    const outl = (list, parent) => {
+      const ids = list.map(() => objs.push(null));
+      list.forEach((m, k) => {
+        const kids = m.kids.length ? outl(m.kids, ids[k]) : null;
+        objs[ids[k] - 1] = `<< /Title ${u16(m.title)} /Parent ${parent} 0 R /Dest [${pObj(m.page)} 0 R /Fit]` + (k ? ` /Prev ${ids[k - 1]} 0 R` : '') + (k < list.length - 1 ? ` /Next ${ids[k + 1]} 0 R` : '') +
+          (kids ? ` /First ${kids[0]} 0 R /Last ${kids[kids.length - 1]} 0 R /Count -${kids.length}` : '') + ' >>';
+      });
+      return ids;
+    };
+    const top = outl(this.marks, 3);
+    objs[2] = top.length ? `<< /Type /Outlines /First ${top[0]} 0 R /Last ${top[top.length - 1]} 0 R /Count ${top.length} >>` : '<< /Type /Outlines /Count 0 >>';
+    const parts = [], off = []; let pos = 0; const push = u => { parts.push(u); pos += u.length; };
+    push(enc('%PDF-1.4\n')); push(new Uint8Array([37, 226, 227, 207, 211, 10]));
+    objs.forEach((o, i) => { off.push(pos); if (typeof o === 'string') push(enc(`${i + 1} 0 obj\n${o}\nendobj\n`)); else { push(enc(`${i + 1} 0 obj\n${o.dict}\nstream\n`)); push(o.data); push(enc('\nendstream\nendobj\n')); } });
+    const x = pos; let t = `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`; off.forEach(o => { t += String(o).padStart(10, '0') + ' 00000 n \n'; });
+    push(enc(t + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`));
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+}
+
+/* ---------- Datos mensuales de un ítem (12 meses hasta el mes elegido) ---------- */
+const Informe = {
+  MESES: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+  CORTO: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+  meses(y, m) { const o = []; for (let k = 11; k >= 0; k--) { const d = new Date(y, m - k, 1), e = new Date(y, m - k + 1, 1); o.push({ y: d.getFullYear(), m: d.getMonth(), s: d.getTime(), e: e.getTime() }); } return o; },
+  datos(it, y, m, now = Date.now()) {
+    const ms = Analytics.ms, h = (Analytics.H.get(it.id) || []).map(x => ({ t: ms(x.t), real: x.real })), L = Flow.list(it).map(x => ({ t: ms(x.at), c: x.cant })), Sa = Flow.sal(it).map(x => ({ t: ms(x.at), c: x.cant }));
+    const M = Informe.meses(y, m), cons = M.map(() => 0), cov = M.map(() => 0), ret = M.map(() => false);
+    const sumIn = (l, a, b) => l.reduce((s, x) => s + (x.t > a && x.t <= b ? x.c : 0), 0);
+    for (let i = 1; i < h.length; i++) {
+      const a = h[i - 1], b = h[i]; if (b.t <= a.t) continue;
+      const disp = a.real + sumIn(L, a.t, b.t); if (b.real > disp) continue; /* hubo un ingreso sin registrar: ese tramo no mide consumo */
+      const C = disp - b.real;
+      M.forEach((q, k) => { const ov = Math.min(b.t, q.e) - Math.max(a.t, q.s); if (ov > 0) { cons[k] += C * ov / (b.t - a.t); cov[k] += ov; } });
+    }
+    const tl = h.length ? h[h.length - 1].t : -Infinity; /* retiros registrados después del último conteo */
+    Sa.forEach(x => { if (x.t <= tl) return; M.forEach((q, k) => { if (x.t >= q.s && x.t < q.e) { cons[k] += x.c; ret[k] = true; } }); });
+    const t0 = Math.min(it.creadoEn ? ms(it.creadoEn) : Infinity, h.length ? h[0].t : Infinity, L.length ? L[0].t : Infinity, Sa.length ? Sa[0].t : Infinity); /* primer registro del ítem */
+    const out = M.map((q, k) => {
+      const fut = q.s > now, end = Math.min(q.e - 1, now), antes = q.e <= t0;
+      const consumo = fut || antes ? null : cov[k] > 864e5 * 0.5 || ret[k] ? cons[k] : null;
+      const ingresos = fut || antes ? null : L.reduce((s, x) => s + (x.t >= q.s && x.t < q.e ? x.c : 0), 0);
+      let stock = null; const lc = h.filter(x => x.t <= end).pop();
+      if (!fut && lc) stock = Math.max(0, lc.real + sumIn(L, lc.t, end) - sumIn(Sa, lc.t, end));
+      const ph = (Array.isArray(it.ppHist) ? it.ppHist : []).filter(x => x && x.at).map(x => ({ t: ms(x.at), antes: x.antes, nuevo: x.nuevo })).sort((a, b) => a.t - b.t);
+      let pp = it.esperada; if (ph.length && end < now) { const last = ph.filter(x => x.t <= end).pop(); pp = last ? last.nuevo : ph[0].antes; }
+      return { y: q.y, m: q.m, consumo, ingresos, stock, pp: fut ? null : pp, conteos: h.filter(x => x.t >= q.s && x.t < q.e).length, ultimo: lc ? lc.t : null };
+    });
+    const u3 = out.slice(-3), prom = u3.every(x => x.consumo != null) ? u3.reduce((s, x) => s + x.consumo, 0) / 3 : null;
+    return { meses: out, sel: out[11], prom };
+  },
+  num(v, d = 0) { if (v == null) return '—'; const r = Math.round(v * 10 ** d) / 10 ** d; return r.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d }); },
+  lista() { return S.grupos.slice().sort((a, b) => (a.orden || 0) - (b.orden || 0)).flatMap(g => Repo.itemsOf(g.id).map(it => ({ it, g }))); },
+  /* ---------- PDF ---------- */
+  async pdf(y, m, prog) {
+    const L = Informe.lista(); if (!L.length) throw new UserError('Todavía no hay ítems en el inventario.');
+    const doc = new PdfDoc(), W = doc.W, MX = 42, CW = W - 2 * MX, MES = `${Informe.MESES[m]} ${y}`, gen = U.fmtDateTime(U.localISO());
+    const C = { dark: '#12373F', teal: '#0F766E', grey: '#6B7580', light: '#9AA3AD', line: '#E3E6EA', soft: '#F5F7F9', cons: '#E08A3C', ing: '#3C8DBC', pp: '#C62828', ok: '#1A7F37' };
+    const PER = 26, nIdx = Math.ceil(L.length / PER), pIdx = 1, pItem = k => 1 + nIdx + k;
+    const D = L.map((x, k) => { if (prog && k % 10 === 0) prog(k, L.length); return Informe.datos(x.it, y, m); });
+    const estado = d => d.sel.stock == null ? ['Sin datos', '#EEF0F3', '#55606B'] : d.sel.pp != null && d.sel.stock <= d.sel.pp ? ['Bajo P.P.', '#FDECEA', C.pp] : ['OK', '#E3F4E8', C.ok];
+    const foot = (n) => { doc.line(MX, 806, W - MX, 806, '#EEF0F3'); doc.text(MX, 818, `GSA · Gestión de Stock Asistida · informe de ${MES} · generado el ${gen}`, { size: 7.5, color: C.light }); doc.text(W - MX, 818, `Página ${n}`, { size: 7.5, color: C.light, align: 'right' }); };
+    /* Portada */
+    doc.page(); doc.rect(0, 0, W, doc.H, { fill: C.dark });
+    const bajos = D.filter(d => estado(d)[0] === 'Bajo P.P.').length, sinr = D.filter(d => d.prom == null).length;
+    doc.text(MX + 8, 300, 'GSA · GESTIÓN DE STOCK ASISTIDA', { size: 10, bold: true, color: '#9FD8CF' });
+    doc.text(MX + 8, 345, 'Informe de stock', { size: 34, bold: true, color: '#FFFFFF' });
+    doc.text(MX + 8, 375, MES, { size: 18, color: '#9FD8CF' });
+    const nom = typeof Sync !== 'undefined' && Sync.cfg && Sync.cfg.nombre ? Sync.cfg.nombre : 'Inventario';
+    [[`${nom} · ${L.length} ${U.plural(L.length, 'ítem', 'ítems')} en ${S.grupos.filter(g => Repo.itemsOf(g.id).length).length} grupos`, 0], [`Generado el ${gen}`, 0], [`${bajos} ${U.plural(bajos, 'ítem quedó', 'ítems quedaron')} en el punto de pedido o por debajo al cierre del mes`, 1], [`${sinr} ${U.plural(sinr, 'ítem', 'ítems')} sin registros suficientes para el promedio de 3 meses`, 1]]
+      .forEach(([t], i) => doc.text(MX + 8, 420 + i * 18, t, { size: 11, color: '#DDE7EA' }));
+    doc.rect(MX + 8, 520, 250, 30, { fill: '#0F766E', r: 15 }); doc.text(MX + 133, 539.5, 'Ver el índice de ítems  ›', { size: 11, bold: true, color: '#FFFFFF', align: 'center' }); doc.link(MX + 8, 520, 250, 30, pIdx);
+    doc.text(MX + 8, 580, 'En el índice tocá un ítem para ir a su hoja; en cada hoja, «‹ Índice» vuelve al índice.', { size: 9, color: '#9FD8CF' });
+    doc.text(MX + 8, 594, 'También podés usar los marcadores del lector de PDF (grupos e ítems).', { size: 9, color: '#9FD8CF' });
+    /* Índice */
+    for (let q = 0; q < nIdx; q++) {
+      doc.page();
+      doc.text(MX, 40, `Informe de stock · ${MES}`, { size: 8.5, color: C.light }); doc.text(W - MX, 40, nIdx > 1 ? `Índice ${q + 1} de ${nIdx}` : 'Índice', { size: 8.5, color: C.light, align: 'right' }); doc.line(MX, 48, W - MX, 48, C.line);
+      doc.text(MX, 80, 'Índice de ítems', { size: 20, bold: true, color: C.dark }); doc.text(MX, 97, `Ordenado por grupo · stock y P.P. al cierre de ${MES} · tocá un ítem para ir a su hoja`, { size: 9, color: C.grey });
+      const cx = [MX + 8, MX + 28, MX + 330, MX + 410, MX + 460, W - MX - 8];
+      doc.rect(MX, 110, CW, 22, { fill: '#E7F5F3', r: 4 });
+      [['Ítem', 1, 'left'], ['Código', 2, 'left'], ['Stock', 3, 'right'], ['P.P.', 4, 'right'], ['Hoja', 5, 'right']].forEach(([t, i, a]) => doc.text(cx[i], 124.5, t, { size: 9, bold: true, color: C.dark, align: a }));
+      let yy = 132, lastG = null;
+      L.slice(q * PER, q * PER + PER).forEach((x, j) => {
+        const k = q * PER + j, d = D[k], e = estado(d), rh = 25;
+        if (x.g.id !== lastG) { lastG = x.g.id; }
+        doc.line(MX, yy + rh, W - MX, yy + rh, '#E9ECEF');
+        doc.text(cx[0], yy + 16, String(k + 1), { size: 8.5, color: C.light });
+        doc.text(cx[1], yy + 11, PdfW.fit(x.it.descripcion, 9.5, false, 290), { size: 9.5, color: C.teal });
+        doc.text(cx[1], yy + 21, PdfW.fit(x.g.nombre, 7.5, false, 290), { size: 7.5, color: C.grey });
+        doc.text(cx[2], yy + 16, PdfW.fit(x.it.codigo || '—', 9, false, 75), { size: 9, color: '#1F2933' });
+        doc.text(cx[3], yy + 16, Informe.num(d.sel.stock), { size: 9, color: e[0] === 'Bajo P.P.' ? C.pp : '#1F2933', bold: e[0] === 'Bajo P.P.', align: 'right' });
+        doc.text(cx[4], yy + 16, Informe.num(d.sel.pp), { size: 9, color: '#1F2933', align: 'right' });
+        doc.text(cx[5], yy + 16, `p. ${pItem(k) + 1}  ›`, { size: 9, color: C.teal, align: 'right' });
+        doc.link(MX, yy, CW, rh, pItem(k)); yy += rh;
+      });
+      if (q < nIdx - 1) { doc.text(W - MX, 800, 'Sigue en la página siguiente  ›', { size: 8.5, color: C.teal, align: 'right' }); doc.link(W - MX - 140, 790, 140, 14, pIdx + q + 1); }
+      foot(2 + q);
+    }
+    /* Hojas por ítem */
+    const G = new Map();
+    L.forEach((x, k) => {
+      if (prog && k % 10 === 0) prog(k, L.length, true);
+      const it = x.it, d = D[k], s = d.sel, e = estado(d); doc.page(); const pg = pItem(k);
+      let gm = G.get(x.g.id); if (!gm) G.set(x.g.id, gm = doc.mark(x.g.nombre, pg)); doc.mark(it.descripcion, pg, gm);
+      doc.text(MX, 40, '‹ Índice', { size: 9, bold: true, color: C.teal }); doc.link(MX - 4, 28, 60, 18, pIdx + Math.floor(k / PER));
+      doc.text(W / 2, 40, `Informe de stock · ${MES}`, { size: 8.5, color: C.light, align: 'center' }); doc.text(W - MX, 40, `Ítem ${k + 1} de ${L.length}`, { size: 8.5, color: C.light, align: 'right' });
+      doc.line(MX, 48, W - MX, 48, C.line);
+      doc.text(MX, 74, PdfW.fit(x.g.nombre.toUpperCase(), 8.5, true, 380), { size: 8.5, bold: true, color: C.teal });
+      const tl = PdfW.wrap(it.descripcion, 18, true, 400, 2); tl.forEach((t, i) => doc.text(MX, 96 + i * 21, t, { size: 18, bold: true, color: C.dark }));
+      const yM = 96 + tl.length * 21 - 3;
+      doc.text(MX, yM, PdfW.fit(`Código ${it.codigo || '—'}${it.posicion ? ' · Posición ' + it.posicion : ''}`, 9.5, false, 420), { size: 9.5, color: '#55606B' });
+      const ew = PdfW.width(e[0], 9, true) + 24; doc.rect(W - MX - ew, 64, ew, 20, { fill: e[1], r: 10 }); doc.text(W - MX - ew / 2, 77.5, e[0], { size: 9, bold: true, color: e[2], align: 'center' });
+      /* tarjetas */
+      const yK = yM + 16, kw = (CW - 4 * 8) / 5, kh = 54;
+      [[`Consumo promedio`, 'últimos 3 meses', d.prom == null ? null : Informe.num(d.prom, 1) + ' u/mes'], [`Consumo en`, MES, s.consumo == null ? null : Informe.num(s.consumo) + ' u'], [`Ingresos en`, MES, s.ingresos == null ? '—' : Informe.num(s.ingresos) + ' u'],
+       ['Stock al cierre', 'del mes', s.stock == null ? '—' : Informe.num(s.stock) + ' u'], ['Punto de', 'pedido', s.pp == null ? '—' : Informe.num(s.pp) + ' u']].forEach(([a, b, v], i) => {
+        const x0 = MX + i * (kw + 8); doc.rect(x0, yK, kw, kh, { fill: C.soft, r: 7 });
+        doc.text(x0 + 8, yK + 13, a, { size: 7.5, color: C.grey }); doc.text(x0 + 8, yK + 23, PdfW.fit(b, 7.5, false, kw - 14), { size: 7.5, color: C.grey });
+        if (v == null) { doc.text(x0 + 8, yK + 38, 'Sin registros', { size: 9, bold: true, color: '#B26A00' }); doc.text(x0 + 8, yK + 48, 'suficientes', { size: 9, bold: true, color: '#B26A00' }); }
+        else doc.text(x0 + 8, yK + 44, PdfW.fit(v, 14, true, kw - 12), { size: 14, bold: true, color: C.dark });
+      });
+      /* gráfico */
+      const yC = yK + kh + 30; doc.text(MX, yC - 8, 'Consumos, ingresos y stock · últimos 12 meses', { size: 11, bold: true, color: C.dark });
+      const ch = 215; doc.rect(MX, yC, CW, ch, { stroke: C.line, r: 7, lw: 0.8 });
+      const gx0 = MX + 38, gx1 = W - MX - 10, gy0 = yC + 14, gy1 = yC + ch - 26, cwid = (gx1 - gx0) / 12;
+      const vals = d.meses.flatMap(q => [q.consumo, q.ingresos, q.stock, q.pp]).filter(v => v != null);
+      let mx = Math.max(1, ...vals) * 1.12; const raw = mx / 4, mag = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(f => f * mag).find(f => f >= raw) || mag * 10; mx = st * Math.ceil(mx / st);
+      const Yv = v => gy1 - v / mx * (gy1 - gy0);
+      for (let t = 0; t <= mx + 1e-9; t += st) { doc.line(gx0, Yv(t), gx1, Yv(t), '#E6E9ED', 0.5); doc.text(gx0 - 5, Yv(t) + 3, Informe.num(t, st < 1 ? 1 : 0), { size: 7.5, color: '#7A8591', align: 'right' }); }
+      doc.rect(gx0 + 11 * cwid, gy0 - 8, cwid, gy1 - gy0 + 8, { fill: '#EEF3F4' });
+      const bw = cwid * 0.3;
+      d.meses.forEach((q, i) => {
+        const cx = gx0 + i * cwid + cwid / 2;
+        if (q.consumo != null && q.consumo > 0) doc.rect(cx - bw - 1, Yv(q.consumo), bw, gy1 - Yv(q.consumo), { fill: C.cons, r: 1.5 });
+        if (q.ingresos != null && q.ingresos > 0) doc.rect(cx + 1, Yv(q.ingresos), bw, gy1 - Yv(q.ingresos), { fill: C.ing, r: 1.5 });
+        const lab = Informe.CORTO[q.m] + (q.m === 0 || i === 0 ? ' ' + String(q.y).slice(2) : '');
+        doc.text(cx, gy1 + 13, lab, { size: 7.5, color: i === 11 ? C.dark : '#7A8591', bold: i === 11, align: 'center' });
+      });
+      doc.line(gx0, gy1, gx1, gy1, '#AEB6BF', 0.7);
+      const ppPts = []; d.meses.forEach((q, i) => { if (q.pp != null) { ppPts.push([gx0 + i * cwid, Yv(q.pp)], [gx0 + (i + 1) * cwid, Yv(q.pp)]); } });
+      doc.poly(ppPts, C.pp, 1.1, [4, 3]);
+      const sp = d.meses.map((q, i) => q.stock == null ? null : [gx0 + i * cwid + cwid / 2, Yv(q.stock)]).filter(Boolean);
+      doc.poly(sp, C.teal, 1.6); sp.forEach(p => doc.dot(p[0], p[1], 2.2, C.teal));
+      if (s.pp != null) { const t = `P.P. ${Informe.num(s.pp)}`, tw = PdfW.width(t, 7.5, true), ty = Math.max(gy0 + 2, Yv(s.pp) - 13); doc.rect(gx1 - tw - 8, ty, tw + 6, 10, { fill: '#FFFFFF', stroke: '#F2C4C4', r: 3, lw: 0.5 }); doc.text(gx1 - 5, ty + 7.6, t, { size: 7.5, bold: true, color: C.pp, align: 'right' }); }
+      if (!vals.length) doc.text((gx0 + gx1) / 2, (gy0 + gy1) / 2, 'Sin registros en los últimos 12 meses', { size: 10, color: C.light, align: 'center' });
+      /* leyenda */
+      let lx = MX; const ly = yC + ch + 16;
+      [[C.cons, 'Consumo del mes', 'b'], [C.ing, 'Ingresos del mes', 'b'], [C.teal, 'Stock a fin de mes', 'l'], [C.pp, 'Punto de pedido', 'd']].forEach(([c, t, k]) => {
+        if (k === 'b') doc.rect(lx, ly - 7, 8, 8, { fill: c, r: 1.5 }); else doc.line(lx, ly - 3, lx + 14, ly - 3, c, k === 'l' ? 1.6 : 1.1, k === 'd' ? [3, 2] : null);
+        lx += (k === 'b' ? 12 : 18); lx += doc.text(lx, ly, t, { size: 8, color: '#55606B' }) + 18;
+      });
+      /* tabla mes a mes */
+      const yT = ly + 16, c0 = 64, cw2 = (CW - c0) / 12, rh = 15;
+      doc.rect(MX, yT, CW, rh, { fill: '#E7F5F3', r: 3 }); doc.rect(MX + c0 + 11 * cw2, yT + rh, cw2, rh * 3, { fill: '#F0F4F5' });
+      doc.text(MX + 5, yT + 10.5, 'Mes', { size: 7.5, bold: true, color: C.dark });
+      d.meses.forEach((q, i) => doc.text(MX + c0 + i * cw2 + cw2 / 2, yT + 10.5, Informe.CORTO[q.m], { size: 7.5, bold: true, color: C.dark, align: 'center' }));
+      [['Consumo', 'consumo'], ['Ingresos', 'ingresos'], ['Stock', 'stock']].forEach(([t, kk], r) => {
+        const yr = yT + rh * (r + 1); doc.line(MX, yr + rh, W - MX, yr + rh, '#EEF0F3', 0.5);
+        doc.text(MX + 5, yr + 10.5, t, { size: 7.5, bold: true, color: '#1F2933' });
+        d.meses.forEach((q, i) => doc.text(MX + c0 + i * cw2 + cw2 / 2, yr + 10.5, Informe.num(q[kk]), { size: 7.5, bold: i === 11, color: '#1F2933', align: 'center' }));
+      });
+      /* ficha */
+      const yF = yT + rh * 4 + 30; doc.text(MX, yF - 8, 'Ficha del ítem', { size: 11, bold: true, color: C.dark });
+      let pl = null; try { pl = Math.round(Modelo.plazo(it).L); } catch (_) { }
+      const vu = typeof it.valorUnit === 'number' ? it.valorUnit : null;
+      const fx = [['Proveedor', it.proveedor || '—'], ['Plazo de entrega', pl != null ? `${pl} ${U.plural(pl, 'día', 'días')}` : '—'], ['Posición', it.posicion || '—'], ['Frecuencia de control', `cada ${freqOf(it)} días`],
+        ['Lote mínimo / múltiplo', `${it.loteMin || '—'} / ${it.multiplo || '—'}`], ['Ítem crítico', it.critico ? 'Sí' : 'No'], [`Conteos en ${Informe.MESES[m].toLowerCase()}`, String(s.conteos)], ['Último conteo', s.ultimo ? U.fmtDate(U.localISO(new Date(s.ultimo))) : '—'],
+        ['Valor de la unidad', vu != null ? 'AR$ ' + Informe.num(vu, 2) : '—'], ['Valor del stock al cierre', vu != null && s.stock != null ? 'AR$ ' + Informe.num(vu * s.stock, 2) : '—']];
+      fx.forEach(([a, b], i) => { const col = i % 2, row = Math.floor(i / 2), x0 = MX + col * (CW / 2), y0 = yF + row * 19;
+        doc.text(x0 + 4, y0 + 12, a, { size: 8.5, color: C.grey }); doc.text(x0 + 118, y0 + 12, PdfW.fit(b, 8.5, true, CW / 2 - 124), { size: 8.5, bold: true, color: '#1F2933' });
+        if (col === 1 || i === fx.length - 1) doc.line(MX, y0 + 18, W - MX, y0 + 18, '#EEF0F3', 0.5); });
+      foot(pg + 1);
+    });
+    return doc.build();
+  }
+};
+
+/* ---------- Valorización del pañol (Excel tipo presupuesto, AR$) ---------- */
+const Valor = {
+  stock(it) { const d = Analytics.disponible(it); return d ? d.total : (Number.isInteger(it.real) ? it.real : null); },
+  async xlsx() {
+    const L = Informe.lista(); if (!L.length) throw new UserError('Todavía no hay ítems en el inventario.');
+    const E = Xlsx.xmlEsc, col = Xlsx.col, now = U.localISO();
+    const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + `<styleSheet xmlns="${NS_MAIN}">` +
+      '<numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;$ &quot;#,##0.00"/><numFmt numFmtId="165" formatCode="#,##0"/></numFmts>' +
+      '<fonts count="8"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="18"/><color rgb="FF12373F"/><name val="Arial"/></font>' +
+      '<font><sz val="10"/><color rgb="FF6B7580"/><name val="Arial"/></font><font><b/><sz val="9"/><color rgb="FF0F766E"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>' +
+      '<font><i/><sz val="9"/><color rgb="FF6B7580"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FF0F766E"/><name val="Arial"/></font></fonts>' +
+      '<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF12373F"/><bgColor indexed="64"/></patternFill></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFE7F5F3"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF4CC"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+      '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD6DCE1"/></bottom><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="17">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' + /* 0 */
+      '<xf numFmtId="0" fontId="7" fillId="0" borderId="0" xfId="0" applyFont="1"/>' + /* 1 marca */
+      '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' + /* 2 título */
+      '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>' + /* 3 subtítulo */
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' + /* 4 encabezado */
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' + /* 5 encabezado izq */
+      '<xf numFmtId="0" fontId="4" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' + /* 6 grupo */
+      '<xf numFmtId="1" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>' + /* 7 n° */
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>' + /* 8 texto */
+      '<xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>' + /* 9 código */
+      '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf>' + /* 10 cantidad */
+      '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>' + /* 11 dinero */
+      '<xf numFmtId="164" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1"/>' + /* 12 dinero faltante */
+      '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right"/></xf>' + /* 13 resumen etiqueta */
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="right"/></xf>' + /* 14 resumen valor */
+      '<xf numFmtId="164" fontId="5" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf>' + /* 15 total */
+      '<xf numFmtId="0" fontId="6" fillId="0" borderId="0" xfId="0" applyFont="1"/>' + /* 16 nota */
+      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    const rows = []; let r = 1;
+    const cell = (c, v, s = 0, t) => { const ref = c + r; if (v == null || v === '') return `<c r="${ref}" s="${s}"/>`; if (t === 'f') return `<c r="${ref}" s="${s}"${typeof v.v === 'string' ? ' t="str"' : ''}><f>${E(v.f)}</f>${v.v == null ? '' : `<v>${E(v.v)}</v>`}</c>`; if (typeof v === 'number') return `<c r="${ref}" s="${s}"><v>${v}</v></c>`; return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${E(v)}</t></is></c>`; };
+    const row = (cells, ht) => { rows.push(`<row r="${r}"${ht ? ` ht="${ht}" customHeight="1"` : ''}>${cells.join('')}</row>`); r++; };
+    r = 2; row([cell('B', 'GSA · Gestión de Stock Asistida', 1)]);
+    row([cell('B', 'Valorización del pañol', 2)], 26);
+    const nom = typeof Sync !== 'undefined' && Sync.cfg && Sync.cfg.nombre ? Sync.cfg.nombre : 'Inventario';
+    row([cell('B', `${nom} · stock al ${U.fmtDateTime(now)} · valores en AR$ (pesos argentinos)`, 3)]);
+    r++;
+    const hr = r; row([cell('B', 'N°', 4), cell('C', 'Ítem', 5), cell('D', 'Código', 4), cell('E', 'Cantidad en stock', 4), cell('F', 'Precio unitario (AR$)', 4), cell('G', 'Subtotal (AR$)', 4)], 32);
+    const first = r; let n = 0, lastG = null, total = 0, conPrecio = 0, sinPrecio = 0, sinStock = 0;
+    L.forEach(({ it, g }) => {
+      if (g.id !== lastG) { lastG = g.id; row(['B', 'C', 'D', 'E', 'F', 'G'].map((c, i) => cell(c, i ? '' : g.nombre.toUpperCase(), 6))); }
+      n++; const q = Valor.stock(it), p = typeof it.valorUnit === 'number' ? it.valorUnit : null, sub = q != null && p != null ? Math.round(q * p * 100) / 100 : null;
+      if (sub != null) { total += sub; conPrecio++; } if (p == null) sinPrecio++; if (q == null) sinStock++;
+      row([cell('B', n, 7), cell('C', it.descripcion, 8), cell('D', it.codigo || '', 9), cell('E', q == null ? 'sin contar' : q, 10), cell('F', p, p == null ? 12 : 11),
+        cell('G', { f: `IF(OR(E${r}="",E${r}="sin contar",F${r}=""),"",E${r}*F${r})`, v: sub == null ? '' : sub }, 11, 'f')]);
+    });
+    const last = r - 1; r++;
+    row([cell('E', 'Ítems valorizados', 13), cell('F', ''), cell('G', { f: `COUNT(G${first}:G${last})&" de ${n}"`, v: `${conPrecio} de ${n}` }, 14, 'f')]);
+    row([cell('E', 'Ítems sin precio cargado', 13), cell('F', ''), cell('G', sinPrecio, 14)]);
+    if (sinStock) row([cell('E', 'Ítems sin contar', 13), cell('F', ''), cell('G', sinStock, 14)]);
+    r++;
+    row([cell('E', 'VALOR TOTAL DEL PAÑOL', 15), cell('F', '', 15), cell('G', { f: `SUM(G${first}:G${last})`, v: Math.round(total * 100) / 100 }, 15, 'f')], 26);
+    r++;
+    row([cell('B', 'Precio unitario: columna «Valor de la unidad (AR$)» de cada ítem (se carga al editar el ítem o con la copia de Excel). Celdas amarillas: sin precio, no suman al total.', 16)]);
+    row([cell('B', 'Cantidad en stock: último conteo más los ingresos y menos los retiros registrados después.', 16)]);
+    const sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + `<worksheet xmlns="${NS_MAIN}" xmlns:r="${NS_REL}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>` +
+      `<sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="${hr}" topLeftCell="A${hr + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` +
+      '<sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="2" customWidth="1"/><col min="2" max="2" width="6" customWidth="1"/><col min="3" max="3" width="54" customWidth="1"/><col min="4" max="4" width="14" customWidth="1"/><col min="5" max="5" width="14" customWidth="1"/><col min="6" max="6" width="20" customWidth="1"/><col min="7" max="7" width="22" customWidth="1"/></cols>' +
+      `<sheetData>${rows.join('')}</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+    const zip = new JSZip();
+    zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>');
+    zip.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+    zip.file('xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${NS_MAIN}" xmlns:r="${NS_REL}"><sheets><sheet name="Valorización" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'Valorización'!$${hr}:$${hr}</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`);
+    zip.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+    zip.file('xl/styles.xml', styles); zip.file('xl/worksheets/sheet1.xml', sheet);
+    const blob = await zip.generateAsync({ type: 'blob', mimeType: XLSX_MIME, compression: 'DEFLATE', compressionOptions: { level: 6 } });
+    return { blob, total, n, conPrecio, sinPrecio };
+  }
+};
+
+/* ---------- Pantallas ---------- */
+function openInforme() {
+  Lock.free();
+  if (!S.items.length) { toast('Todavía no hay ítems en el inventario.', 'bad'); return; }
+  const now = new Date(), prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  let y0 = now.getFullYear(); Analytics.H.forEach(l => { if (l.length) y0 = Math.min(y0, new Date(l[0].t).getFullYear()); });
+  const years = []; for (let y = now.getFullYear(); y >= Math.min(y0, now.getFullYear() - 1); y--) years.push(y);
+  const n = overlay(`<div class="qrerr">${ICON.down}</div><h3>Descargar informe</h3>
+    <p class="fn">PDF con un índice de todos los ítems y una hoja por ítem: gráfico de consumos, ingresos, stock y punto de pedido de los últimos 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes elegido.</p>
+    <div class="frw2"><label class="fld">Mes<select name="m">${Informe.MESES.map((t, i) => `<option value="${i}"${i === prev.getMonth() ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label class="fld">Año<select name="y">${years.map(y => `<option value="${y}"${y === prev.getFullYear() ? ' selected' : ''}>${y}</option>`).join('')}</select></label></div>
+    <p class="fn" data-info>${S.items.length} ${U.plural(S.items.length, 'ítem', 'ítems')} · unas ${S.items.length + 1 + Math.ceil(S.items.length / 26)} páginas A4</p>
+    <div class="btnrow"><button class="btn primary" data-act="informe-go">${ICON.down} Descargar PDF</button><button class="btn ghost" data-act="layer-close">Cancelar</button></div>`, 'center');
+  Layer.open(n);
+}
+async function genInforme(ov) {
+  const m = +ov.querySelector('[name=m]').value, y = +ov.querySelector('[name=y]').value, now = new Date();
+  if (new Date(y, m, 1) > now) { toast('Ese mes todavía no empezó: elegí este mes o uno anterior.', 'bad'); return; }
+  Layer.close(ov._h); showBusy('Armando el informe…');
+  try {
+    const blob = await Informe.pdf(y, m, (a, b, hoja) => { const t = $('#busyMsg'); if (t) t.textContent = `${hoja ? 'Dibujando hojas' : 'Calculando consumos'}… ${a} de ${b}`; });
+    const name = `Informe_de_stock_${Informe.MESES[m]}_${y}.pdf`; hideBusy();
+    const r = await Exporter.share(new File([blob], name, { type: 'application/pdf', lastModified: Date.now() }));
+    if (r.status === 'shared' || r.status === 'cancelled') return;
+    Exporter.download(blob, name); toast(`PDF descargado: ${name}`);
+  } catch (e) { hideBusy(); fail(e); }
+}
+async function genValor() {
+  Lock.free(); showBusy('Valorizando el pañol…');
+  try {
+    const r0 = await Valor.xlsx(), name = `Valorizacion_panol_${U.dateKey()}.xlsx`; hideBusy();
+    if (!r0.conPrecio) toast('Ningún ítem tiene «Valor de la unidad» cargado todavía: el total da $ 0. Cargalo al editar cada ítem o desde Excel.', 'bad');
+    const r = await Exporter.share(new File([r0.blob], name, { type: XLSX_MIME, lastModified: Date.now() }));
+    if (r.status === 'shared' || r.status === 'cancelled') return;
+    Exporter.download(r0.blob, name); toast(`Excel descargado: ${name} · total AR$ ${Informe.num(r0.total, 2)}`);
+  } catch (e) { hideBusy(); fail(e); }
+}
+
 function openQRPdf(gid) {
   Lock.free();
   const gs = S.grupos.filter(g => Repo.itemsOf(g.id).length);
@@ -6581,6 +6956,9 @@ const A = {
     try { await AddXl.applyMerge(p); render(); toast(`Copias combinadas: ${p.nI} ${U.plural(p.nI, 'ítem nuevo', 'ítems nuevos')}, ${p.nIu} ${U.plural(p.nIu, 'actualizado', 'actualizados')}, ${p.historial.length} ${U.plural(p.historial.length, 'control sumado', 'controles sumados')}`); } catch (e) { fail(e); }
   },
   qrpdf() { Layer.closeAllThen(() => openQRPdf()); },
+  async informe() { Lock.free(); if (!(await Admin.pedir('Descargar el informe es una tarea del administrador.'))) return; Layer.closeAllThen(() => openInforme()); },
+  'informe-go'(el) { genInforme(el.closest('.ov')); },
+  async valorizar() { Lock.free(); if (!(await Admin.pedir('Valorizar el pañol es una tarea del administrador.'))) return; Layer.closeAllThen(() => genValor()); },
   'ctx-qrpdf'(el) { const id = el.dataset.id; Layer.closeAllThen(() => openQRPdf(id)); },
   'qrpdf-go'(el) { genQRPdf(el.closest('.ov')); },
   'admin-key'() { openAdminKey(); },
