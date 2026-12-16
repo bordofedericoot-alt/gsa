@@ -525,7 +525,7 @@ Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/L
 /* =====================================================================
    CONTROL DE STOCK — módulo núcleo
    ===================================================================== */
-const APP_VERSION = '2.6.0'; /* 2.6.0: en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la clave del administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
+const APP_VERSION = '2.6.0'; /* 2.6.0: pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la clave del administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
 const APP_NAME = 'GSA · Gestión de Stock Asistida';
 const GSA_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/><rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/><rect x="100" y="226" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><rect x="100" y="392" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><text x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></svg>';
 const BACKUP_FORMAT = 7; /* 7 (2.4.0) = en ITEMS: ítem crítico, lote mínimo y múltiplo de compra, y columnas calculadas del modelo de reposición. Los formatos 1 a 6 siguen importándose.
@@ -846,13 +846,13 @@ function pedHistHtml() {
   if (!all.length) return `<div class="sech" style="margin-top:.2rem"><h2>Historial de pedidos</h2></div><div class="empty"><div class="eico">${ICON.clock}</div><h3>Sin movimientos todavía</h3><p>Acá quedan registrados los pedidos realizados, recibidos, anulados, los «No pedir» y los cambios de cantidad.</p></div>`;
   let day = '';
   const li = l.map(({ it, x }) => { const g = Repo.group(it.grupoId), d = x.at.slice(0, 10), sep = d !== day ? `<li class="plday"><b>${U.fmtDate(d)}</b></li>` : ''; day = d;
-    return `${sep}<li><span class="pld">${x.at.slice(11, 16)}</span><div class="plb"><b>${ESC(it.descripcion)}</b><span><span class="pltag ${ESC(x.tipo)}">${ESC(PED_TIPO[x.tipo] || x.tipo)}</span>${x.cant != null ? x.cant + ' unid.' : ''}</span>${x.det || g ? `<small>${g ? ESC(g.icono) + ' ' + ESC(g.nombre) : ''}${x.det ? ' · ' + ESC(x.det) : ''}</small>` : ''}</div></li>`; }).join('');
+    return `${sep}<li data-lp="pedrec" data-id="${ESC(it.id + '|' + x.id)}"><span class="pld">${x.at.slice(11, 16)}</span><div class="plb"><b>${ESC(it.descripcion)}</b><span><span class="pltag ${ESC(x.tipo)}">${ESC(PED_TIPO[x.tipo] || x.tipo)}</span>${x.cant != null ? x.cant + ' unid.' : ''}</span>${x.det || g ? `<small>${g ? ESC(g.icono) + ' ' + ESC(g.nombre) : ''}${x.det ? ' · ' + ESC(x.det) : ''}</small>` : ''}</div></li>`; }).join('');
   return `<div class="sech" style="margin-top:.2rem"><h2>Historial de pedidos</h2></div>
     <button class="btn outline block" style="margin:0 0 .8rem" data-act="ped-hist-xls">${ICON.share} Descargar historial en Excel</button>
     <ul class="plg">${li}</ul>${all.length > N ? `<button class="btn ghost block" data-act="ped-hist-mas">Ver más (${all.length - N} más antiguos)</button>` : ''}
-    <p class="hint">Cada ítem guarda sus últimos 150 movimientos de pedidos. También están en la copia de seguridad (hoja PEDIDOS).</p>`;
+    <p class="hint">Manteniendo presionado un movimiento (con la clave del administrador) se puede eliminar: si era un cambio de cantidad, un «No pedir», un aplazamiento o un «Pedido realizado», se deshace y la necesidad vuelve a «Realizar pedidos». Cada ítem guarda sus últimos 150 movimientos de pedidos. También están en la copia de seguridad (hoja PEDIDOS).</p>`;
 }
-const PED_TIPO = { aplazado: 'Aplazado una semana', 'aplazado-fin': 'Aplazamiento quitado', realizado: 'Pedido realizado', cantidad: 'Cantidad a pedir cambiada', recibido: 'Recibido completo', parcial: 'Entrega parcial', anulado: 'Anulado', 'no-pedir': 'No pedir', sugerido: 'Pasado a pedir (consumo estimado)' };
+const PED_TIPO = { aplazado: 'Aplazado una semana', 'aplazado-fin': 'Aplazamiento quitado', realizado: 'Pedido realizado', restablecido: 'Lista de pedidos restablecida', quitado: 'Salió de la lista (ya no está en el P.P.)', cantidad: 'Cantidad a pedir cambiada', recibido: 'Recibido completo', parcial: 'Entrega parcial', anulado: 'Anulado', 'no-pedir': 'No pedir', sugerido: 'Pasado a pedir (consumo estimado)' };
 const Repo = {
   async load() {
     const [g, i] = await Promise.all([DB.getAll('grupos'), DB.getAll('items')]);
@@ -971,6 +971,7 @@ const Repo = {
       });
     });
     await Repo.load();
+    try { await Modelo.revisar([id], { pp: false }); } catch (e) { console.error(e); } /* 2.6.0: «Realizar pedidos» se recalcula con los datos nuevos */
     return guia;
   },
   async deleteItem(id) {
@@ -1044,7 +1045,7 @@ const Repo = {
           it.real = real; it.ultimoControl = controlAt; it.venceEl = venceEl; it.modificadoEn = controlAt;
           /* Bajo el PP pasa a «por pedir». Si el administrador ya había cambiado la cantidad a pedir, se respeta.
              Desde 1.9.0 el pedido en espera ya NO se da por recibido al contar más: se cierra al registrar el ingreso. */
-          const bajo = dec ? dec.pedir : real < it.esperada, q = dec ? dec.q : it.esperada - real;
+          const bajo = dec ? dec.pedir : real <= it.esperada, q = dec ? dec.q : it.esperada - real;
           pedir = it.pedir && it.pedir.fijo ? it.pedir /* 2.6.0: cantidad decidida por el usuario: sigue en la lista hasta que él la saque */
             : bajo && !aplazado(it, Date.parse(controlAt)) ? (it.pedir && it.pedir.manual ? it.pedir : { faltan: q, desde: controlAt }) : null; it.pedir = pedir; /* 2.4.2: un pedido aplazado no vuelve hasta su fecha */
           items.put(it);
@@ -1139,6 +1140,7 @@ const Repo = {
       });
     });
     await Repo.load();
+    try { await Modelo.revisar([id], { pp: false }); } catch (e) { console.error(e); }
   },
 
   /* ---------- Pedidos ---------- */
@@ -1176,6 +1178,56 @@ const Repo = {
       });
     });
     await Repo.load();
+  },
+  /* 2.6.0: «Restablecer lista de pedidos»: deshace las decisiones tomadas al armar el pedido (cantidades cambiadas, «No pedir»,
+     aplazamientos) y vuelve a calcular qué ítems hay que pedir y cuánto. No toca el P.P. ni los pedidos ya realizados. */
+  async restablecerPedidos() {
+    Lock.free();
+    const at = U.localISO(), gs = new Set(S.grupos.map(g => g.id)); let n = 0;
+    await DB.tx('items', 'readwrite', t => {
+      const st = t.objectStore('items');
+      S.items.filter(i => gs.has(i.grupoId) && (i.pedir || i.pedNo || i.aplazadoHasta || i.sugNo)).forEach(i0 => {
+        st.get(i0.id).onsuccess = t.g(e => { const it = e.target.result; if (!it) return;
+          if (it.pedir || it.pedNo || it.aplazadoHasta) logPed(it, 'restablecido', it.pedir ? it.pedir.faltan : null, 'lista de pedidos restablecida');
+          it.pedir = null; delete it.pedNo; delete it.sugNo; delete it.aplazadoHasta; it.modificadoEn = at; st.put(it); n++; });
+      });
+    });
+    await Repo.load();
+    await Modelo.revisar(null, { pp: false });
+    return n;
+  },
+  /* 2.6.0: eliminar un movimiento del historial de pedidos. Si era un cambio de cantidad, un «No pedir», un aplazamiento o un
+     «Pedido realizado», se deshace y la necesidad vuelve a «Realizar pedidos». */
+  async borrarPedLog(itemId, logId) {
+    Lock.free();
+    const at = U.localISO(); let res = null;
+    await DB.tx('items', 'readwrite', t => {
+      const st = t.objectStore('items');
+      st.get(itemId).onsuccess = t.g(e => {
+        const it = e.target.result; if (!it) throw new UserError('El ítem ya no existe.');
+        const l = Array.isArray(it.pedLog) ? it.pedLog : [], x = l.find(y => y.id === logId); if (!x) throw new UserError('Ese movimiento ya no está en el historial.');
+        const vuelve = q => { const r = Modelo.calc(Object.assign({}, it, { pedir: null })), n = r.pedir && r.q > 0 ? r.q : (q > 0 ? q : (r.q > 0 ? r.q : 1));
+          it.pedir = { faltan: n, desde: at }; return n; };
+        if (x.tipo === 'cantidad') {
+          if (it.pedir) { const sug = it.pedir.sugerido != null ? it.pedir.sugerido : it.pedir.faltan; it.pedir = { faltan: sug, desde: it.pedir.desde || at, estimado: it.pedir.estimado || undefined }; if (!it.pedir.estimado) delete it.pedir.estimado; res = { vuelve: sug }; }
+          else res = { vuelve: vuelve(x.cant) };
+        } else if (x.tipo === 'no-pedir') { delete it.pedNo; if (!it.pedir) res = { vuelve: vuelve(x.cant) }; }
+        else if (x.tipo === 'aplazado') { delete it.aplazadoHasta; if (!it.pedir) res = { vuelve: vuelve(x.cant) }; }
+        else if (x.tipo === 'realizado') {
+          if (!it.pedidoEn || x.at < it.pedidoEn) throw new UserError('Ese pedido ya se recibió o se anuló: no se puede deshacer desde acá.');
+          if ((it.ingresos || []).some(y => y.at >= x.at)) throw new UserError('Ya se registró mercadería después de ese pedido. Si no va a llegar el resto, anulá el saldo desde «Pendientes de recepción».');
+          const c = x.cant || 0, quedan = Math.max(0, (it.pedidoFaltan || 0) - c);
+          if (quedan > 0) { it.pedidoFaltan = quedan; it.pedidoTotal = Math.max(quedan, (it.pedidoTotal || 0) - c); }
+          else { it.pedidoEn = null; it.pedidoFaltan = null; it.pedidoTotal = null; it.pedidoParcialEn = null; it.pedidoUltEn = null; }
+          it.pedir = it.pedir ? Object.assign({}, it.pedir, { faltan: it.pedir.faltan + c }) : { faltan: c, desde: at };
+          res = { vuelve: it.pedir.faltan };
+        }
+        it.pedLog = l.filter(y => y.id !== logId); it.modificadoEn = at; st.put(it);
+      });
+    });
+    await Tomb.add([logId]); /* no vuelve desde otro teléfono */
+    await Repo.load();
+    return res;
   },
   /* El usuario cambia la cantidad a pedir (desde 2.4.2 sin clave: es responsabilidad de quien la cambia). Queda marcada como modificada y se respeta en los conteos siguientes */
   async setPedir(id, cantidad) {
@@ -1260,7 +1312,12 @@ const Repo = {
         const it = e.target.result;
         if (!it) throw new UserError('El ítem ya no existe.');
         if (!it.pedir) throw new UserError('Este ítem ya no está en «Realizar pedidos».');
-        logPed(it, 'no-pedir', it.pedir.faltan, 'la app sugería pedir');
+        /* 2.6.0: el P.P. no cambia; el ítem vuelve a los conteos y metas: se tiene que volver a contar dentro de la semana
+           (o antes, a la mitad de lo que se estima que dura el stock) */
+        const est = Analytics.stats(it), dur = est && est.dura != null && isFinite(est.dura) ? est.dura : null;
+        const k = dur == null ? 7 : Math.max(1, Math.min(7, Math.floor(dur / 2))), vence = U.addDays(U.dateKey(), k);
+        if (!it.venceEl || it.venceEl > vence) it.venceEl = vence;
+        logPed(it, 'no-pedir', it.pedir.faltan, `la app sugería pedir · volver a contar antes del ${U.fmtDate(it.venceEl)}`);
         it.pedir = null; it.pedNo = it.ultimoControl || 'nunca'; it.modificadoEn = at; st.put(it);
       });
     });
@@ -2072,9 +2129,15 @@ const Modelo = {
       Object.assign(r, { mu, muSupuesto: !(c0.rate != null && c0.rate > 0), gMes: null, s: it.esperada, sBase: it.esperada, S0: Math.ceil(mu * pl.L + (1 + m) * mu * C - 1e-9) });
     }
     const lote = Math.max(0, Number.isInteger(it.loteMin) ? it.loteMin : 0), mult = Math.max(1, Number.isInteger(it.multiplo) ? it.multiplo : 1);
-    r.S = Math.max(r.S0, r.s + Math.max(1, lote)); r.lote = lote; r.mult = mult;
+    { /* P.P. que manda: el guardado; el del modelo solo si lo va a reemplazar (y nunca uno cargado a mano después del último conteo) */
+      const ph = Array.isArray(it.ppHist) ? it.ppHist : [], u = ph.length ? ph[ph.length - 1] : null;
+      const aMano = !!(u && u.origen === 'manual' && (!last || String(u.at) > String(last.t)));
+      r.ppAMano = aMano; r.ppUso = !aMano && r.fiable && Modelo.difPP(it.esperada, r.sBase) ? r.sBase : it.esperada; }
+    r.S = Math.max(r.S0, Math.max(r.s, r.ppUso) + Math.max(1, lote)); r.lote = lote; r.mult = mult; /* 2.6.0: lo pedido siempre deja el stock por encima del P.P. que ve el usuario */
     r.stock = stock; r.IP = stock == null ? null : stock + O;
-    r.pedir = r.IP != null && (usable ? r.IP <= r.s : r.IP < r.s);
+    /* 2.6.0: se pide cuando el stock (más lo que viene en camino) queda igual o por debajo del P.P. que ve el usuario:
+       el guardado, o el nuevo del modelo si lo va a reemplazar */
+    r.pedir = r.IP != null && r.IP <= r.ppUso;
     let q = r.IP == null ? 0 : Math.max(0, Math.ceil(r.S - r.IP - 1e-9));
     if (q > 0) { q = Math.max(q, lote); q = Math.ceil(q / mult) * mult; }
     if (r.pedir && q < 1) q = Math.max(mult, lote, 1);
@@ -2091,17 +2154,21 @@ const Modelo = {
   },
   /* Revisión de todos los ítems (una vez por día al abrir la app) o de algunos: actualiza el PP guardado con el del modelo y pasa a
      «Realizar pedidos» (por estimación) lo que ya está en el punto de pedido sin esperar al conteo. Devuelve cuántos ítems cambió. */
-  async revisar(ids) {
+  async revisar(ids, opt) {
+    const conPP = !(opt && opt.pp === false); /* 2.6.0: las revisiones por cambios del usuario no tocan el P.P. (solo el conteo y la revisión diaria) */
     const gs = new Set(S.grupos.map(g => g.id)), now = Date.now(), at = U.localISO(), cambios = new Map();
     for (const it of S.items) {
       if (!gs.has(it.grupoId) || (ids && !ids.includes(it.id))) continue;
       if (!(Analytics.H.get(it.id) || []).length) continue;
       const r = Modelo.calc(it, { now }), ch = {};
-      if (r.fiable && Modelo.difPP(it.esperada, r.sBase)) ch.pp = r.sBase;
-      const no = (it.pedNo && it.pedNo === (it.ultimoControl || 'nunca')) || aplazado(it, now);
+      if (conPP && r.fiable && !r.ppAMano && Modelo.difPP(it.esperada, r.sBase)) ch.pp = r.sBase;
+      /* 2.6.0: después de «Pedido realizado» (aunque haya sido una parte de lo sugerido) no vuelve a la lista hasta un conteo nuevo */
+      const ultReal = (it.pedLog || []).filter(x => x.tipo === 'realizado').map(x => x.at).sort().pop();
+      const hecho = !!(it.pedidoEn && ultReal && (!it.ultimoControl || ultReal > it.ultimoControl));
+      const no = (it.pedNo && it.pedNo === (it.ultimoControl || 'nunca')) || aplazado(it, now) || hecho;
       if (!it.pedir) { if (r.pedir && !no) ch.pedir = { faltan: r.q, desde: at, estimado: true }; }
       else if (!it.pedir.manual && !it.pedir.fijo) {
-        if (it.pedir.estimado && !r.pedir) ch.quitar = true;
+        if (!r.pedir) ch.quitar = true; /* 2.6.0: ya no está en el punto de pedido (p. ej. bajó el P.P. o llegó mercadería): sale de la lista */
         else if (r.pedir && r.q > 0 && r.q !== it.pedir.faltan) ch.q = r.q;
       }
       if (Object.keys(ch).length) cambios.set(it.id, ch);
@@ -2114,7 +2181,7 @@ const Modelo = {
           const it = e.target.result; if (!it) return;
           if (ch.pp != null && ch.pp !== it.esperada) { it.ppHist = (Array.isArray(it.ppHist) ? it.ppHist : []).concat([{ id: U.uid('PP'), at, antes: it.esperada, nuevo: ch.pp, origen: 'modelo' }]).slice(-200); it.esperada = ch.pp; }
           if (ch.pedir && !it.pedir) { it.pedir = ch.pedir; logPed(it, 'sugerido', ch.pedir.faltan, 'stock estimado en el punto de pedido'); }
-          else if (ch.quitar && it.pedir && it.pedir.estimado && !it.pedir.manual && !it.pedir.fijo) it.pedir = null;
+          else if (ch.quitar && it.pedir && !it.pedir.manual && !it.pedir.fijo) { logPed(it, 'quitado', it.pedir.faltan, 'ya no está en el punto de pedido'); it.pedir = null; }
           else if (ch.q && it.pedir && !it.pedir.manual && !it.pedir.fijo) it.pedir = Object.assign({}, it.pedir, { faltan: ch.q });
           it.modificadoEn = at; st.put(it);
         });
@@ -2961,9 +3028,9 @@ const Exporter = {
       name: 'ITEMS',
       header: ['ID ítem', 'ID grupo', 'Grupo', 'Descripción', 'Código', 'Posición', 'Proveedor', 'Punto de pedido (PP)', 'Frecuencia de control (días)', 'Cantidad real vigente', 'Último control', 'Próximo vencimiento', 'Estado', 'Orden', 'Fecha de creación (ISO)', 'Último control (ISO)', 'Próximo vencimiento (ISO)', 'Pedir cantidad faltante', 'Pedir desde (ISO)', 'Pedido realizado el (ISO)', 'Pedido saldo pendiente', 'Consumo mensual (calculado)', 'Cantidad esperada hoy (calculado)', 'Duración estimada en días (calculado)', 'Ingresos detectados (calculado)', 'P.P. inicial', 'Origen del P.P. inicial', 'Última modificación del P.P.', 'Última modificación del P.P. (ISO)', 'Plazo de reposición (días)', 'Días de seguridad', 'Plazos de reposición observados (días)', 'P.P. recomendado (calculado)', 'Estado P.P. inteligente (calculado)', 'qrId', 'qrData', 'Pedido cantidad total', 'Última entrega parcial (ISO)', 'Cantidad a pedir sugerida', 'Cantidad a pedir modificada', 'Frecuencia automática', 'Modificado (ISO)',
         'Consumo mensual aproximado (cargado)', 'Consumo aproximado cargado el (ISO)', 'Frecuencia recomendada (calculado)', 'Frecuencia recomendada descartada', 'Descartada el (ISO)',
-        'Ítem crítico', 'Lote mínimo de compra', 'Múltiplo de compra', 'Último pedido agregado (ISO)', 'Punto de pedido hoy (calculado)', 'Stock objetivo (calculado)', 'Consumo diario actual (calculado)', 'Tendencia mensual del consumo (calculado)', 'Cantidad a pedir hoy (calculado)', 'Pedido aplazado hasta (ISO)', 'Consumo cargado: peso (días)', 'Frecuencia cargada a mano (días)', 'Frecuencia cargada a mano el (ISO)', 'Plazos observados antes del plazo cargado (días)', 'Marcas de cambio (JSON)', 'Valor de la unidad (AR$)'],
-      types: ['txt', 'txt', 's', 's', 'txt', 's', 's', 'n', 'n', 'n', 'dt', 'd', 's', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'n', 'n', 'n', 'n', 'n', 'n', 's', 'dt', 'txt', 'n', 'n', 'txt', 'n', 's', 'txt', 'txt', 'n', 'txt', 'n', 's', 's', 'txt', 'n', 'txt', 'n', 'n', 'txt', 's', 'n', 'n', 'txt', 'n', 'n', 'n', 'n', 'n', 'txt', 'n', 'n', 'txt', 'txt', 'txt', 'n'],
-      widths: [26, 26, 22, 38, 16, 26, 22, 12, 12, 12, 20, 14, 12, 8, 26, 26, 14, 12, 26, 26, 12, 12, 12, 12, 12, 12, 22, 20, 26, 12, 12, 22, 14, 14, 30, 64, 12, 26, 12, 12, 12, 26, 14, 26, 14, 14, 26, 10, 12, 12, 26, 14, 14, 14, 14, 14, 26, 12, 12, 26, 22, 30, 16],
+        'Ítem crítico', 'Lote mínimo de compra', 'Múltiplo de compra', 'Último pedido agregado (ISO)', 'Punto de pedido hoy (calculado)', 'Stock objetivo (calculado)', 'Consumo diario actual (calculado)', 'Tendencia mensual del consumo (calculado)', 'Cantidad a pedir hoy (calculado)', 'Pedido aplazado hasta (ISO)', 'Consumo cargado: peso (días)', 'Frecuencia cargada a mano (días)', 'Frecuencia cargada a mano el (ISO)', 'Plazos observados antes del plazo cargado (días)', 'Marcas de cambio (JSON)', 'Valor de la unidad (AR$)', '«No pedir» hasta otro control (control ISO)', 'Sugerencia descartada (control ISO)'],
+      types: ['txt', 'txt', 's', 's', 'txt', 's', 's', 'n', 'n', 'n', 'dt', 'd', 's', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'n', 'n', 'n', 'n', 'n', 'n', 's', 'dt', 'txt', 'n', 'n', 'txt', 'n', 's', 'txt', 'txt', 'n', 'txt', 'n', 's', 's', 'txt', 'n', 'txt', 'n', 'n', 'txt', 's', 'n', 'n', 'txt', 'n', 'n', 'n', 'n', 'n', 'txt', 'n', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt'],
+      widths: [26, 26, 22, 38, 16, 26, 22, 12, 12, 12, 20, 14, 12, 8, 26, 26, 14, 12, 26, 26, 12, 12, 12, 12, 12, 12, 22, 20, 26, 12, 12, 22, 14, 14, 30, 64, 12, 26, 12, 12, 12, 26, 14, 26, 14, 14, 26, 10, 12, 12, 26, 14, 14, 14, 14, 14, 26, 12, 12, 26, 22, 30, 16, 26, 26],
       rows: items.map(i => [i.id, i.grupoId, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', i.posicion || '', i.proveedor || '',
         i.esperada, freqOf(i), i.real, i.ultimoControl, i.venceEl, Status.label[Status.of(i, today)], i.orden || 0, i.creadoEn, i.ultimoControl, i.venceEl].concat(Analytics.cols(i), Smart.cols(i), [i.qrId || null, i.qrData || null,
           i.pedidoTotal > 0 ? i.pedidoTotal : null, i.pedidoParcialEn || null, i.pedir && i.pedir.sugerido != null ? i.pedir.sugerido : null, i.pedir && (i.pedir.manual || i.pedir.fijo) ? 'Sí' : null, i.freqAuto ? 'Sí' : null, i.modificadoEn || null].concat((() => {
@@ -2974,7 +3041,7 @@ const Exporter = {
             i.critico ? 'Sí' : null, Number.isInteger(i.loteMin) ? i.loteMin : null, Number.isInteger(i.multiplo) ? i.multiplo : null, i.pedidoUltEn || null,
             m ? m.s : null, m ? m.S : null, m ? r2(m.mu) : null, m && m.gMes != null ? r2(m.gMes * 100) : null, m && m.pedir ? m.q : null,
             i.aplazadoHasta || null, b && b.w > 0 ? b.w : null, i.freqUser && freqOk(i.freqUser.f) ? i.freqUser.f : null, i.freqUser && freqOk(i.freqUser.f) ? i.freqUser.at : null,
-            Array.isArray(i.plazosObsAnt) && i.plazosObsAnt.length ? i.plazosObsAnt.join(', ') : null, i._ts && Object.keys(i._ts).length ? JSON.stringify(i._ts) : null, typeof i.valorUnit === 'number' ? i.valorUnit : null];
+            Array.isArray(i.plazosObsAnt) && i.plazosObsAnt.length ? i.plazosObsAnt.join(', ') : null, i._ts && Object.keys(i._ts).length ? JSON.stringify(i._ts) : null, typeof i.valorUnit === 'number' ? i.valorUnit : null, i.pedNo || null, i.sugNo || null];
         })())))
     };
     /* INGRESOS: recepciones de mercadería (desde 1.9.0), separadas de los conteos */
@@ -3268,7 +3335,9 @@ const Importer = {
         critico, loteMin: lmi.ok && lmi.n >= 1 ? lmi.n : null, multiplo: mlt.ok && mlt.n >= 1 ? mlt.n : null, valorUnit, pedidoUltEn: pult || null,
         pedir: hasP ? (pf.ok && pf.n > 0 ? Object.assign({ faltan: pf.n, desde: pd || ultimo || now }, pman && psug.ok ? { manual: pf.n !== psug.n, sugerido: psug.n, fijo: true } : {}) : null) : undefined, pedidoEn: pe || null, pedidoFaltan: pq.ok ? pq.n : null,
         pedidoTotal: pe && ptot.ok && ptot.n > 0 ? ptot.n : (pe && pq.ok ? pq.n : null), pedidoParcialEn: pe && pq.ok && pq.n > 0 && ppar ? ppar : null, ingresos: [],
-        aplazadoHasta: (() => { const a = Importer.str(rec.get('Pedido aplazado hasta (ISO)')); const v = a ? U.parseDateAny(a) : null; return v || undefined; })()
+        aplazadoHasta: (() => { const a = Importer.str(rec.get('Pedido aplazado hasta (ISO)')); const v = a ? U.parseDateAny(a) : null; return v || undefined; })(),
+        /* 2.6.0: «No pedir» y sugerencias descartadas también viajan en el Excel (antes se perdían y el ítem volvía a «Realizar pedidos») */
+        pedNo: Importer.str(rec.get('«No pedir» hasta otro control (control ISO)')) || undefined, sugNo: Importer.str(rec.get('Sugerencia descartada (control ISO)')) || undefined
       });
     });
     if (qrNuevos) warn(`${qrNuevos} ${U.plural(qrNuevos, 'ítem no traía', 'ítems no traían')} código QR (archivo de una versión anterior): se ${U.plural(qrNuevos, 'generó', 'generaron')} automáticamente a partir del ID del ítem.`);
@@ -4158,6 +4227,12 @@ const Pedidos = {
       .sort((a, b) => ((a.g.orden || 0) - (b.g.orden || 0)) || String(a.g.id).localeCompare(String(b.g.id)) || ((a.it.orden || 0) - (b.it.orden || 0)) || String(a.it.id).localeCompare(String(b.it.id)));
   },
   count() { return Pedidos.list().length; },
+  /* 2.6.0: al mirar «Pedidos» se recalcula la lista con los datos actuales (sin tocar el P.P.) */
+  _auto: 0,
+  auto() {
+    if (Date.now() - Pedidos._auto < 4000) return; Pedidos._auto = Date.now();
+    setTimeout(async () => { try { const n = await Modelo.revisar(null, { pp: false }); if (n && UI.view === 'pedidos') render(); } catch (e) { console.error(e); } }, 30);
+  },
   /* 2.4.2: pedidos aplazados (vuelven solos a «Realizar pedidos» cuando vence el aplazamiento, si siguen haciendo falta) */
   aplazados() {
     const gm = new Map(S.grupos.map(g => [g.id, g])), now = Date.now();
@@ -4361,6 +4436,7 @@ function metasSection() {
 }
 
 function viewPedidos() {
+  Pedidos.auto();
   const tab = ['recep', 'hist'].includes(UI.pedTab) ? UI.pedTab : 'hacer';
   const l = Pedidos.list(), n = l.length, r = Pedidos.recepcion(), m = r.length, sg = Pedidos.sugeridos(), ap = Pedidos.aplazados();
   const sub = `<div class="subbar">${n} por pedir${ap.length ? ` · ${ap.length} ${U.plural(ap.length, 'aplazado', 'aplazados')}` : ''}${sg.length ? ` · ${sg.length} ${U.plural(sg.length, 'sugerido', 'sugeridos')} por consumo` : ''} · ${m} ${U.plural(m, 'pendiente', 'pendientes')} de recepción</div>`;
@@ -4382,7 +4458,7 @@ function viewPedidos() {
   const apRows = ap.map(({ it, g }) => `<article class="pd"><div class="pdb"><div class="pdn">${ESC(it.descripcion)}</div>
     <div class="pdm">${ESC(g.icono)} ${ESC(g.nombre)}${meta(it)}</div><span class="chip warn">Aplazado hasta el ${U.fmtDate(it.aplazadoHasta)}</span></div>
     <div class="pdacts"><button class="btn ghost pdbtn" data-act="ped-desaplazar" data-id="${it.id}"><span>Quitar aplazamiento</span></button></div></article>`).join('');
-  const hacer = `<div class="sech" style="margin-top:.2rem"><h2>Realizar pedidos</h2></div>${n
+  const hacer = `<div class="sech" style="margin-top:.2rem"><h2>Realizar pedidos</h2><button class="pdlink" data-act="ped-reset">Restablecer lista</button></div>${n
     ? `<button class="btn primary block" style="margin:0 0 .9rem" data-act="copy-pedidos">${ICON.copy} Copiar lista de pedidos</button>${totBox}<div class="plist">${rows}</div>
        <p class="hint">«Copiar lista de pedidos» deja una línea por artículo (cantidad a pedir, ítem, código, proveedor y detalle) lista para pegar en WhatsApp y de ahí en Excel. La cantidad sugerida es la que falta para llegar al stock objetivo (lo que se consume mientras llega el pedido + ${PPCfg.v.cobertura} días con ${Math.round(PPCfg.v.margen * 100)} % de reserva), descontando lo que ya está en camino. Podés cambiarla con «Cambiar», postergarla con «Aplazar 1 semana» (sale de la lista, sigue con sus controles y en una semana vuelve con la cantidad que haga falta en ese momento) o descartarla con «No pedir» (no se vuelve a sugerir hasta un nuevo conteo). Al tocar «Pedido realizado» el ítem pasa a «Pedidos pendientes de recepción».</p>`
     : sg.length ? '<p class="hint">No hay pedidos confirmados por un conteo. Mirá los sugeridos por consumo, abajo.</p>' : `<div class="empty"><div class="eico">${ICON.check}</div><h3>Todo al día</h3><p>Cuando el stock (contado o estimado) más lo que ya viene en camino llegue al punto de pedido, el ítem aparecerá aquí para pedirlo.</p></div>`}
@@ -4634,9 +4710,18 @@ const HistEdit = {
       await Tomb.add([id]); /* lápida del registro anterior: no vuelve desde otro teléfono */
       await Repo.load(); await Analytics.load();
     });
+    try { await Modelo.revisar([itemId], { pp: false }); } catch (e) { console.error(e); }
     return nuevo;
   }
 };
+/* 2.6.0: mantener presionado un movimiento del historial de pedidos */
+async function openPedRec(itemId, logId) {
+  if (!(await Admin.pedir('Eliminar un movimiento del historial de pedidos es una tarea del administrador.'))) return;
+  const it = Repo.item(itemId), x = it && (it.pedLog || []).find(y => y.id === logId); if (!x) { toast('Ese movimiento ya no está en el historial.', 'bad'); return; }
+  const deshace = { cantidad: 'Se deshace el cambio de cantidad y vuelve la cantidad sugerida.', 'no-pedir': 'Se deshace el «No pedir»: la necesidad vuelve a «Realizar pedidos».', aplazado: 'Se quita el aplazamiento: la necesidad vuelve a «Realizar pedidos».', realizado: 'Se deshace el pedido: sale de «Pendientes de recepción» y vuelve a «Realizar pedidos».' }[x.tipo];
+  ctxSheet(`${ESC(it.descripcion)}<br><small>${ESC(PED_TIPO[x.tipo] || x.tipo)}${x.cant != null ? ' · ' + x.cant + ' unid.' : ''} · ${U.fmtDateTime(x.at)}</small>${deshace ? `<br><small>${deshace}</small>` : ''}`,
+    [{ act: 'pedrec-del', id: itemId + '|' + logId, icon: ICON.trash, label: deshace ? 'Eliminar y deshacer' : 'Eliminar del historial', cls: 'danger' }]);
+}
 async function openHistRec(itemId, ref) {
   if (!(await Admin.pedir('Corregir o eliminar un registro del historial es una tarea del administrador.'))) return;
   const x = await HistEdit.get(itemId, ref), t = HistEdit.KIND[x.kind];
@@ -5010,6 +5095,7 @@ function ctxSheet(title, rows) {
   Layer.open(n);
 }
 function openContext(kind, id) {
+  if (kind === 'pedrec') { const i = id.indexOf('|'); openPedRec(id.slice(0, i), id.slice(i + 1)).catch(fail); return; }
   if (kind === 'hrec') { const i = id.indexOf('|'); openHistRec(id.slice(0, i), id.slice(i + 1)).catch(fail); return; }
   if (kind === 'group') {
     const g = Repo.group(id); if (!g) return;
@@ -5299,7 +5385,10 @@ const AddXl = {
       const tk = o => (o._ts && typeof o._ts === 'object' && (o._ts.ultimoControl || o._ts.real)) ? [String(o._ts.ultimoControl || ''), String(o._ts.real || '')].sort().pop() : null;
       const kf = tk(f), kc = tk(c), sub = o => AddXl.CONTEO.map(k => o[k] === undefined ? null : o[k]);
       const uf = kf != null && kc != null ? kf : String(f.ultimoControl || ''), uc = kf != null && kc != null ? kc : String(c.ultimoControl || '');
-      if (AddXl.gana(uf, uc, sub(f), sub(c))) { toma(AddXl.CONTEO, null); AddXl.CONTEO.forEach(k => { if (f._ts && f._ts[k]) ts[k] = f._ts[k]; }); if (f._ts && f._ts.real) ts.real = f._ts.real; } }
+      if (AddXl.gana(uf, uc, sub(f), sub(c))) { toma(AddXl.CONTEO, null); AddXl.CONTEO.forEach(k => { if (f._ts && f._ts[k]) ts[k] = f._ts[k]; }); if (f._ts && f._ts.real) ts.real = f._ts.real; }
+      /* 2.6.0: la fecha del próximo control también cambia sin contar («No pedir», frecuencia): va por su propia marca */
+      const vf = f._ts && f._ts.venceEl, vc = c._ts && c._ts.venceEl;
+      if (vf && vc) { if (AddXl.gana(vf, vc, f.venceEl, c.venceEl)) { it.venceEl = f.venceEl; ts.venceEl = vf; } else { it.venceEl = c.venceEl; ts.venceEl = vc; } } }
     { const tf = AddXl.tsGrupo(f, AddXl.PEDIDO, AddXl.ult), tc = AddXl.tsGrupo(c, AddXl.PEDIDO, AddXl.ult), sub = o => AddXl.PEDIDO.map(k => o[k] === undefined ? null : o[k]); if (AddXl.gana(tf, tc, sub(f), sub(c))) toma(AddXl.PEDIDO, tf); } /* estado del pedido: el del último movimiento */
     it.ingresos = AddXl.union(c.ingresos, f.ingresos); it.salidas = AddXl.union(c.salidas, f.salidas, 500); it.pedLog = AddXl.union(c.pedLog, f.pedLog, 150); it.ppHist = AddXl.union(c.ppHist, f.ppHist, 200);
     if (it.ppInicial == null && f.ppInicial != null) { it.ppInicial = f.ppInicial; it.ppInicialOrigen = f.ppInicialOrigen; }
@@ -7142,6 +7231,15 @@ const A = {
     const ok = await confirmDialog({ title: 'Eliminar ítem', msg: '¿Seguro que quiere eliminar este ítem? También se eliminarán sus registros históricos.', yes: 'Sí, eliminar', no: 'No, cancelar', danger: true });
     if (!ok) return;
     await Repo.deleteItem(it.id); delete UI.drafts[it.id]; render(); toast('Ítem eliminado');
+  },
+  async 'ped-reset'() {
+    const ok = await confirmDialog({ title: '¿Restablecer la lista de pedidos?', msg: 'Se deshacen las decisiones tomadas al armar el pedido: cantidades cambiadas, «No pedir» y aplazamientos. La app vuelve a calcular qué ítems hay que pedir y cuánto. No cambia ningún P.P. ni los pedidos ya realizados.', yes: 'Restablecer' });
+    if (!ok) return;
+    try { await Repo.restablecerPedidos(); render(); toast(`Lista restablecida: ${Pedidos.count()} ${U.plural(Pedidos.count(), 'ítem', 'ítems')} para pedir`); } catch (e) { fail(e); }
+  },
+  async 'pedrec-del'(el) {
+    const id = el.dataset.id, i = id.indexOf('|'), iid = id.slice(0, i), lid = id.slice(i + 1);
+    Layer.closeAllThen(async () => { try { const r = await Repo.borrarPedLog(iid, lid); render(); toast(r && r.vuelve ? `Movimiento eliminado: volvió a «Realizar pedidos» (pedir ${r.vuelve})` : 'Movimiento eliminado del historial'); } catch (e) { fail(e); } });
   },
   'hrec-edit'(el) { const id = el.dataset.id, i = id.indexOf('|'); Layer.closeAllThen(() => openHistRecEdit(id.slice(0, i), id.slice(i + 1)).catch(fail)); },
   'hrec-del'(el) { const id = el.dataset.id, i = id.indexOf('|'); Layer.closeAllThen(() => delHistRec(id.slice(0, i), id.slice(i + 1)).catch(fail)); },
