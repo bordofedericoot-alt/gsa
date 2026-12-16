@@ -233,6 +233,7 @@ body.noscroll .main{overflow:hidden}
 .tlg{display:flex;gap:.8rem;margin-bottom:.4rem}.tlg>div{flex:1;min-width:0}.tlg b{overflow-wrap:anywhere}
 .tlg .neg{color:var(--bad)}.tlg .pos{color:var(--brand)}
 .tlf{font-size:.72rem;color:var(--mut);border-top:1px solid var(--line);padding-top:.4rem;word-break:break-all}
+.tlf.edit{color:var(--warn,#B26A00);word-break:normal;display:flex;gap:.35rem;align-items:flex-start}.tlf.edit svg{width:14px;height:14px;flex:none;margin-top:.1rem}
 #toast{position:fixed;left:50%;bottom:5.2rem;transform:translateX(-50%);max-width:min(92vw,34rem);background:#1F2D35;color:#fff;padding:.7rem 1rem;border-radius:12px;z-index:200;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
 #toast.show{opacity:1}
 #toast.bad{background:#8E1B15}
@@ -522,7 +523,7 @@ Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/L
 /* =====================================================================
    CONTROL DE STOCK — módulo núcleo
    ===================================================================== */
-const APP_VERSION = '2.6.0'; /* 2.6.0: los dos informes piden la clave del administrador; «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
+const APP_VERSION = '2.6.0'; /* 2.6.0: combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la clave del administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
 const APP_NAME = 'GSA · Gestión de Stock Asistida';
 const GSA_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/><rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/><rect x="100" y="226" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><rect x="100" y="392" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><text x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></svg>';
 const BACKUP_FORMAT = 7; /* 7 (2.4.0) = en ITEMS: ítem crítico, lote mínimo y múltiplo de compra, y columnas calculadas del modelo de reposición. Los formatos 1 a 6 siguen importándose.
@@ -786,7 +787,7 @@ const StorageInfo = {
 /* =====================================================================
    LÓGICA DE NEGOCIO: grupos, ítems, control, vencimientos, historial, búsqueda
    ===================================================================== */
-const byOrden = (a, b) => ((a.orden || 0) - (b.orden || 0)) || String(a.creadoEn || '').localeCompare(String(b.creadoEn || ''));
+const byOrden = (a, b) => ((a.orden || 0) - (b.orden || 0)) || String(a.creadoEn || '').localeCompare(String(b.creadoEn || '')) || String(a.id).localeCompare(String(b.id));
 
 /* ---------- Estado de un ítem (derivado, nunca se guarda) ---------- */
 const Status = {
@@ -855,6 +856,8 @@ const Repo = {
     const [g, i] = await Promise.all([DB.getAll('grupos'), DB.getAll('items')]);
     S.grupos = g.sort(byOrden);
     S.items = i.sort(byOrden);
+    let mx = ''; g.concat(i).forEach(x => { if (x._ts && typeof x._ts === 'object') for (const k in x._ts) { const t = x._ts[k]; if (typeof t === 'string' && t > mx) mx = t; } });
+    if (mx && typeof Stamp !== 'undefined') Stamp.seen(mx); /* el reloj híbrido nunca queda por detrás de una marca guardada */
   },
   group(id) { return S.grupos.find(g => g.id === id); },
   item(id) { return S.items.find(i => i.id === id); },
@@ -1827,7 +1830,7 @@ const Modelo = {
     const sup = (cond) => { let a = 0, b = hi; for (let i = 0; i < 48; i++) { const m = (a + b) / 2; if (cond(pp(m))) a = m; else b = m; } return a; };
     const mHi = sup(v => v <= X), mLo = p0 >= X ? 0 : sup(v => v < X), mes = Math.round(((mLo + mHi) / 2) * 1000) / 1000;
     const r = Modelo.calc(mk(mes), { now }), v = r.sB0;
-    return { pp: v, base: { mes, at, w: W }, at, msg: `P.P. ${v}: la app lo toma como punto de partida (${mes < 0.05 ? 'supone que por ahora casi no se consume' : `supone un consumo de ${fmt(mes)} por mes desde hoy`}) y lo sigue ajustando con los conteos.` };
+    return { pp: v, base: { mes: Math.round(mes * 100) / 100, at, w: W }, at, msg: `P.P. ${v}: la app lo toma como punto de partida (${mes < 0.05 ? 'supone que por ahora casi no se consume' : `supone un consumo de ${fmt(mes)} por mes desde hoy`}) y lo sigue ajustando con los conteos.` };
   },
   vth(f, d, P) { const x = d + P / 2; return Math.max(0, f.vaa + 2 * x * f.vag + x * x * f.vgg); },
   /* Tramos entre conteos: mismos criterios que Flow.walk (lo que aumentó sin ingreso registrado no es consumo) */
@@ -2931,9 +2934,9 @@ const Exporter = {
 
     const gs = {
       name: 'GRUPOS',
-      header: ['ID grupo', 'Nombre', 'Icono', 'Fecha de creación', 'Estado', 'Orden', 'Fecha de creación (ISO)'],
-      types: ['txt', 's', 's', 'dt', 's', 'n', 'txt'], widths: [26, 30, 8, 20, 10, 8, 26],
-      rows: grupos.map(g => [g.id, g.nombre, g.icono, g.creadoEn, g.estado || 'activo', g.orden || 0, g.creadoEn])
+      header: ['ID grupo', 'Nombre', 'Icono', 'Fecha de creación', 'Estado', 'Orden', 'Fecha de creación (ISO)', 'Marcas de cambio (JSON)', 'Modificado el (ISO)'],
+      types: ['txt', 's', 's', 'dt', 's', 'n', 'txt', 'txt', 'txt'], widths: [26, 30, 8, 20, 10, 8, 26, 30, 26],
+      rows: grupos.map(g => [g.id, g.nombre, g.icono, g.creadoEn, g.estado || 'activo', g.orden || 0, g.creadoEn, g._ts && Object.keys(g._ts).length ? JSON.stringify(g._ts) : null, g.modificadoEn || null])
     };
     const is = {
       name: 'ITEMS',
@@ -2958,17 +2961,17 @@ const Exporter = {
     /* INGRESOS: recepciones de mercadería (desde 1.9.0), separadas de los conteos */
     const OR_ING = { qr: 'Código QR', recepcion: 'Pedidos / ítem', conteo: 'Detectado al contar', manual: 'Manual', archivo: 'Importado' };
     const igRows = [];
-    items.forEach(i => Flow.list(i).forEach(x => igRows.push([x.id, i.id, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', x.at, x.cant, x.pedidoEn || null, x.saldo == null ? null : x.saldo, OR_ING[x.origen] || x.origen || '', x.at, x.pedidoEn || null])));
+    items.forEach(i => Flow.list(i).forEach(x => igRows.push([x.id, i.id, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', x.at, x.cant, x.pedidoEn || null, x.saldo == null ? null : x.saldo, OR_ING[x.origen] || x.origen || '', x.at, x.pedidoEn || null, (x => x && x.editado ? JSON.stringify(x.editado) : null)(x)])));
     igRows.sort((x, y) => String(x[5]).localeCompare(String(y[5])) || String(x[0]).localeCompare(String(y[0])));
-    const igs = { name: 'INGRESOS', header: ['ID ingreso', 'ID ítem', 'Grupo', 'Ítem (al momento)', 'Código', 'Fecha y hora del ingreso', 'Cantidad ingresada', 'Pedido del', 'Saldo pendiente después', 'Registrado desde', 'Fecha y hora del ingreso (ISO)', 'Pedido del (ISO)'],
-      types: ['txt', 'txt', 's', 's', 'txt', 'dt', 'n', 'dt', 'n', 's', 'txt', 'txt'], widths: [28, 26, 22, 38, 16, 20, 12, 20, 12, 20, 26, 26], rows: igRows };
+    const igs = { name: 'INGRESOS', header: ['ID ingreso', 'ID ítem', 'Grupo', 'Ítem (al momento)', 'Código', 'Fecha y hora del ingreso', 'Cantidad ingresada', 'Pedido del', 'Saldo pendiente después', 'Registrado desde', 'Fecha y hora del ingreso (ISO)', 'Pedido del (ISO)', 'Corrección (JSON)'],
+      types: ['txt', 'txt', 's', 's', 'txt', 'dt', 'n', 'dt', 'n', 's', 'txt', 'txt', 'txt'], widths: [28, 26, 22, 38, 16, 20, 12, 20, 12, 20, 26, 26, 30], rows: igRows };
     const rts = Exporter.retSheet(items, gById), pls = Exporter.pedSheet(items, gById);
     const hs = {
       name: 'HISTORIAL COMPLETO',
-      header: ['ID histórico', 'ID ítem', 'ID grupo', 'Grupo (al momento)', 'Descripción (al momento)', 'Código (al momento)', 'Posición (al momento)', 'Punto de pedido (al momento)', 'Cantidad real', 'Diferencia', 'Fecha y hora del control', 'Vencimiento', 'Fecha y hora del control (ISO)', 'Vencimiento (ISO)'],
-      types: ['txt', 'txt', 'txt', 's', 's', 'txt', 's', 'n', 'n', 'n', 'dt', 'd', 'txt', 'txt'],
-      widths: [28, 26, 26, 22, 38, 16, 26, 14, 12, 11, 20, 14, 26, 14],
-      rows: hist.map(h => [h.id, h.itemId, h.grupoId, h.grupoNombre, h.descripcion, h.codigo || '', h.posicion || '', h.esperada, h.real, h.diferencia, h.controlAt, h.venceEl, h.controlAt, h.venceEl])
+      header: ['ID histórico', 'ID ítem', 'ID grupo', 'Grupo (al momento)', 'Descripción (al momento)', 'Código (al momento)', 'Posición (al momento)', 'Punto de pedido (al momento)', 'Cantidad real', 'Diferencia', 'Fecha y hora del control', 'Vencimiento', 'Fecha y hora del control (ISO)', 'Vencimiento (ISO)', 'Corrección (JSON)'],
+      types: ['txt', 'txt', 'txt', 's', 's', 'txt', 's', 'n', 'n', 'n', 'dt', 'd', 'txt', 'txt', 'txt'],
+      widths: [28, 26, 26, 22, 38, 16, 26, 14, 12, 11, 20, 14, 26, 14, 30],
+      rows: hist.map(h => [h.id, h.itemId, h.grupoId, h.grupoNombre, h.descripcion, h.codigo || '', h.posicion || '', h.esperada, h.real, h.diferencia, h.controlAt, h.venceEl, h.controlAt, h.venceEl, (x => x && x.editado ? JSON.stringify(x.editado) : null)(h)])
     };
     /* Matriz histórica: una columna por fecha de control (último control del día) */
     const itemIds = new Set(items.map(i => i.id));
@@ -3031,7 +3034,10 @@ const Exporter = {
       ['nota_modelo', 'Desde la versión 2.4.0 el punto de pedido y la cantidad a pedir los calcula el modelo de reposición (consumo con tendencia, plazo del proveedor y nivel de servicio). En ITEMS, «Ítem crítico», «Lote mínimo de compra», «Múltiplo de compra» y «Último pedido agregado (ISO)» SÍ se importan; las columnas «(calculado)» son de consulta.'],
       ['nota_retiros', 'Desde la versión 2.1.0 la hoja RETIROS guarda lo que se sacó del depósito entre conteos y PEDIDOS el historial de pedidos (realizados, recibidos, anulados, «No pedir», cambios de cantidad). Ambas SÍ se importan. La columna «Modificado (ISO)» de ITEMS se usa al combinar copias de varios teléfonos: gana el dato más reciente.']);
     const cs = { name: 'CONFIGURACIÓN', header: ['Clave', 'Valor'], types: ['txt', 's'], widths: [22, 90], rows: cfgRows };
-    return { sheets: [gs, is, hs, igs, rts, pls, ms, mts, mps, cps, ins, pps, cs], counts: { grupos: grupos.length, items: items.length, historial: hist.length, fechas: dates.length, metasPers: cgl.length } };
+    /* 2.6.0: todas las lápidas (lo borrado o corregido), una por fila: así ninguna copia vuelve a traer lo borrado, sin límite */
+    const bs = { name: 'BORRADOS', header: ['ID borrado', 'Borrado el (ISO)'], types: ['txt', 'txt'], widths: [34, 26],
+      rows: Object.entries(typeof Tomb !== 'undefined' ? Tomb.v || {} : {}).sort((a, b) => a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0).map(([k, at]) => [k, at]) };
+    return { sheets: [gs, is, hs, igs, rts, pls, ms, mts, mps, cps, ins, pps, cs, bs], counts: { grupos: grupos.length, items: items.length, historial: hist.length, fechas: dates.length, metasPers: cgl.length } };
   },
 
   /* PEDIDOS: historial de movimientos de pedidos (desde 2.1.0) */
@@ -3044,10 +3050,10 @@ const Exporter = {
   },
   retSheet(items, gById) {
     const rows = [];
-    items.forEach(i => Flow.sal(i).forEach(x => rows.push([x.id, i.id, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', x.at, x.cant, x.nota || '', x.at])));
+    items.forEach(i => Flow.sal(i).forEach(x => rows.push([x.id, i.id, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', x.at, x.cant, x.nota || '', x.at, (x => x && x.editado ? JSON.stringify(x.editado) : null)(x)])));
     rows.sort((x, y) => String(x[5]).localeCompare(String(y[5])) || String(x[0]).localeCompare(String(y[0])));
-    return { name: 'RETIROS', header: ['ID retiro', 'ID ítem', 'Grupo', 'Ítem', 'Código', 'Fecha y hora del retiro', 'Cantidad retirada', 'Para qué / quién', 'Fecha y hora del retiro (ISO)'],
-      types: ['txt', 'txt', 's', 's', 'txt', 'dt', 'n', 's', 'txt'], widths: [28, 26, 22, 38, 16, 20, 12, 30, 26], rows };
+    return { name: 'RETIROS', header: ['ID retiro', 'ID ítem', 'Grupo', 'Ítem', 'Código', 'Fecha y hora del retiro', 'Cantidad retirada', 'Para qué / quién', 'Fecha y hora del retiro (ISO)', 'Corrección (JSON)'],
+      types: ['txt', 'txt', 's', 's', 'txt', 'dt', 'n', 's', 'txt', 'txt'], widths: [28, 26, 22, 38, 16, 20, 12, 30, 26, 30], rows };
   },
   async nextName() {
     const date = U.dateKey();
@@ -3101,6 +3107,8 @@ const Exporter = {
    IMPORTACIÓN (vista previa → confirmación → aplicación atómica)
    ===================================================================== */
 const Importer = {
+  /* 2.6.0: corrección hecha por el administrador (columna «Corrección (JSON)») */
+  editado(rec) { try { const t = Importer.str(rec.get('Corrección (JSON)')), o = t ? JSON.parse(t) : null; return o && typeof o === 'object' && o.at ? { editado: o } : {}; } catch (_) { return {}; } },
   table(sheet, required, label) {
     const hdr = (sheet.rows[0] || []).map(h => U.hkey(h));
     const missing = required.filter(r => !hdr.includes(U.hkey(r)));
@@ -3164,7 +3172,10 @@ const Importer = {
       if (!creadoEn) { creadoEn = (curG.get(id) || {}).creadoEn || now; warn(`GRUPOS fila ${rec.row}: fecha de creación ausente o inválida; se usó otra.`); }
       const o = Importer.int(rec.get('Orden'));
       seenG.add(id);
-      grupos.push({ id, nombre, icono: V.icono(Importer.str(rec.get('Icono'))), creadoEn, orden: o.ok ? o.n : grupos.length + 1, estado: Importer.str(rec.get('Estado')) || 'activo' });
+      const gx = { id, nombre, icono: V.icono(Importer.str(rec.get('Icono'))), creadoEn, orden: o.ok ? o.n : grupos.length + 1, estado: Importer.str(rec.get('Estado')) || 'activo' };
+      try { const tj = Importer.str(rec.get('Marcas de cambio (JSON)')), t = tj ? JSON.parse(tj) : null; if (t && typeof t === 'object' && !Array.isArray(t)) { gx._ts = {}; Object.entries(t).forEach(([k, v]) => { if (typeof v === 'string') gx._ts[k] = v; }); } } catch (_) { }
+      { const me = Importer.str(rec.get('Modificado el (ISO)')); if (me) gx.modificadoEn = me; }
+      grupos.push(gx);
     });
     const gIds = new Set(grupos.map(g => g.id));
     const gKnown = id => gIds.has(id);
@@ -3258,7 +3269,7 @@ const Importer = {
         if (!id || seenIn.has(id) || !c.ok || c.n < 1 || !at) { bad++; return; }
         const sd = Importer.int(rec.get('Saldo pendiente después'));
         seenIn.add(id);
-        it.ingresos.push({ id, at, cant: c.n, origen: orMap[U.hkey(Importer.str(rec.get('Registrado desde')))] || 'archivo', pedidoEn: Importer.dateOf(rec, 'Pedido del (ISO)', 'Pedido del') || null, saldo: sd.ok ? sd.n : null });
+        it.ingresos.push({ id, at, cant: c.n, origen: orMap[U.hkey(Importer.str(rec.get('Registrado desde')))] || 'archivo', pedidoEn: Importer.dateOf(rec, 'Pedido del (ISO)', 'Pedido del') || null, saldo: sd.ok ? sd.n : null, ...Importer.editado(rec) });
         ingCount++;
       });
       if (orph) warn(`INGRESOS: ${orph} ${U.plural(orph, 'ingreso pertenece', 'ingresos pertenecen')} a ítems que no están en el archivo y no se importó.`);
@@ -3275,7 +3286,7 @@ const Importer = {
         if (!it) { orph++; return; }
         const c = Importer.int(rec.get('Cantidad retirada')), at = Importer.dateOf(rec, 'Fecha y hora del retiro (ISO)', 'Fecha y hora del retiro');
         if (!id || seen.has(id) || !c.ok || c.n < 1 || !at) { bad++; return; }
-        seen.add(id); it.salidas.push({ id, at, cant: c.n, nota: V.texto(Importer.str(rec.get('Para qué / quién')), 80) }); retCount++;
+        seen.add(id); it.salidas.push({ id, at, cant: c.n, nota: V.texto(Importer.str(rec.get('Para qué / quién')), 80), ...Importer.editado(rec) }); retCount++;
       });
       if (orph) warn(`RETIROS: ${orph} ${U.plural(orph, 'retiro pertenece', 'retiros pertenecen')} a ítems que no están en el archivo y no se importó.`);
       if (bad) warn(`RETIROS: ${bad} ${U.plural(bad, 'fila no es válida', 'filas no son válidas')} (ID, cantidad o fecha); se omitieron.`);
@@ -3314,7 +3325,7 @@ const Importer = {
       historial.push({
         id, itemId, grupoId: Importer.str(rec.get('ID grupo')), grupoNombre: Importer.str(rec.get('Grupo (al momento)')),
         descripcion: Importer.str(rec.get('Descripción (al momento)')), codigo: Importer.str(rec.get('Código (al momento)')), posicion: Importer.str(rec.get('Posición (al momento)')),
-        esperada: esp.n, real: real.n, diferencia: real.n - esp.n, controlAt, venceEl: vence
+        esperada: esp.n, real: real.n, diferencia: real.n - esp.n, controlAt, venceEl: vence, ...Importer.editado(rec)
       });
     });
 
@@ -3444,7 +3455,9 @@ const Importer = {
     return {
       fileName: file.name, counts, errors, warnings, notas, prefs, adminClave,
       current: { grupos: cur.grupos.length, items: cur.items.length, historial: cur.historial.length },
-      model: { grupos, items, historial, metas, custom, ppCfg, borrados: (() => { try { const o = JSON.parse(config['borrados json'] || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (_) { return {}; } })() }, today
+      model: { grupos, items, historial, metas, custom, ppCfg, borrados: (() => { let o = {}; try { const x = JSON.parse(config['borrados json'] || '{}'); if (x && typeof x === 'object' && !Array.isArray(x)) o = x; } catch (_) { }
+        if (by.borrados) Importer.table(by.borrados, ['ID borrado', 'Borrado el (ISO)'], 'BORRADOS').forEach(rec => { const k = Importer.str(rec.get('ID borrado')), at = Importer.str(rec.get('Borrado el (ISO)')); if (k && at && (!o[k] || o[k] < at)) o[k] = at; });
+        return o; })() }, today
     };
   },
 
@@ -3479,7 +3492,9 @@ const Importer = {
     const { model, prefs } = prev;
     await Lock.run('Restauración completa', async () => {
       await Importer.snapshotTemp('importación de «' + (prev.fileName || 'una copia') + '»'); // copia temporal del inventario actual
-      await DB.tx(['grupos', 'items', 'historial', 'meta'], 'readwrite', t => {
+      /* 2.6.0: se guardan las marcas de cambio que trae el archivo (sin volver a marcar todo con la hora de hoy): así, al combinar
+         después con otro teléfono, cada dato conserva la antigüedad real y no le gana a cambios más nuevos */
+      await Stamp.quiet(() => DB.tx(['grupos', 'items', 'historial', 'meta'], 'readwrite', t => {
         const g = t.objectStore('grupos'), i = t.objectStore('items'), h = t.objectStore('historial');
         g.clear(); i.clear(); h.clear();
         model.grupos.forEach(x => g.put(x)); model.items.forEach(x => i.put(x)); model.historial.forEach(x => h.put(x));
@@ -3492,7 +3507,7 @@ const Importer = {
           const c = st.count();
           c.onsuccess = t.g(() => { if (c.result !== n) throw new Error('Verificación fallida en ' + label + ': se esperaban ' + n + ' y hay ' + c.result + '. Se revirtió todo.'); });
         });
-      });
+      }));
       if (Object.keys(prefs).length) { S.prefs = Object.assign({}, S.prefs, prefs); Prefs.apply(); }
       if (model.metas) Metas.data = model.metas;
       if (model.custom) CustomGoals.data = model.custom;
@@ -3527,6 +3542,14 @@ const Importer = {
 /* Marcas de cambio por campo (it._ts / g._ts): cada escritura de un ítem o grupo anota cuándo cambió cada dato */
 const Stamp = {
   off: 0,
+  /* 2.6.0: reloj híbrido. Cada marca nueva es posterior a la última marca vista (propia o de otro teléfono), aunque el reloj
+     del teléfono esté atrasado: un cambio hecho después de ver otro siempre le gana a ese otro al combinar. */
+  hlc: '', _sv: null,
+  async load() { try { const x = await Meta.get('hlc'); if (typeof x === 'string') Stamp.hlc = x; } catch (_) { } },
+  next(s) { const d = new Date(s); return isNaN(d) ? U.localISO() : U.localISO(new Date(d.getTime() + 1)); },
+  now() { let t = U.localISO(); if (Stamp.hlc && t <= Stamp.hlc) t = Stamp.next(Stamp.hlc); Stamp.hlc = t; Stamp.save(); return t; },
+  seen(t) { if (typeof t === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(t) && t > Stamp.hlc) { Stamp.hlc = t; Stamp.save(); } },
+  save() { clearTimeout(Stamp._sv); Stamp._sv = setTimeout(() => { Meta.set('hlc', Stamp.hlc).catch(() => { }); }, 300); },
   SKIP: new Set(['_ts', 'modificadoEn', 'ingresos', 'salidas', 'pedLog', 'ppHist']),
   wrap(s, n) {
     return new Proxy(s, { get(o, p) { if (p === 'put') return (v, k) => (k === undefined ? o.put(Stamp.stamp(n, v)) : o.put(Stamp.stamp(n, v), k)); const x = o[p]; return typeof x === 'function' ? x.bind(o) : x; } });
@@ -3534,7 +3557,7 @@ const Stamp = {
   stamp(n, v) {
     if (Stamp.off || !v || typeof v !== 'object' || !v.id) return v;
     try {
-      const old = n === 'items' ? Repo.item(v.id) : Repo.group(v.id), now = U.localISO();
+      const old = n === 'items' ? Repo.item(v.id) : Repo.group(v.id), now = Stamp.now();
       const ts = Object.assign({}, old && old._ts && typeof old._ts === 'object' ? old._ts : {}, v._ts && typeof v._ts === 'object' ? v._ts : {});
       const keys = new Set(Object.keys(v).concat(old ? Object.keys(old) : []));
       keys.forEach(k => { if (!Stamp.SKIP.has(k) && (!old || JSON.stringify(v[k]) !== JSON.stringify(old[k]))) ts[k] = now; });
@@ -3701,10 +3724,17 @@ const Sync = {
       if (m.cfg.ppCfg && m.cfg.ppCfgAt && m.cfg.ppCfgAt > at) { await Meta.set('ppCfg', PPCfg.norm(m.cfg.ppCfg)); await Meta.set('ppCfgAt', m.cfg.ppCfgAt); PPCfg.v = PPCfg.norm(m.cfg.ppCfg); cfgCh = true; }
       const a = m.cfg.admin; if (a && a.h && a.s && (!AdminKey.v || String(a.at || '') > String(AdminKey.v.at || ''))) { await Meta.set('adminClave', a); AdminKey.v = a; cfgCh = true; }
     }
-    const n = p.grupos.length + p.gruposUpd.length + p.nI + p.nIu + p.historial.length + p.nMet + p.nCus + p.del.length + p.delG.length;
+    const n = p.grupos.length + p.gruposUpd.length + p.nI + p.nIu + p.historial.length + (p.delH || []).length + p.nMet + p.nCus + p.del.length + p.delG.length;
     if (n) await AddXl.applyMerge(p, { sinCopia: true });
     else if (p.tombCh) await Meta.set('borrados', Tomb.v = p.tomb);
     return n + (cfgCh ? 1 : 0);
+  },
+  /* 2.6.0: si el otro teléfono trae cambios con una hora más de 10 minutos adelantada respecto de este, alguno de los dos tiene la hora mal */
+  _avisoHora: false,
+  avisoHora(mx) {
+    if (Sync._avisoHora || !mx) return; const d = new Date(mx); if (isNaN(d) || d.getTime() - Date.now() < 10 * 60e3) return;
+    Sync._avisoHora = true;
+    toast('La fecha y hora de este teléfono no coincide con la de otro de los que trabajan compartido (más de 10 minutos). Poné «Fecha y hora automática» en todos: así los cambios se ordenan bien.', 'bad', 9000);
   },
   /* Época nueva: este teléfono reemplazó todo (importó una copia, restableció o limpió). Los demás adoptan su inventario */
   async nuevaEpoca(motivo) {
@@ -4478,7 +4508,7 @@ function viewHistory() {
     ${qrSection(it)}
     <div class="sech"><h2>Evolución del stock</h2></div>
     <section class="chartcard"><div id="histChart"><p class="hint">Cargando…</p></div><div id="chartInfo" class="cinfo" hidden></div></section>
-    <section class="notice">${ICON.shield}<div><b>Historial inalterable</b><p>Cada control guarda los datos que tenía el ítem en ese momento, aunque después se edite su descripción, código, posición o punto de pedido.</p></div></section>
+    <section class="notice">${ICON.shield}<div><b>Historial protegido</b><p>Cada control guarda los datos que tenía el ítem en ese momento, aunque después se edite su descripción, código, posición o punto de pedido. Para corregir o eliminar un registro, mantenelo presionado (pide la clave del administrador); la corrección queda marcada.</p></div></section>
     <div class="sech"><h2 id="hcount">Línea de tiempo</h2></div><div id="histList" class="tl"><p class="hint">Cargando…</p></div></main>`;
 }
 async function loadHistory() {
@@ -4497,24 +4527,130 @@ async function loadHistory() {
   if (!h.length && !L.length) $('#histChart').innerHTML = '<p class="hint">El gráfico aparecerá cuando registres el primer control de este ítem.</p>';
   else if (h.length) renderStockChart(h.slice().reverse()); else $('#histChart').innerHTML = '<p class="hint">El gráfico aparecerá cuando registres el primer control de este ítem.</p>';
   const OR = { qr: 'con código QR', recepcion: 'desde Pedidos / ítem', conteo: 'detectado al contar', manual: 'manual', archivo: 'importado' };
-  const ingCard = x => `<article class="tlc ingc"><div class="tlh">Ingreso de mercadería · ${U.fmtDateTime(x.at)}</div>
+  const lp = (k, x) => `data-lp="hrec" data-id="${ESC(id + '|' + k + ':' + x.id)}"`;
+  const edi = x => x.editado ? `<div class="tlf edit">${ICON.edit} Corregido por el administrador el ${U.fmtDateTime(x.editado.at)}${x.editado.antes ? ' · antes: ' + [x.editado.antes.real != null ? 'real ' + x.editado.antes.real : null, x.editado.antes.cant != null ? 'cantidad ' + x.editado.antes.cant : null, x.editado.antes.controlAt || x.editado.antes.at ? U.fmtDateTime(x.editado.antes.controlAt || x.editado.antes.at) : null].filter(Boolean).join(', ') : ''}</div>` : '';
+  const ingCard = x => `<article class="tlc ingc" ${lp('ing', x)}><div class="tlh">Ingreso de mercadería · ${U.fmtDateTime(x.at)}</div>
       <div class="tlg"><div><small>Llegaron</small><b class="pos">+${x.cant}</b></div><div><small>Pedido</small><b>${x.pedidoEn ? U.fmtDate(x.pedidoEn) : 'Sin pedido'}</b></div><div><small>Saldo</small><b>${x.saldo == null ? '—' : x.saldo === 0 ? 'Completo' : 'Faltan ' + x.saldo}</b></div></div>
-      <div class="tlf">Registrado ${OR[x.origen] || ESC(x.origen || '')}</div></article>`;
-  const retCard = x => `<article class="tlc retc"><div class="tlh">Retiro · ${U.fmtDateTime(x.at)}</div>
-      <div class="tlg"><div><small>Sacaron</small><b class="neg">−${x.cant}</b></div><div><small>Para</small><b>${ESC(x.nota || '—')}</b></div></div></article>`;
-  const pedCard = x => `<article class="tlc pedc"><div class="tlh">Pedidos · ${U.fmtDateTime(x.at)}</div><div class="tlr"><b><span class="pltag ${ESC(x.tipo)}">${ESC(PED_TIPO[x.tipo] || x.tipo)}</span>${x.cant != null ? ' ' + x.cant + ' unid.' : ''}</b>${x.det ? `<small>${ESC(x.det)}</small>` : ''}</div></article>`;
+      <div class="tlf">Registrado ${OR[x.origen] || ESC(x.origen || '')}</div>${edi(x)}</article>`;
+  const retCard = x => `<article class="tlc retc" ${lp('sal', x)}><div class="tlh">Retiro · ${U.fmtDateTime(x.at)}</div>
+      <div class="tlg"><div><small>Sacaron</small><b class="neg">−${x.cant}</b></div><div><small>Para</small><b>${ESC(x.nota || '—')}</b></div></div>${edi(x)}</article>`;
+  const pedCard = x => `<article class="tlc pedc" ${lp('ped', x)}><div class="tlh">Pedidos · ${U.fmtDateTime(x.at)}</div><div class="tlr"><b><span class="pltag ${ESC(x.tipo)}">${ESC(PED_TIPO[x.tipo] || x.tipo)}</span>${x.cant != null ? ' ' + x.cant + ' unid.' : ''}</b>${x.det ? `<small>${ESC(x.det)}</small>` : ''}</div></article>`;
   const ev = h.map((r, i) => ({ at: r.controlAt, html: ctlCard(r, i) })).concat(L.map(x => ({ at: x.at, html: ingCard(x) })), Flow.sal(itm).map(x => ({ at: x.at, html: retCard(x) })), (itm.pedLog || []).map(x => ({ at: x.at, html: pedCard(x) })));
   function ctlCard(r, i) {
     const hf = U.hash53(JSON.stringify([r.id, r.itemId, r.descripcion, r.codigo, r.posicion, r.esperada, r.real, r.controlAt, r.venceEl]));
     const dc = r.diferencia < 0 ? 'neg' : r.diferencia > 0 ? 'pos' : 'eq', pv = h[i + 1], disp = pv ? pv.real + Flow.sum(L, pv.controlAt, r.controlAt) : null;
-    return `<article class="tlc"><div class="tlh">Control #${total - i} · ${U.fmtDateTime(r.controlAt)}${pv && r.real > disp ? ` · <span class="ing">Aumento sin ingreso registrado +${r.real - disp}</span>` : pv && disp - r.real > 0 ? ` · <span class="fn">Consumo ${disp - r.real}</span>` : ''}</div>
+    return `<article class="tlc" ${lp('ctl', r)}><div class="tlh">Control #${total - i} · ${U.fmtDateTime(r.controlAt)}${pv && r.real > disp ? ` · <span class="ing">Aumento sin ingreso registrado +${r.real - disp}</span>` : pv && disp - r.real > 0 ? ` · <span class="fn">Consumo ${disp - r.real}</span>` : ''}</div>
       <div class="tlr"><small>Grupo al momento</small><b>${ESC(r.grupoNombre)}</b></div>
       <div class="tlr"><small>Descripción original</small><b>${ESC(r.descripcion)}</b></div>
       <div class="tlg"><div><small>Código</small><b>${ESC(r.codigo || '—')}</b></div><div><small>Posición</small><b>${ESC(r.posicion || '—')}</b></div></div>
       <div class="tlg"><div><small>PP</small><b>${r.esperada}</b></div><div><small>Real</small><b>${r.real}</b></div><div><small>Diferencia</small><b class="${dc}">${r.diferencia > 0 ? '+' : ''}${r.diferencia}</b></div></div>
-      <div class="tlf">Vencía: ${U.fmtDate(r.venceEl)} · Huella de integridad: ${hf}</div></article>`;
+      <div class="tlf">Vencía: ${U.fmtDate(r.venceEl)} · Huella de integridad: ${hf}</div>${edi(r)}</article>`;
   }
   $('#histList').innerHTML = ev.sort((a, b) => b.at.localeCompare(a.at)).map(x => x.html).join('');
+}
+
+/* =====================================================================
+   CORREGIR O ELIMINAR REGISTROS DEL HISTORIAL DEL ÍTEM (desde 2.6.0)
+   Manteniendo presionado un registro de la línea de tiempo (control, ingreso, retiro o movimiento de pedidos),
+   con la clave del administrador. Una corrección guarda el registro con un id nuevo y deja lápida del anterior,
+   así el cambio también llega a los otros teléfonos (trabajo compartido o «Combinar»).
+   ===================================================================== */
+const HistEdit = {
+  KIND: { ctl: 'control', ing: 'ingreso de mercadería', sal: 'retiro', ped: 'movimiento de pedidos' },
+  LIST: { ing: 'ingresos', sal: 'salidas', ped: 'pedLog' },
+  split(ref) { const i = String(ref).indexOf(':'); return { kind: ref.slice(0, i), id: ref.slice(i + 1) }; },
+  async get(itemId, ref) {
+    const { kind, id } = HistEdit.split(ref), it = Repo.item(itemId); if (!it) throw new UserError('El ítem ya no existe.');
+    if (kind === 'ctl') { const r = (await Repo.history(itemId)).find(h => h.id === id); if (!r) throw new UserError('Ese control ya no está en el historial.'); return { kind, id, it, r }; }
+    const r = (it[HistEdit.LIST[kind]] || []).find(x => x.id === id); if (!r) throw new UserError('Ese registro ya no está en el historial.');
+    return { kind, id, it, r };
+  },
+  fecha(v, nombre) {
+    const s = String(v || '').trim(); if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) throw new UserError(`Completá ${nombre}.`);
+    const d = new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), +s.slice(11, 13), +s.slice(14, 16));
+    if (isNaN(d)) throw new UserError(`${nombre} no es válida.`); if (d.getTime() > Date.now() + 6e4) throw new UserError('La fecha y hora no puede ser posterior a ahora.');
+    return U.localISO(d);
+  },
+  local(iso) { return iso ? String(iso).slice(0, 16) : ''; },
+  /* recalcula la cantidad vigente del ítem con el último control que quede */
+  conteo(it, hist) {
+    const l = hist.slice().sort((a, b) => a.controlAt.localeCompare(b.controlAt) || a.id.localeCompare(b.id)), u = l[l.length - 1];
+    it.real = u ? u.real : null; it.ultimoControl = u ? u.controlAt : null; it.venceEl = u ? (u.venceEl || U.addDays(u.controlAt.slice(0, 10), freqOf(it))) : null;
+  },
+  /* cambio: null = eliminar; objeto = datos corregidos */
+  async aplicar(itemId, ref, cambio) {
+    const { kind, id } = HistEdit.split(ref), now = U.localISO(); let nuevo = null;
+    await Lock.run(cambio ? 'Corregir registro' : 'Eliminar registro', async () => {
+      if (kind === 'ctl') {
+        const h = await Repo.history(itemId), r = h.find(x => x.id === id); if (!r) throw new UserError('Ese control ya no está en el historial.');
+        const resto = h.filter(x => x.id !== id);
+        if (cambio) { nuevo = Object.assign({}, r, { id: U.uid('H'), real: cambio.real, diferencia: cambio.real - r.esperada, controlAt: cambio.at,
+          editado: { at: now, antes: { real: r.editado ? r.editado.antes.real : r.real, controlAt: r.editado ? r.editado.antes.controlAt : r.controlAt } } }); resto.push(nuevo); }
+        await DB.tx(['items', 'historial'], 'readwrite', t => {
+          const hs = t.objectStore('historial'); hs.delete(id); if (nuevo) hs.put(nuevo);
+          const is = t.objectStore('items');
+          is.get(itemId).onsuccess = t.g(e => { const it = e.target.result; if (!it) throw new UserError('El ítem ya no existe.'); HistEdit.conteo(it, resto); it.modificadoEn = now; is.put(it); });
+        });
+      } else {
+        const key = HistEdit.LIST[kind];
+        await DB.tx('items', 'readwrite', t => {
+          const is = t.objectStore('items');
+          is.get(itemId).onsuccess = t.g(e => {
+            const it = e.target.result; if (!it) throw new UserError('El ítem ya no existe.');
+            const l = Array.isArray(it[key]) ? it[key] : [], r = l.find(x => x.id === id); if (!r) throw new UserError('Ese registro ya no está en el historial.');
+            const rest = l.filter(x => x.id !== id);
+            if (cambio) { nuevo = Object.assign({}, r, cambio, { id: U.uid(kind === 'ing' ? 'IN' : 'SA'), editado: { at: now, antes: r.editado ? r.editado.antes : { cant: r.cant, at: r.at, nota: r.nota, pedidoEn: r.pedidoEn } } }); rest.push(nuevo); rest.sort((a, b) => String(a.at).localeCompare(String(b.at))); }
+            it[key] = rest; it.modificadoEn = now; is.put(it);
+          });
+        });
+      }
+      await Tomb.add([id]); /* lápida del registro anterior: no vuelve desde otro teléfono */
+      await Repo.load(); await Analytics.load();
+    });
+    return nuevo;
+  }
+};
+async function openHistRec(itemId, ref) {
+  if (!(await Admin.pedir('Corregir o eliminar un registro del historial es una tarea del administrador.'))) return;
+  const x = await HistEdit.get(itemId, ref), t = HistEdit.KIND[x.kind];
+  const sub = x.kind === 'ctl' ? `Control del ${U.fmtDateTime(x.r.controlAt)} · Real ${x.r.real}` : x.kind === 'ped' ? `${PED_TIPO[x.r.tipo] || x.r.tipo} · ${U.fmtDateTime(x.r.at)}` : `${x.kind === 'ing' ? 'Ingreso' : 'Retiro'} del ${U.fmtDateTime(x.r.at)} · ${x.kind === 'ing' ? '+' : '−'}${x.r.cant}`;
+  const rows = [];
+  if (x.kind !== 'ped') rows.push({ act: 'hrec-edit', id: itemId + '|' + ref, icon: ICON.edit, label: `Corregir ${t}` });
+  rows.push({ act: 'hrec-del', id: itemId + '|' + ref, icon: ICON.trash, label: `Eliminar ${t}`, cls: 'danger' });
+  ctxSheet(ESC(sub), rows);
+}
+async function openHistRecEdit(itemId, ref) {
+  const x = await HistEdit.get(itemId, ref), r = x.r, max = U.localISO().slice(0, 16);
+  const campos = x.kind === 'ctl'
+    ? `<label class="fld">Cantidad real encontrada<input name="cant" inputmode="numeric" pattern="[0-9]*" value="${r.real}"></label>
+       <label class="fld">Fecha y hora del control<input name="at" type="datetime-local" max="${max}" value="${HistEdit.local(r.controlAt)}"></label>
+       <p class="fn">El P.P. que tenía el ítem en ese control (${r.esperada}) no cambia; la diferencia se recalcula.</p>`
+    : `<label class="fld">${x.kind === 'ing' ? 'Cantidad que llegó' : 'Cantidad que sacaron'}<input name="cant" inputmode="numeric" pattern="[0-9]*" value="${r.cant}"></label>
+       <label class="fld">Fecha y hora<input name="at" type="datetime-local" max="${max}" value="${HistEdit.local(r.at)}"></label>
+       ${x.kind === 'sal' ? `<label class="fld">Para <span class="opt">(opcional)</span><input name="nota" maxlength="80" value="${ESC(r.nota || '')}"></label>` : ''}`;
+  const n = overlay(`<h3>Corregir ${HistEdit.KIND[x.kind]}</h3><p class="fn">${ESC(x.it.descripcion)}</p><form autocomplete="off">${campos}
+    <p class="fn">La corrección queda marcada en el historial con la fecha y el valor original.</p>
+    <div class="btnrow"><button class="btn primary" type="submit">Guardar corrección</button><button class="btn ghost" type="button" data-act="layer-close">Cancelar</button></div></form>`, 'center');
+  Layer.open(n);
+  const f = n.querySelector('form');
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    try {
+      const at = HistEdit.fecha(f.at.value, 'la fecha y hora');
+      let cambio;
+      if (x.kind === 'ctl') { const mismo = at.slice(0, 16) === String(r.controlAt).slice(0, 16); cambio = { real: V.entero(f.cant.value, 'La cantidad real'), at: mismo ? r.controlAt : at }; if (cambio.real === r.real && mismo) { Layer.close(n._h); return; } }
+      else { const c = V.entero(f.cant.value, 'La cantidad'); if (c < 1) throw new UserError('La cantidad tiene que ser 1 o más. Para quitar el registro usá «Eliminar».');
+        cambio = { cant: c, at: at.slice(0, 16) === String(r.at).slice(0, 16) ? r.at : at }; if (x.kind === 'sal') cambio.nota = f.nota.value.trim(); }
+      await HistEdit.aplicar(x.it.id, ref, cambio); Layer.close(n._h); toast('Registro corregido.'); render();
+    } catch (e) { fail(e); }
+  });
+}
+async function delHistRec(itemId, ref) {
+  const x = await HistEdit.get(itemId, ref), t = HistEdit.KIND[x.kind];
+  const ult = x.kind === 'ctl' && x.it.ultimoControl === x.r.controlAt;
+  const ok = await confirmDialog({ title: `¿Eliminar este ${t}?`, msg: `${ult ? 'Es el último control: la cantidad vigente vuelve a la del control anterior. ' : ''}Se borra del historial en este teléfono y en los que trabajan compartido. No se puede deshacer.`, yes: 'Eliminar', danger: true });
+  if (!ok) return;
+  await HistEdit.aplicar(itemId, ref, null); toast('Registro eliminado del historial.'); render();
 }
 
 /* ---------- Gráfico de evolución del stock de un ítem ----------
@@ -4847,6 +4983,7 @@ function ctxSheet(title, rows) {
   Layer.open(n);
 }
 function openContext(kind, id) {
+  if (kind === 'hrec') { const i = id.indexOf('|'); openHistRec(id.slice(0, i), id.slice(i + 1)).catch(fail); return; }
   if (kind === 'group') {
     const g = Repo.group(id); if (!g) return;
     ctxSheet(`${ESC(g.icono)} ${ESC(g.nombre)}`, [
@@ -5100,27 +5237,43 @@ const AddXl = {
      2.5.0: cada dato de un ítem o grupo gana por su propia marca de cambio (_ts), así no se pisan cambios distintos hechos en
      distintos teléfonos; lo borrado no vuelve (lápidas); los registros automáticos repetidos (el mismo cambio del P.P. del modelo
      o el mismo pase a pedir por estimación, calculados en dos teléfonos) se cuentan una sola vez. */
-  DATOS: ['descripcion', 'codigo', 'posicion', 'proveedor', 'esperada', 'frecuenciaDias', 'freqAuto', 'plazoRep', 'diasSeg', 'plazosObs', 'plazosObsAnt', 'consumoBase', 'freqNo', 'freqUser', 'critico', 'loteMin', 'multiplo', 'valorUnit', 'alerta'],
+  DATOS: ['descripcion', 'codigo', 'posicion', 'proveedor', 'esperada', 'frecuenciaDias', 'freqAuto', 'plazoRep', 'diasSeg', 'plazosObs', 'plazosObsAnt', 'consumoBase', 'freqNo', 'freqUser', 'critico', 'loteMin', 'multiplo', 'valorUnit', 'alerta',
+    'ppInicial', 'ppInicialOrigen', 'orden', 'freqRecAt'], /* 2.6.0: también el P.P. inicial, el orden y la fecha de la frecuencia recomendada */
   PEDIDO: ['pedir', 'pedidoEn', 'pedidoFaltan', 'pedidoTotal', 'pedidoParcialEn', 'pedidoUltEn', 'sugNo', 'pedNo', 'aplazadoHasta'],
   CONTEO: ['real', 'ultimoControl', 'venceEl'],
   ult(it) { return [it.ultimoControl, ...(it.pedLog || []).map(x => x.at), ...(it.ingresos || []).map(x => x.at), it.pedir && it.pedir.modificadoEn].filter(Boolean).sort().pop() || ''; },
   /* marca de un dato: la del campo; si el registro no tiene marcas (copias anteriores a 2.5), su fecha de modificación */
   tsOf(x, k) { return x._ts && typeof x._ts === 'object' ? String(x._ts[k] || '') : String(x.modificadoEn || ''); },
   tsGrupo(x, ks, alt) { if (x._ts && typeof x._ts === 'object') return ks.map(k => String(x._ts[k] || '')).sort().pop() || ''; return alt ? alt(x) : String(x.modificadoEn || ''); },
+  /* ¿gana el dato del archivo? La marca más nueva; con la misma marca (mismo milisegundo en dos teléfonos) decide el valor,
+     igual en los dos teléfonos, así siempre terminan iguales */
+  js(v) { return v === undefined ? '' : JSON.stringify(v); },
+  gana(tf, tc, vf, vc) { return tf > tc || (tf === tc && tf !== '' && AddXl.js(vf) > AddXl.js(vc)); },
   clave(x) {
     if (!x) return '';
     if (x.origen === 'modelo' && x.nuevo != null) return 'm|' + String(x.at || '').slice(0, 10) + '|' + x.antes + '|' + x.nuevo;
     if (x.tipo === 'sugerido') return 's|' + String(x.at || '').slice(0, 10) + '|' + x.cant;
     return x.id;
   },
-  union(a, b, cap) { const m = new Map(); (a || []).concat(b || []).forEach(x => { if (!x || !x.id) return; const k = AddXl.clave(x); if (!m.has(k)) m.set(k, x); }); const l = Array.from(m.values()).sort((x, y) => String(x.at).localeCompare(String(y.at))); return cap ? l.slice(-cap) : l; },
+  _tomb: null,
+  union(a, b, cap) {
+    const m = new Map(), tb = AddXl._tomb;
+    (a || []).concat(b || []).forEach(x => { if (!x || !x.id || (tb && tb[x.id])) return; const k = AddXl.clave(x), y = m.get(k); if (!y || String(x.id) < String(y.id)) m.set(k, x); }); /* repetidos: queda el de id menor (el mismo en todos los teléfonos) */
+    const l = Array.from(m.values()).sort((x, y) => String(x.at).localeCompare(String(y.at)) || String(x.id).localeCompare(String(y.id)));
+    return cap ? l.slice(-cap) : l;
+  },
   mergeItem(c, f, gOk) {
     const it = JSON.parse(JSON.stringify(c)), before = JSON.stringify(c), ts = Object.assign({}, c._ts || {});
-    const toma = (ks, t) => ks.forEach(k => { it[k] = f[k] === undefined ? (AddXl.PEDIDO.includes(k) ? null : it[k]) : f[k]; if (t) ts[k] = t; });
-    AddXl.DATOS.forEach(k => { const tf = AddXl.tsOf(f, k), tc = AddXl.tsOf(c, k); if (tf > tc && (f[k] !== undefined || (f._ts && f._ts[k]))) { if (f[k] === undefined) delete it[k]; else it[k] = f[k]; ts[k] = tf; } });
-    { const tf = AddXl.tsOf(f, 'grupoId'), tc = AddXl.tsOf(c, 'grupoId'); if (tf > tc && f.grupoId && gOk(f.grupoId)) { it.grupoId = f.grupoId; ts.grupoId = tf; } }
-    if ((f.ultimoControl || '') > (c.ultimoControl || '')) toma(AddXl.CONTEO, f.ultimoControl); /* conteo: el último */
-    { const tf = AddXl.tsGrupo(f, AddXl.PEDIDO, AddXl.ult), tc = AddXl.tsGrupo(c, AddXl.PEDIDO, AddXl.ult); if (tf > tc) toma(AddXl.PEDIDO, tf); } /* estado del pedido: el del último movimiento */
+    const toma = (ks, t) => ks.forEach(k => { if (f[k] === undefined) { if (AddXl.PEDIDO.includes(k)) delete it[k]; } else it[k] = f[k]; if (t) ts[k] = t; }); /* copia exacta del otro teléfono */
+    AddXl.DATOS.forEach(k => { const tf = AddXl.tsOf(f, k), tc = AddXl.tsOf(c, k); if (AddXl.gana(tf, tc, f[k], c[k]) && (f[k] !== undefined || (f._ts && f._ts[k]))) { if (f[k] === undefined) delete it[k]; else it[k] = f[k]; ts[k] = tf; } });
+    { const tf = AddXl.tsOf(f, 'grupoId'), tc = AddXl.tsOf(c, 'grupoId'); if (AddXl.gana(tf, tc, f.grupoId, c.grupoId) && f.grupoId && gOk(f.grupoId)) { it.grupoId = f.grupoId; ts.grupoId = tf; } }
+    { /* conteo: el último que se registró. Se ordena por la marca del reloj híbrido (respeta el orden real aunque un teléfono tenga la hora atrasada);
+         en copias sin marcas, por la fecha del control */
+      const tk = o => (o._ts && typeof o._ts === 'object' && (o._ts.ultimoControl || o._ts.real)) ? [String(o._ts.ultimoControl || ''), String(o._ts.real || '')].sort().pop() : null;
+      const kf = tk(f), kc = tk(c), sub = o => AddXl.CONTEO.map(k => o[k] === undefined ? null : o[k]);
+      const uf = kf != null && kc != null ? kf : String(f.ultimoControl || ''), uc = kf != null && kc != null ? kc : String(c.ultimoControl || '');
+      if (AddXl.gana(uf, uc, sub(f), sub(c))) { toma(AddXl.CONTEO, null); AddXl.CONTEO.forEach(k => { if (f._ts && f._ts[k]) ts[k] = f._ts[k]; }); if (f._ts && f._ts.real) ts.real = f._ts.real; } }
+    { const tf = AddXl.tsGrupo(f, AddXl.PEDIDO, AddXl.ult), tc = AddXl.tsGrupo(c, AddXl.PEDIDO, AddXl.ult), sub = o => AddXl.PEDIDO.map(k => o[k] === undefined ? null : o[k]); if (AddXl.gana(tf, tc, sub(f), sub(c))) toma(AddXl.PEDIDO, tf); } /* estado del pedido: el del último movimiento */
     it.ingresos = AddXl.union(c.ingresos, f.ingresos); it.salidas = AddXl.union(c.salidas, f.salidas, 500); it.pedLog = AddXl.union(c.pedLog, f.pedLog, 150); it.ppHist = AddXl.union(c.ppHist, f.ppHist, 200);
     if (it.ppInicial == null && f.ppInicial != null) { it.ppInicial = f.ppInicial; it.ppInicialOrigen = f.ppInicialOrigen; }
     it._ts = ts;
@@ -5130,7 +5283,7 @@ const AddXl = {
   },
   mergeGrupo(c, f) {
     const g = JSON.parse(JSON.stringify(c)), before = JSON.stringify(c), ts = Object.assign({}, c._ts || {});
-    ['nombre', 'icono', 'estado'].forEach(k => { const tf = AddXl.tsOf(f, k), tc = AddXl.tsOf(c, k); if (tf > tc && f[k] !== undefined) { g[k] = f[k]; ts[k] = tf; } });
+    ['nombre', 'icono', 'estado', 'orden'].forEach(k => { const tf = AddXl.tsOf(f, k), tc = AddXl.tsOf(c, k); if (AddXl.gana(tf, tc, f[k], c[k]) && f[k] !== undefined) { g[k] = f[k]; ts[k] = tf; } });
     g._ts = ts; return { g, changed: JSON.stringify(g) !== before };
   },
   /* Metas: lo cumplido en cualquiera de los dos queda cumplido (un ítem contado ese día cumple su meta) */
@@ -5154,28 +5307,41 @@ const AddXl = {
   async planMerge(prev) {
     const m = prev.model, today = U.dateKey();
     const cur = { grupos: await DB.getAll('grupos'), items: await DB.getAll('items'), historial: await DB.getAll('historial') };
-    const tomb = Tomb.union(Tomb.v, m.borrados), tombCh = JSON.stringify(tomb) !== JSON.stringify(Tomb.v);
+    const tomb = Tomb.union(Tomb.v, m.borrados), tombCh = JSON.stringify(tomb) !== JSON.stringify(Tomb.v); AddXl._tomb = tomb;
     const gCur = new Map(cur.grupos.map(g => [g.id, g])), iCur = new Map(cur.items.map(i => [i.id, i])), hCur = new Set(cur.historial.map(h => h.id));
     const p = { archivo: prev.fileName || '', grupos: [], gruposUpd: [], items: [], inc: [], historial: [], del: [], delG: [], nI: 0, nIu: 0, nIng: 0, nRet: 0, nPed: 0, nMet: 0, nCus: 0, tomb, tombCh };
     let oG = cur.grupos.reduce((a, x) => Math.max(a, x.orden || 0), 0), oI = cur.items.reduce((a, x) => Math.max(a, x.orden || 0), 0);
     (m.grupos || []).forEach(g => {
       if (tomb[g.id]) return;
       const c = gCur.get(g.id);
-      if (!c) { p.grupos.push(Object.assign({}, g, { orden: ++oG })); return; }
+      if (!c) { p.grupos.push(Object.assign({}, g, { orden: g.orden || ++oG })); return; } /* 2.6.0: conserva el orden de quien lo creó (igual en todos los teléfonos) */
       const r = AddXl.mergeGrupo(c, g); if (r.changed) p.gruposUpd.push(r.g);
     });
     const gOk = id => !tomb[id] && (gCur.has(id) || p.grupos.some(g => g.id === id));
     (m.items || []).forEach(f => {
       if (tomb[f.id] || tomb[f.grupoId]) return;
       const c = iCur.get(f.id);
-      if (!c) { if (!gOk(f.grupoId)) return; p.items.push(Object.assign({}, f, { orden: ++oI })); p.inc.push({ f: Object.assign({}, f, { orden: oI }), nuevo: true }); p.nI++; return; }
+      if (!c) { if (!gOk(f.grupoId)) return; const o = f.orden || ++oI; p.items.push(Object.assign({}, f, { orden: o })); p.inc.push({ f: Object.assign({}, f, { orden: o }), nuevo: true }); p.nI++; return; }
       const r = AddXl.mergeItem(c, f, gOk); if (r.changed) { p.items.push(r.it); p.inc.push({ f }); p.nIu++; }
       p.nIng += r.nIng; p.nRet += r.nRet; p.nPed += r.nPed;
     });
     cur.items.forEach(i => { if (tomb[i.id] || tomb[i.grupoId]) p.del.push(i.id); });
     cur.grupos.forEach(g => { if (tomb[g.id]) p.delG.push(g.id); });
     const vivos = id => !tomb[id];
-    p.historial = (m.historial || []).filter(h => !hCur.has(h.id) && vivos(h.itemId) && vivos(h.grupoId) && (iCur.has(h.itemId) || p.items.some(i => i.id === h.itemId)));
+    p.historial = (m.historial || []).filter(h => !hCur.has(h.id) && vivos(h.itemId) && vivos(h.id) && (iCur.has(h.itemId) || p.items.some(i => i.id === h.itemId))); /* 2.6.0: el grupo del control se ajusta al del ítem (no se descarta si el grupo viejo se borró) */
+    /* 2.6.0: registros del historial corregidos o eliminados por el administrador en otro teléfono */
+    p.delH = cur.historial.filter(h => tomb[h.id]).map(h => h.id);
+    { const tH = new Set(cur.historial.concat(m.historial || []).filter(h => tomb[h.id]).map(h => h.itemId + '|' + h.controlAt));
+      if (tH.size) {
+        const live = cur.historial.concat(p.historial).filter(h => !tomb[h.id]);
+        const fix = it => { if (!it.ultimoControl || !tH.has(it.id + '|' + it.ultimoControl)) return false; const b = JSON.stringify([it.real, it.ultimoControl, it.venceEl]); HistEdit.conteo(it, live.filter(h => h.itemId === it.id)); return b !== JSON.stringify([it.real, it.ultimoControl, it.venceEl]); };
+        p.fixC = fix; p.fixPut = []; const enArch = new Set((m.items || []).map(f => f.id));
+        p.items.forEach(fix);
+        cur.items.forEach(i => { if (tomb[i.id] || enArch.has(i.id)) return; const c = JSON.parse(JSON.stringify(i)); if (fix(c)) { p.items.push(c); p.fixPut.push(c); p.nIu++; } });
+        cur.items.forEach(i => { if (tomb[i.id] || !enArch.has(i.id) || p.items.some(x => x.id === i.id)) return; const c = JSON.parse(JSON.stringify(i)); if (fix(c)) { p.items.push(c); p.nIu++; p.inc.push({ f: (m.items || []).find(f => f.id === i.id) }); } });
+      } }
+    AddXl._tomb = null;
+    { let mx = ''; (m.items || []).concat(m.grupos || []).forEach(x => { if (x && x._ts && typeof x._ts === 'object') Object.values(x._ts).forEach(t => { if (typeof t === 'string' && t > mx) mx = t; }); }); p.maxTs = mx; }
     p.inMetas = m.metas; p.inCustom = m.custom;
     const mm = AddXl.mergeMetas(Metas.data, m.metas, cur.historial.concat(p.historial), today); p.metas = mm.md; p.nMet = mm.n;
     const cc = AddXl.mergeCustom(CustomGoals.data, m.custom, tomb); p.custom = cc.cg; p.nCus = cc.n;
@@ -5187,17 +5353,28 @@ const AddXl = {
       if (!o.sinCopia) await Importer.snapshotTemp('combinación con «' + (p.archivo || 'otra copia') + '»');
       const today = U.dateKey(), hist0 = await DB.getAll('historial');
       const mm = AddXl.mergeMetas(Metas.data, p.inMetas, hist0.concat(p.historial), today), cc = AddXl.mergeCustom(CustomGoals.data, p.inCustom, p.tomb);
+      AddXl._tomb = p.tomb || null; try {
       await Stamp.quiet(() => DB.tx(['grupos', 'items', 'historial', 'meta'], 'readwrite', t => {
         const gs = t.objectStore('grupos'), is = t.objectStore('items'), hs = t.objectStore('historial');
         p.grupos.forEach(g => gs.put(g)); p.gruposUpd.forEach(g => gs.put(g));
         const gOk = () => true;
-        p.inc.forEach(({ f, nuevo }) => { is.get(f.id).onsuccess = t.g(e => { const c = e.target.result; if (!c) { if (nuevo) is.put(f); return; } const r = AddXl.mergeItem(c, f, gOk); if (r.changed) is.put(r.it); }); });
-        p.historial.forEach(h => hs.put(h));
+        p.inc.forEach(({ f, nuevo }) => { is.get(f.id).onsuccess = t.g(e => { const c = e.target.result; if (!c) { if (nuevo) is.put(f); return; } const r = AddXl.mergeItem(c, f, gOk); let it = r.changed ? r.it : null;
+          if (p.fixC) { const x = it || JSON.parse(JSON.stringify(c)); if (p.fixC(x)) it = x; } if (it) is.put(it); }); });
+        (p.fixPut || []).forEach(x => is.put(x));
+        p.historial.forEach(h => hs.put(h)); (p.delH || []).forEach(id => hs.delete(id));
         p.del.forEach(id => { is.delete(id); hs.index('itemId').openKeyCursor(IDBKeyRange.only(id)).onsuccess = t.g(e => { const c = e.target.result; if (c) { hs.delete(c.primaryKey); c.continue(); } }); });
         p.delG.forEach(id => gs.delete(id));
         t.objectStore('meta').put({ key: 'metas', value: mm.md }); t.objectStore('meta').put({ key: 'metasCustom', value: cc.cg });
         if (p.tombCh) t.objectStore('meta').put({ key: 'borrados', value: p.tomb });
-      }));
+      })); } finally { AddXl._tomb = null; }
+      Stamp.seen(p.maxTs); if (typeof Sync !== 'undefined') Sync.avisoHora(p.maxTs);
+      { /* 2.6.0: cada control queda en el grupo actual de su ítem, igual en todos los teléfonos */
+        const ids = new Set(p.historial.map(h => h.itemId).concat(p.inc.map(x => x.f && x.f.id).filter(Boolean)));
+        if (ids.size) await Stamp.quiet(() => DB.tx(['items', 'historial'], 'readwrite', t => {
+          const is = t.objectStore('items'), hs = t.objectStore('historial');
+          ids.forEach(id => { is.get(id).onsuccess = t.g(e => { const it = e.target.result; if (!it) return;
+            hs.index('itemId').openCursor(IDBKeyRange.only(id)).onsuccess = t.g(e2 => { const c = e2.target.result; if (!c) return; if (c.value.grupoId !== it.grupoId) { const v = c.value; v.grupoId = it.grupoId; c.update(v); } c.continue(); }); }); });
+        })); }
       Metas.data = mm.md; CustomGoals.data = cc.cg; if (p.tombCh) Tomb.v = p.tomb;
       await Repo.load(); await Repo.migrateQR(); await Analytics.load(); await Repo.sweepExpired();
     };
@@ -5242,7 +5419,7 @@ async function analyzeAddXl(f) {
 function showMergePlan(prev, p) {
   {
     const f = { name: prev.fileName };
-    const nada = !p.grupos.length && !p.items.length && !p.historial.length && !p.nMet && !p.nCus;
+    const nada = !p.grupos.length && !p.items.length && !p.historial.length && !(p.delH || []).length && !p.nMet && !p.nCus;
     const tr = (t, v) => v ? `<tr><td>${t}</td><td>${v}</td></tr>` : '';
     const n = overlay(`<h3>Combinar con copia de otro teléfono</h3><p class="fn">${ESC(f.name)}</p>
       <div class="vp"><h4>Qué se va a sumar a tu inventario</h4><table>${tr('Grupos nuevos', p.grupos.length)}${tr('Ítems nuevos', p.nI)}${tr('Ítems actualizados (dato más reciente)', p.nIu)}${tr('Controles del otro teléfono', p.historial.length)}${tr('Ingresos', p.nIng)}${tr('Retiros', p.nRet)}${tr('Movimientos de pedidos', p.nPed)}${tr('Metas cumplidas', p.nMet)}${tr('Metas personalizadas nuevas', p.nCus)}</table>
@@ -6939,6 +7116,8 @@ const A = {
     if (!ok) return;
     await Repo.deleteItem(it.id); delete UI.drafts[it.id]; render(); toast('Ítem eliminado');
   },
+  'hrec-edit'(el) { const id = el.dataset.id, i = id.indexOf('|'); Layer.closeAllThen(() => openHistRecEdit(id.slice(0, i), id.slice(i + 1)).catch(fail)); },
+  'hrec-del'(el) { const id = el.dataset.id, i = id.indexOf('|'); Layer.closeAllThen(() => delHistRec(id.slice(0, i), id.slice(i + 1)).catch(fail)); },
   'ctx-history'(el) { const id = el.dataset.id; Layer.closeAllThen(() => go('history', { iid: id })); },
   'search-go'(el) {
     const it = Repo.item(el.dataset.id); if (!it) return;
@@ -7206,7 +7385,7 @@ async function boot() {
     await Repo.sweepExpired(); await Reminder.load(); await AdminKey.load();
     /* 2.5.0: trabajo compartido. Si vuelve de iniciar sesión con Microsoft, se completa; antes de la revisión diaria se traen los cambios de los demás */
     try { S.tempInfo = (await Meta.get('tempBackupInfo')) || null; } catch (_) { }
-    try { await Tomb.load(); await MS.load(); await Sync.load(); S.msBack = await MS.handleRedirect(); } catch (e) { console.error(e); }
+    try { await Tomb.load(); await Stamp.load(); await MS.load(); await Sync.load(); S.msBack = await MS.handleRedirect(); } catch (e) { console.error(e); }
     if (Sync.activo() && navigator.onLine !== false) { try { await Promise.race([Sync.run('inicio'), new Promise(ok => setTimeout(ok, 6000))]); } catch (e) { console.error(e); } }
     try { await Modelo.revisarDia(); } catch (e) { console.error(e); } /* 2.4: PP del modelo y pedidos por estimación */
     try { if (S.prefs.freqAuto) await FreqAuto.run(null, false); } catch (e) { console.error(e); } /* al abrir solo se acortan: alargar, de a poco, al contar */
