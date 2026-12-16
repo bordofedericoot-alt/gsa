@@ -2118,7 +2118,7 @@ const Modelo = {
 };
 
 const PP_ALGO_VERSION = 2; /* 2 (2.4.0) = modelo de reposición */
-const PP_ORIGEN = { modelo: 'Calculado por el modelo de reposición', inteligente: 'Aceptación P.P. inteligente', automatico: 'Aceptación automática P.P. inteligente', restauracion: 'Restauración del P.P. inicial', manual: 'Modificación manual' };
+const PP_ORIGEN = { modelo: 'Calculado por el modelo de reposición', inteligente: 'Aceptación P.P. inteligente', automatico: 'Aceptación automática P.P. inteligente', restauracion: 'Restauración del P.P. inicial', manual: 'Modificación manual', archivo: 'Cargado en el Excel importado' };
 const PP_INI_ORIGEN = { creacion: 'valor establecido al crear el ítem', archivo: 'tomado del Excel importado', 'referencia-historial': 'referencia: P.P. del primer control registrado (verificar)', 'referencia-actual': 'referencia: P.P. vigente al migrar o importar (verificar)' };
 const PPCfg = {
   /* Parámetros del algoritmo (configurables). cobertura y margen → stock objetivo = CD × cobertura × (1 + margen) */
@@ -3140,7 +3140,7 @@ const Importer = {
 
     const errors = [], warnings = [];
     const err = (hoja, fila, msg) => errors.push({ hoja, fila, msg });
-    const warn = (msg) => warnings.push(msg);
+    const warn = (msg) => warnings.push(msg), notas = [], info = (msg) => notas.push(msg);
 
     /* Configuración */
     const config = {};
@@ -3345,8 +3345,14 @@ const Importer = {
       });
       if (ppOrphans) warn(`HISTORIAL PP: ${ppOrphans} ${U.plural(ppOrphans, 'cambio pertenece', 'cambios pertenecen')} a ítems que no están en el archivo y no se importó.`);
       items.forEach(it => it.ppHist.sort((x, y) => String(x.at).localeCompare(String(y.at)) || String(x.id).localeCompare(String(y.id))));
-      const incoh = items.filter(it => it.ppHist.length && it.ppHist[it.ppHist.length - 1].nuevo !== it.esperada).length;
-      if (incoh) warn(`${incoh} ${U.plural(incoh, 'ítem tiene', 'ítems tienen')} un historial de P.P. cuyo último valor no coincide con su P.P. actual (se conserva el P.P. actual del archivo).`);
+      /* 2.6.0: si el P.P. se cambió directamente en el Excel, el historial no lo tiene: se completa con un cambio «Cargado en el Excel importado» (fecha: la marca del cambio del P.P. si viene, si no la del archivo) */
+      let incoh = 0;
+      items.forEach(it => {
+        const l = it.ppHist; if (!l.length || l[l.length - 1].nuevo === it.esperada) return;
+        const ts = it._ts && it._ts.esperada, at0 = l[l.length - 1].at, at = ts && String(ts) > String(at0) ? ts : U.localISO();
+        it.ppHist.push({ id: U.uid('PP'), at, antes: l[l.length - 1].nuevo, nuevo: it.esperada, origen: 'archivo' }); incoh++; ppHistCount++;
+      });
+      if (incoh) info(`${incoh} ${U.plural(incoh, 'ítem tenía', 'ítems tenían')} el P.P. cambiado directamente en el Excel: se respetó ese P.P. y se anotó en su historial como «Cargado en el Excel importado».`);
     } else if (fmtVer >= 3) warn('El archivo es de la versión nueva pero no tiene la hoja HISTORIAL PP: los ítems quedan sin historial de cambios del P.P.');
 
     /* METAS DIARIAS (opcional: copias antiguas no la traen y entonces se conserva el histórico actual) */
@@ -3436,7 +3442,7 @@ const Importer = {
     const ck = String(config['clave admin huella'] || '').trim().toLowerCase(), cm = /^([0-9a-f]{24}):([0-9a-f]{64})$/.exec(ck);
     const adminClave = cm ? { s: cm[1], h: cm[2], at: now } : null;
     return {
-      fileName: file.name, counts, errors, warnings, prefs, adminClave,
+      fileName: file.name, counts, errors, warnings, notas, prefs, adminClave,
       current: { grupos: cur.grupos.length, items: cur.items.length, historial: cur.historial.length },
       model: { grupos, items, historial, metas, custom, ppCfg, borrados: (() => { try { const o = JSON.parse(config['borrados json'] || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (_) { return {}; } })() }, today
     };
@@ -4953,6 +4959,7 @@ async function analyzeImport(f) {
     <div class="stat bad"><b>Reemplazar todo</b><span>Hoy hay ${prev.current.grupos} grupos, ${prev.current.items} ítems y ${prev.current.historial} registros históricos: se cambian por los del archivo. Se guarda una copia temporal interna antes y, si algo falla, se revierte todo.${Sync.activo() ? ' <b>Con trabajo compartido, el reemplazo llega a todos los teléfonos de la carpeta.</b>' : ''}</span></div>
     ${prev.errors.length ? `<div class="stat bad"><b>${prev.errors.length} registro(s) no se pueden importar</b><ul class="el">${errList}</ul>${prev.errors.length > 6 ? `<span>…y ${prev.errors.length - 6} más.</span>` : ''}</div>` : ''}
     ${prev.warnings.length ? `<div class="stat warn"><b>Avisos</b><ul class="el">${prev.warnings.slice(0, 4).map(w => `<li>${ESC(w)}</li>`).join('')}</ul>${prev.warnings.length > 4 ? `<span>…y ${prev.warnings.length - 4} más.</span>` : ''}</div>` : ''}
+    ${prev.notas && prev.notas.length ? `<div class="stat"><b>Para tener en cuenta</b><ul class="el">${prev.notas.map(w => `<li>${ESC(w)}</li>`).join('')}</ul></div>` : ''}
     ${nothing ? '<div class="stat bad"><b>No hay datos válidos para importar.</b></div>' : '<label class="chk"><input type="checkbox" data-gate> Para «Reemplazar todo»: entiendo que se reemplazará todo el inventario actual.</label>'}
     <div class="btnrow">${nothing ? '' : '<button class="btn primary" data-act="imp-merge">Combinar con este teléfono</button>'}<button class="btn danger" data-act="imp-apply" disabled ${nothing ? '' : 'data-gated'}>Reemplazar todo</button><button class="btn ghost" data-act="layer-close">Cancelar</button></div>`);
   n._prev = prev;
