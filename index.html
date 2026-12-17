@@ -525,7 +525,7 @@ Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/L
 /* =====================================================================
    CONTROL DE STOCK — módulo núcleo
    ===================================================================== */
-const APP_VERSION = '2.6.0'; /* 2.6.0: pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la clave del administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
+const APP_VERSION = '2.6.0'; /* 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la clave del administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
 const APP_NAME = 'GSA · Gestión de Stock Asistida';
 const GSA_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/><rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/><rect x="100" y="226" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><rect x="100" y="392" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><text x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></svg>';
 const BACKUP_FORMAT = 7; /* 7 (2.4.0) = en ITEMS: ítem crítico, lote mínimo y múltiplo de compra, y columnas calculadas del modelo de reposición. Los formatos 1 a 6 siguen importándose.
@@ -888,6 +888,19 @@ const Repo = {
       });
     });
     await Repo.load();
+  },
+  /* 2.6.0: configuración del grupo: días que debe durar el stock de sus ítems y % de reserva */
+  async configGroup(id, { cobertura, margen }) {
+    Lock.free();
+    const cb = V.entero(cobertura, 'Los días que debe durar el stock', 'o'); if (cb < 1 || cb > 730) throw new UserError('Los días que debe durar el stock deben estar entre 1 y 730.');
+    const ms = String(margen == null ? '' : margen).trim().replace(',', '.'), mn = parseFloat(ms);
+    if (!/^\d{1,3}(\.\d)?$/.test(ms) || !(mn >= 0 && mn <= 100)) throw new UserError('La reserva debe ser un porcentaje entre 0 y 100.');
+    await DB.tx('grupos', 'readwrite', t => {
+      const st = t.objectStore('grupos');
+      st.get(id).onsuccess = t.g(e => { const g = e.target.result; if (!g) throw new UserError('El grupo ya no existe.'); g.cobertura = cb; g.margen = Math.round(mn * 10) / 1000; st.put(g); });
+    });
+    await Repo.load();
+    try { await Modelo.revisar(S.items.filter(i => i.grupoId === id).map(i => i.id), { pp: !PPCfg.v.regla ? false : true }); } catch (e) { console.error(e); }
   },
   /* Elimina grupo + ítems + historial en una sola transacción */
   async deleteGroup(id) {
@@ -2086,7 +2099,8 @@ const Modelo = {
     o = o || {}; const now = o.now != null ? o.now : Date.now(), D = Modelo.D, cfg = PPCfg.v;
     const h = o.hist || Analytics.H.get(it.id) || [], last = h.length ? h[h.length - 1] : null;
     const f = Modelo.ajuste(it, o.hist), pl = Modelo.plazo(it), R = Modelo.R(now), rt = Modelo.retiros(it, now);
-    const alfa = it.critico ? cfg.servicioCrit : cfg.servicio, z = Modelo.z(alfa), m = cfg.margen, C = cfg.cobertura;
+    const gc = PPCfg.grupo(it.grupoId); /* 2.6.0: cobertura y reserva del grupo del ítem */
+    const alfa = it.critico ? cfg.servicioCrit : cfg.servicio, z = Modelo.z(alfa), m = gc.margen, C = gc.cobertura;
     const dc = last ? Math.max(0, (now - Date.parse(last.t)) / D) : null, contado = o.stock != null;
     let stock = contado ? o.stock : null, plus = 0, ret = 0;
     if (!contado && last) { plus = Flow.sum(Flow.list(it), last.t, null); ret = Flow.sum(Flow.sal(it), last.t, null); }
@@ -2118,7 +2132,7 @@ const Modelo = {
         S0: Math.ceil(Modelo.M(f, d, 0, pl.L) + (1 + m) * Modelo.M(f, d, pl.L, pl.L + C) - 1e-9) });
       /* 2.4.2 · Regla simple (opcional): punto de pedido = consumo de media cobertura (30 días) o del plazo, el mayor, + la reserva
          (margen × cobertura: 12 días) + los días extra del ítem; nunca menos que el retiro más grande del último año */
-      if (PPCfg.v.regla) { const dR = Math.max(C / 2, pl.L) + m * C + (extraD || 0), pR = Math.max(1, Math.ceil(r.mu * dR - 1e-9), rt.max || 0); r.s = pR; r.sBase = pR; r.sModelo = pR; r.regla = dR; }
+      if (PPCfg.v.regla) { const dR = Math.max(Math.min(C / 2, 30), pl.L) + m * C + (extraD || 0), /* 2.6.0: con coberturas largas (compras anuales) el pedido se dispara con hasta 30 días o el plazo, no con media cobertura */ pR = Math.max(1, Math.ceil(r.mu * dR - 1e-9), rt.max || 0); r.s = pR; r.sBase = pR; r.sModelo = pR; r.regla = dR; }
       /* Arranque con pocos tramos: el punto de pedido es el PP cargado o el del modelo, el mayor; el PP guardado no se toca */
       r.sB0 = r.sBase; /* 2.4.2: P.P. propio del modelo (o de la regla), antes de la regla de arranque */
       if (!r.fiable) { r.s = Math.max(it.esperada, PPCfg.v.regla ? r.s : s); r.sBase = it.esperada; }
@@ -2219,6 +2233,14 @@ const PPCfg = {
       servicio: n(x.servicio, 0.5, 0.9999, d.servicio), servicioCrit: n(x.servicioCrit, 0.5, 0.9999, d.servicioCrit), regla: x.regla === true };
   },
   async load() { PPCfg.v = PPCfg.norm(await Meta.get('ppCfg')); },
+  /* 2.6.0: días que debe durar el stock (cobertura) y % de reserva, por grupo. Sin configurar: 60 días y 20 %. */
+  grupo(gid) {
+    const g = typeof gid === 'object' && gid ? gid : (typeof Repo !== 'undefined' ? Repo.group(gid) : null), d = PPCfg.defaults; /* sin configurar: 60 días y 20 % */
+    const cob = g && Number.isInteger(g.cobertura) && g.cobertura >= 1 && g.cobertura <= 730 ? g.cobertura : d.cobertura;
+    const mar = g && typeof g.margen === 'number' && g.margen >= 0 && g.margen <= 1 ? g.margen : d.margen;
+    return { cobertura: cob, margen: mar, propio: !!(g && (Number.isInteger(g.cobertura) || typeof g.margen === 'number')) };
+  },
+  de(it) { const gc = PPCfg.grupo(it && it.grupoId); return Object.assign({}, PPCfg.v, { cobertura: gc.cobertura, margen: gc.margen }); },
   async save(patch) { const nv = PPCfg.norm(Object.assign({}, PPCfg.v, patch)); await Meta.set('ppCfg', nv); await Meta.set('ppCfgAt', U.localISO()); PPCfg.v = nv; }
 };
 PPCfg.v = PPCfg.norm(null);
@@ -2304,7 +2326,7 @@ const Smart = {
   /* Hasta 2.3: P.P. recomendado = consumo diario × (plazo + días de seguridad). Se conserva solo como referencia. */
   analyze0(it, o) {
     o = o || {};
-    const cfg = o.cfg || PPCfg.v, now = o.now != null ? o.now : Date.now(), D = 864e5;
+    const cfg = Object.assign({}, o.cfg || PPCfg.v, { cobertura: PPCfg.grupo(it.grupoId).cobertura, margen: PPCfg.grupo(it.grupoId).margen }), now = o.now != null ? o.now : Date.now(), D = 864e5;
     const h = o.hist || Analytics.H.get(it.id) || [];
     const a = { it, id: it.id, estado: 'REVISAR', motivos: [], faltan: [], inconsist: [], ppActual: it.esperada, ppInicial: Smart.num(it.ppInicial) ? it.ppInicial : null,
       n: h.length, C: 0, ingresos: 0, nIng: 0, ultIng: null, diasObs: 0, antig: null, inicio: null, cd: null, fiable: false, stockContado: null, ultimoControl: null, since: null,
@@ -2375,14 +2397,15 @@ const Smart = {
     list.forEach(a => {
       r[a.estado]++;
       if (a.riesgo >= 2) r.RIESGO++;
-      if (a.cobertura != null) { if (a.cobertura < cfg.cobertura) r.COB_MENOR++; else if (a.cobertura > cfg.cobertura * (1 + cfg.margen)) r.COB_MAYOR++; }
+      const gc = PPCfg.grupo(a.it && a.it.grupoId);
+      if (a.cobertura != null) { if (a.cobertura < gc.cobertura) r.COB_MENOR++; else if (a.cobertura > gc.cobertura * (1 + gc.margen)) r.COB_MAYOR++; }
     });
     r.PENDIENTES = r.AUMENTAR + r.DISMINUIR;
     return r;
   },
   /* 2.4: justificación del modelo con los valores reales del ítem */
   explicar(a, cfg) {
-    cfg = cfg || PPCfg.v;
+    cfg = Object.assign({}, cfg || PPCfg.v, PPCfg.grupo(a.it && a.it.grupoId));
     const f = Analytics.fmt, r = a.m;
     if (!r) return 'No se puede calcular todavía. ' + (a.motivos.join(' ') || 'Faltan datos.');
     if (r.agotar) return `P.P. 0: pedir cuando se agota. Se pide recién cuando no queda ninguna unidad en el estante ni hay otra en camino, y se piden ${r.S} ${U.plural(r.S, 'unidad', 'unidades')}${r.lote > 1 || r.mult > 1 ? ' (lote mínimo / múltiplo de compra)' : ''}. El modelo de reposición no le cambia el punto de pedido. ` +
@@ -2391,7 +2414,7 @@ const Smart = {
     const fi = r.f, z = Math.round(r.z * 100) / 100, sd1 = Math.sqrt(r.V1 || 0), al = Math.round(r.alfa * 1000) / 10;
     if (r.regla) {
       let t2 = `Consumo actual: ${f(r.mu)} unidades por día. Plazo de entrega: ${f(r.pl.L)} días (${r.pl.fuente}). `;
-      t2 += `Regla simple: el punto de pedido cubre ${f(r.regla)} días de consumo (${Math.round(cfg.cobertura / 2)} días o el plazo, el mayor, + ${f(cfg.margen * cfg.cobertura)} de reserva${r.extraD ? ` + ${r.extraD} días extra` : ''}) = ${r.sBase} unidades`;
+      t2 += `Regla simple: el punto de pedido cubre ${f(r.regla)} días de consumo (${Math.round(Math.min(cfg.cobertura / 2, 30))} días o el plazo, el mayor, + ${f(cfg.margen * cfg.cobertura)} de reserva${r.extraD ? ` + ${r.extraD} días extra` : ''}) = ${r.sBase} unidades`;
       t2 += r.maxRet && r.maxRet >= r.sBase ? ` (no menos que el retiro más grande del último año, ${r.maxRet}). ` : '. ';
       t2 += `El stock objetivo es lo que se consume mientras llega un pedido más ${cfg.cobertura} días con ${Math.round(cfg.margen * 100)} % de reserva: ${r.S} unidades. `;
       t2 += r.IP == null ? '' : `Con ~${Math.round(r.stock)} en stock${r.O ? ` y ${r.O} en camino` : ''}, ${r.pedir ? `corresponde pedir ${r.q} ${U.plural(r.q, 'unidad', 'unidades')}` : 'todavía no corresponde pedir'}. `;
@@ -3020,9 +3043,9 @@ const Exporter = {
 
     const gs = {
       name: 'GRUPOS',
-      header: ['ID grupo', 'Nombre', 'Icono', 'Fecha de creación', 'Estado', 'Orden', 'Fecha de creación (ISO)', 'Marcas de cambio (JSON)', 'Modificado el (ISO)'],
-      types: ['txt', 's', 's', 'dt', 's', 'n', 'txt', 'txt', 'txt'], widths: [26, 30, 8, 20, 10, 8, 26, 30, 26],
-      rows: grupos.map(g => [g.id, g.nombre, g.icono, g.creadoEn, g.estado || 'activo', g.orden || 0, g.creadoEn, g._ts && Object.keys(g._ts).length ? JSON.stringify(g._ts) : null, g.modificadoEn || null])
+      header: ['ID grupo', 'Nombre', 'Icono', 'Fecha de creación', 'Estado', 'Orden', 'Fecha de creación (ISO)', 'Marcas de cambio (JSON)', 'Modificado el (ISO)', 'Días que debe durar el stock', 'Reserva (%)'],
+      types: ['txt', 's', 's', 'dt', 's', 'n', 'txt', 'txt', 'txt', 'n', 'n'], widths: [26, 30, 8, 20, 10, 8, 26, 30, 26, 14, 10],
+      rows: grupos.map(g => [g.id, g.nombre, g.icono, g.creadoEn, g.estado || 'activo', g.orden || 0, g.creadoEn, g._ts && Object.keys(g._ts).length ? JSON.stringify(g._ts) : null, g.modificadoEn || null, Number.isInteger(g.cobertura) ? g.cobertura : null, typeof g.margen === 'number' ? Math.round(g.margen * 1000) / 10 : null])
     };
     const is = {
       name: 'ITEMS',
@@ -3261,6 +3284,8 @@ const Importer = {
       const gx = { id, nombre, icono: V.icono(Importer.str(rec.get('Icono'))), creadoEn, orden: o.ok ? o.n : grupos.length + 1, estado: Importer.str(rec.get('Estado')) || 'activo' };
       try { const tj = Importer.str(rec.get('Marcas de cambio (JSON)')), t = tj ? JSON.parse(tj) : null; if (t && typeof t === 'object' && !Array.isArray(t)) { gx._ts = {}; Object.entries(t).forEach(([k, v]) => { if (typeof v === 'string') gx._ts[k] = v; }); } } catch (_) { }
       { const me = Importer.str(rec.get('Modificado el (ISO)')); if (me) gx.modificadoEn = me; }
+      { const cb = Importer.int(rec.get('Días que debe durar el stock')); if (cb.ok && cb.n >= 1 && cb.n <= 730) gx.cobertura = cb.n;
+        const mv = rec.get('Reserva (%)'), mn = mv == null || String(mv).trim() === '' ? NaN : parseFloat(String(mv).replace(',', '.')); if (isFinite(mn) && mn >= 0 && mn <= 100) gx.margen = Math.round(mn * 10) / 1000; }
       grupos.push(gx);
     });
     const gIds = new Set(grupos.map(g => g.id));
@@ -4460,7 +4485,7 @@ function viewPedidos() {
     <div class="pdacts"><button class="btn ghost pdbtn" data-act="ped-desaplazar" data-id="${it.id}"><span>Quitar aplazamiento</span></button></div></article>`).join('');
   const hacer = `<div class="sech" style="margin-top:.2rem"><h2>Realizar pedidos</h2><button class="pdlink" data-act="ped-reset">Restablecer lista</button></div>${n
     ? `<button class="btn primary block" style="margin:0 0 .9rem" data-act="copy-pedidos">${ICON.copy} Copiar lista de pedidos</button>${totBox}<div class="plist">${rows}</div>
-       <p class="hint">«Copiar lista de pedidos» deja una línea por artículo (cantidad a pedir, ítem, código, proveedor y detalle) lista para pegar en WhatsApp y de ahí en Excel. La cantidad sugerida es la que falta para llegar al stock objetivo (lo que se consume mientras llega el pedido + ${PPCfg.v.cobertura} días con ${Math.round(PPCfg.v.margen * 100)} % de reserva), descontando lo que ya está en camino. Podés cambiarla con «Cambiar», postergarla con «Aplazar 1 semana» (sale de la lista, sigue con sus controles y en una semana vuelve con la cantidad que haga falta en ese momento) o descartarla con «No pedir» (no se vuelve a sugerir hasta un nuevo conteo). Al tocar «Pedido realizado» el ítem pasa a «Pedidos pendientes de recepción».</p>`
+       <p class="hint">«Copiar lista de pedidos» deja una línea por artículo (cantidad a pedir, ítem, código, proveedor y detalle) lista para pegar en WhatsApp y de ahí en Excel. La cantidad sugerida es la que falta para llegar al stock objetivo (lo que se consume mientras llega el pedido + los días que debe durar el stock en su grupo, con la reserva del grupo), descontando lo que ya está en camino. Podés cambiarla con «Cambiar», postergarla con «Aplazar 1 semana» (sale de la lista, sigue con sus controles y en una semana vuelve con la cantidad que haga falta en ese momento) o descartarla con «No pedir» (no se vuelve a sugerir hasta un nuevo conteo). Al tocar «Pedido realizado» el ítem pasa a «Pedidos pendientes de recepción».</p>`
     : sg.length ? '<p class="hint">No hay pedidos confirmados por un conteo. Mirá los sugeridos por consumo, abajo.</p>' : `<div class="empty"><div class="eico">${ICON.check}</div><h3>Todo al día</h3><p>Cuando el stock (contado o estimado) más lo que ya viene en camino llegue al punto de pedido, el ítem aparecerá aquí para pedirlo.</p></div>`}
     ${sg.length ? `<div class="sech"><h2>Sugeridos por consumo (sin contar)</h2></div>${sg.map(({ it, g, s, q }) => `<article class="pd sg"><div class="pdb"><div class="pdn">${ESC(it.descripcion)}</div>
       <div class="pdm">${ESC(g.icono)} ${ESC(g.nombre)}${meta(it)} · Último conteo ${U.fmtDate(it.ultimoControl)}: ${it.real == null ? '—' : it.real}</div>
@@ -4714,6 +4739,27 @@ const HistEdit = {
     return nuevo;
   }
 };
+/* 2.6.0: «Configurar grupo»: cuántos días debe durar el stock de sus ítems y qué % de reserva */
+async function openGroupConfig(id) {
+  if (!(await Admin.pedir('Configurar el grupo es una tarea del administrador.'))) return;
+  const g = Repo.group(id); if (!g) return; const gc = PPCfg.grupo(g), n0 = Repo.itemsOf(id).length;
+  const n = overlay(`<h3>Configurar grupo</h3><p class="fn"><b>${ESC(g.icono)} ${ESC(g.nombre)}</b> · ${n0} ${U.plural(n0, 'ítem', 'ítems')}</p><form autocomplete="off">
+    <label class="fld">Días que debe durar el stock<input name="cob" inputmode="numeric" data-digits required value="${gc.cobertura}"><span class="fn">Cada compra apunta a cubrir estos días de consumo (más lo que se consume mientras llega el pedido). Ej.: 30 compras mensuales, 60 bimestrales, 365 anuales.</span></label>
+    <div class="seg" role="group" style="margin:-.2rem 0 .8rem">${[30, 60, 90, 180, 365].map(v => `<button type="button" data-cob="${v}">${v === 365 ? '1 año' : v + ' d'}</button>`).join('')}</div>
+    <label class="fld">Reserva para absorber desvíos (%)<input name="mar" inputmode="decimal" required value="${String(Math.round(gc.margen * 1000) / 10).replace('.', ',')}"><span class="fn">Stock extra sobre esos días por si el consumo o la entrega se desvían. Ej.: 20 % de 60 días = 12 días más.</span></label>
+    <p class="fn" data-res></p>
+    <div class="btnrow"><button class="btn primary" type="submit">Guardar</button><button class="btn ghost" type="button" data-act="layer-close">Cancelar</button></div></form>`, 'center');
+  Layer.open(n);
+  const f = n.querySelector('form'), res = n.querySelector('[data-res]');
+  const upd = () => { const c = parseInt(f.cob.value, 10), m = parseFloat(String(f.mar.value).replace(',', '.')); res.textContent = c > 0 && m >= 0 ? `Stock objetivo: ${c} días + ${String(Math.round(c * m / 10) / 10).replace('.', ',')} días de reserva = ${String(Math.round(c * (1 + m / 100) * 10) / 10).replace('.', ',')} días de consumo.` : ''; };
+  f.querySelectorAll('[data-cob]').forEach(b => b.addEventListener('click', () => { f.cob.value = b.dataset.cob; upd(); }));
+  f.addEventListener('input', upd); upd();
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault(); const b = f.querySelector('[type=submit]'); if (b.disabled) return; b.disabled = true;
+    try { await Repo.configGroup(id, { cobertura: f.cob.value, margen: f.mar.value }); Layer.close(n._h); render(); toast(`«${g.nombre}»: stock para ${f.cob.value} días + ${f.mar.value} % de reserva. Las cantidades a pedir se recalcularon.`); }
+    catch (e) { b.disabled = false; fail(e); }
+  });
+}
 /* 2.6.0: mantener presionado un movimiento del historial de pedidos */
 async function openPedRec(itemId, logId) {
   if (!(await Admin.pedir('Eliminar un movimiento del historial de pedidos es una tarea del administrador.'))) return;
@@ -4904,7 +4950,7 @@ function viewOptions() {
       ${S.prefs.notif ? row('notif-test', ICON.check, 'Probar notificación', 'Envía un aviso de prueba con las metas y pedidos de hoy') : ''}
       <p class="hint left">${PWA.web() ? 'Con la app instalada, Chrome avisa una o dos veces por día si quedan metas sin hacer o saldos para consultar, aunque la app esté cerrada.' : 'Abierta como archivo, Chrome no permite instalarla ni enviar avisos. Toca «Instalar GSA como app» para ver cómo hacerlo.'}</p></section>
     <section class="ocard"><h2>Análisis de reposición</h2>
-      ${row('pp-view', ICON.brain, 'P.P. INTELIGENTE', 'Analiza el consumo real de cada artículo y recomienda Puntos de Pedido y cantidades de compra para ~' + PPCfg.v.cobertura + ' días de stock. No cambia nada sin tu confirmación')}</section>
+      ${row('pp-view', ICON.brain, 'P.P. INTELIGENTE', 'Analiza el consumo real de cada artículo y recomienda Puntos de Pedido y cantidades de compra según los días de stock de cada grupo. No cambia nada sin tu confirmación')}</section>
     <section class="ocard"><h2>Trabajo compartido</h2>
       ${row('sync-open', ICON.swap, 'Trabajo compartido (Microsoft 365)', syncRowDesc())}<div data-sync-st>${syncEstadoHtml()}</div></section>
     <section class="ocard"><h2>Copias de seguridad y Excel</h2>
@@ -5101,6 +5147,7 @@ function openContext(kind, id) {
     const g = Repo.group(id); if (!g) return;
     ctxSheet(`${ESC(g.icono)} ${ESC(g.nombre)}`, [
       { act: 'ctx-edit-group', id, icon: ICON.edit, label: 'Editar grupo' },
+      { act: 'ctx-config-group', id, icon: ICON.gear || ICON.edit, label: 'Configurar grupo' },
       { act: 'ctx-delete-group', id, icon: ICON.trash, label: 'Eliminar grupo', cls: 'danger' },
       { act: 'ctx-qrpdf', id, icon: ICON.qr, label: 'Imprimir etiquetas QR del grupo' },
       { act: 'ctx-new-group', id, icon: ICON.plus, label: 'Crear nuevo grupo' }]);
@@ -5399,7 +5446,7 @@ const AddXl = {
   },
   mergeGrupo(c, f) {
     const g = JSON.parse(JSON.stringify(c)), before = JSON.stringify(c), ts = Object.assign({}, c._ts || {});
-    ['nombre', 'icono', 'estado', 'orden'].forEach(k => { const tf = AddXl.tsOf(f, k), tc = AddXl.tsOf(c, k); if (AddXl.gana(tf, tc, f[k], c[k]) && f[k] !== undefined) { g[k] = f[k]; ts[k] = tf; } });
+    ['nombre', 'icono', 'estado', 'orden', 'cobertura', 'margen'].forEach(k => { const tf = AddXl.tsOf(f, k), tc = AddXl.tsOf(c, k); if (AddXl.gana(tf, tc, f[k], c[k]) && f[k] !== undefined) { g[k] = f[k]; ts[k] = tf; } });
     g._ts = ts; return { g, changed: JSON.stringify(g) !== before };
   },
   /* Metas: lo cumplido en cualquiera de los dos queda cumplido (un ítem contado ese día cumple su meta) */
@@ -6355,8 +6402,8 @@ function viewPP() {
     <section class="ocard ppsum">
       <div class="ppr"><span>Artículos analizados</span><b>${r.TOTAL}</b></div>
       <div class="ppr"><span>Con riesgo de quiebre</span><b>${r.RIESGO}</b></div>
-      <div class="ppr"><span>Cobertura inferior a ${cfg.cobertura} días</span><b>${r.COB_MENOR}</b></div>
-      <div class="ppr"><span>Cobertura superior al objetivo (${ppFmtN(obj)} días)</span><b>${r.COB_MAYOR}</b></div>
+      <div class="ppr"><span>Cobertura inferior a la de su grupo</span><b>${r.COB_MENOR}</b></div>
+      <div class="ppr"><span>Cobertura superior al objetivo de su grupo</span><b>${r.COB_MAYOR}</b></div>
       <div class="ppr"><span>P.P. que se actualizan en la próxima revisión</span><b>${r.PENDIENTES}</b></div>
       <p class="ppnote">Desde la versión 2.4 la app calcula sola el <b>punto de pedido</b> (cuándo pedir: consumo hasta que llega el pedido + seguridad para un nivel de servicio de ${String(Math.round(cfg.servicio * 1000) / 10).replace('.', ',')} %) y el <b>stock objetivo</b> (cuánto pedir: ${cfg.cobertura} días + ${Math.round(cfg.margen * 100)} % de reserva al llegar el pedido), con el consumo de hoy y su tendencia. El P.P. guardado se actualiza en cada conteo y una vez por día; con pocos datos se usa el que cargaste.</p>
     </section>
@@ -6367,7 +6414,7 @@ function viewPP() {
 }
 
 function ppDetailBody(a) {
-  const it = a.it, g = Repo.group(it.grupoId), cfg = PPCfg.v, c = a.compra, f = ppFmtN, r = a.m;
+  const it = a.it, g = Repo.group(it.grupoId), cfg = PPCfg.de(it), c = a.compra, f = ppFmtN, r = a.m;
   const row = (l, v) => `<tr><td>${l}</td><td>${v}</td></tr>`;
   const sec = (t, rows, extra) => `<section class="ocard"><h2>${t}</h2><table class="ppt">${rows.join('')}</table>${extra || ''}</section>`;
   const iniNote = it.ppInicialOrigen && PP_INI_ORIGEN[it.ppInicialOrigen] ? `<br><small>${ESC(PP_INI_ORIGEN[it.ppInicialOrigen])}</small>` : '';
@@ -6454,10 +6501,9 @@ function openPPRepos(id) {
 function openPPCfg() {
   const c = PPCfg.v, pc = v => String(Math.round(v * 1000) / 10).replace('.', ',');
   const n = overlay(`<h3>Ajustes de P.P. inteligente</h3>
-    <form autocomplete="off"><label class="fld">Cobertura de cada compra (días)<input name="cob" inputmode="numeric" data-digits required value="${c.cobertura}"></label>
-    <label class="fld">Reserva sobre la cobertura (%)<input name="mar" inputmode="numeric" data-digits required value="${Math.round(c.margen * 100)}"></label>
+    <form autocomplete="off"><p class="hint left">Los días que debe durar el stock y el % de reserva se configuran en cada grupo: mantené presionado el grupo → «Configurar grupo» (sin configurar: 60 días y 20 %).</p>
     <label class="fld">Cómo se calcula el punto de pedido<select name="regla"><option value="no"${c.regla ? '' : ' selected'}>Modelo estadístico (nivel de servicio)</option><option value="si"${c.regla ? ' selected' : ''}>Regla simple: media cobertura o el plazo + la reserva</option></select></label>
-    <p class="hint left">Regla simple: se pide cuando el stock cubre la mitad de la cobertura (o el plazo de entrega, si es mayor) más la reserva. Con 60 días y 20 %: 30 días (o el plazo) + 12 días. El nivel de servicio solo se usa con el modelo estadístico.</p>
+    <p class="hint left">Regla simple: se pide cuando el stock cubre la mitad de los días del grupo, con un máximo de 30 días (o el plazo de entrega, si es mayor), más la reserva. Con 60 días y 20 %: 30 días (o el plazo) + 12 días; con 365 días y 10 %: 30 días (o el plazo) + 36,5 días. El nivel de servicio solo se usa con el modelo estadístico.</p>
     <label class="fld">Nivel de servicio (%) <span class="opt">probabilidad de no quedarse sin stock en cada reposición</span><input name="srv" inputmode="decimal" required value="${pc(c.servicio)}"></label>
     <label class="fld">Nivel de servicio de los ítems críticos (%)<input name="srvc" inputmode="decimal" required value="${pc(c.servicioCrit)}"></label>
     <label class="fld">Plazo de entrega general (días, opcional)<input name="plazo" inputmode="numeric" data-digits value="${c.plazoDefault == null ? '' : c.plazoDefault}" placeholder="Vacío: se supone 14 ± 7 días hasta tener datos"></label>
@@ -6470,7 +6516,7 @@ function openPPCfg() {
       const rg = (v, lo, hi, l) => { const x = String(v).trim(); if (!/^\d{1,3}$/.test(x) || +x < lo || +x > hi) throw new UserError(l + ' debe ser un entero entre ' + lo + ' y ' + hi + '.'); return +x; };
       const sv = (v, l) => { const x = parseFloat(String(v).trim().replace(',', '.')); if (!isFinite(x) || x < 50 || x > 99.9) throw new UserError(l + ' debe estar entre 50 y 99,9 %.'); return x / 100; };
       const pl = f.plazo.value.trim();
-      await PPCfg.save({ cobertura: rg(f.cob.value, 7, 365, 'La cobertura'), margen: rg(f.mar.value, 0, 100, 'La reserva') / 100,
+      await PPCfg.save({
         servicio: sv(f.srv.value, 'El nivel de servicio'), servicioCrit: sv(f.srvc.value, 'El nivel de servicio de los críticos'), regla: f.regla.value === 'si',
         plazoDefault: pl === '' ? null : rg(pl, 1, 365, 'El plazo general') });
       Layer.close(n._h);
@@ -7232,6 +7278,7 @@ const A = {
     if (!ok) return;
     await Repo.deleteItem(it.id); delete UI.drafts[it.id]; render(); toast('Ítem eliminado');
   },
+  async 'ctx-config-group'(el) { const id = el.dataset.id; Layer.closeAllThen(() => openGroupConfig(id).catch(fail)); },
   async 'ped-reset'() {
     const ok = await confirmDialog({ title: '¿Restablecer la lista de pedidos?', msg: 'Se deshacen las decisiones tomadas al armar el pedido: cantidades cambiadas, «No pedir» y aplazamientos. La app vuelve a calcular qué ítems hay que pedir y cuánto. No cambia ningún P.P. ni los pedidos ya realizados.', yes: 'Restablecer' });
     if (!ok) return;
