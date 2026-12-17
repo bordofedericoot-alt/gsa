@@ -134,6 +134,13 @@ body.noscroll .main{overflow:hidden}
 .it{--ac:#E08A00;background:var(--surf);border-radius:16px;padding:.9rem .9rem .9rem 1.2rem;margin-bottom:.8rem;box-shadow:inset 6px 0 0 var(--ac),var(--shadow);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .it.vencido{--ac:var(--bad)}
 .it.controlado{background:#25D366;--ac:#25D366;color:#062B13}
+.it.inactivo{background:#F5C518;--ac:#B8860B;color:#3A2E00}.it.inactivo .chip.st{background:#3A2E00;color:#FFE27A}.it.inactivo .itm,.it.inactivo small,.it.inactivo .hn{color:#5C4A00}.it.inactivo .diff{color:#3A2E00}
+.idx{flex:none;border:0;border-radius:999px;padding:.18rem .55rem;font:700 .78rem/1.2 inherit;font-family:inherit;cursor:pointer;margin-left:auto;white-space:nowrap}
+.idx.hi{background:var(--badbg);color:var(--bad)}.idx.mid{background:var(--warnbg);color:var(--warn)}.idx.lo{background:rgba(37,211,102,.16);color:#1A9E4B}.idx.off{background:#3A2E00;color:#FFE27A}
+.it.controlado .idx{background:#062B13;color:#fff}.it .ith .idx+.chip.st{margin-left:.35rem}
+.plsel{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;position:sticky;top:0;z-index:3;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:.55rem .6rem;margin:0 0 .7rem}
+.plsel b{margin-right:auto}.plg li.sel{background:rgba(224,138,0,.12)}.plg li .ck{flex:none;width:1.3rem;height:1.3rem;border-radius:6px;border:2px solid var(--mut);margin-top:.1rem;display:grid;place-items:center;font-size:.8rem}
+.plg li.sel .ck{background:var(--ac2,#0F766E);border-color:var(--ac2,#0F766E);color:#fff}
 .it .ith{display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start}
 .it h3{margin:0;font-size:1.05rem;line-height:1.25;word-break:break-word}
 .it .chip.st{flex:none}
@@ -525,7 +532,7 @@ Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/L
 /* =====================================================================
    CONTROL DE STOCK — módulo núcleo
    ===================================================================== */
-const APP_VERSION = '2.6.0'; /* 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la clave del administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
+const APP_VERSION = '2.6.3'; /* 2.6.3: metas extra (5, con puntos extra) cuando hay menos de 5 metas, elegidas por el índice de importancia de control (1-100: riesgo de quiebre según consumo, stock y demora del proveedor, más días sin contar), que se muestra en cada ítem; «Desactivar»/«Activar» ítems de temporada (fuera del control, sin consumo en ese tiempo, fondo amarillo); en «Realizar pedidos» mantener presionado abre el menú del ítem; historial de pedidos con «Marcar varios» y «Marcar todo»; consumo: un ingreso cargado después de un conteo que ya lo incluía ya no se cuenta dos veces. 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la clave del administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
 const APP_NAME = 'GSA · Gestión de Stock Asistida';
 const GSA_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/><rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/><rect x="100" y="226" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><rect x="100" y="392" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><text x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></svg>';
 const BACKUP_FORMAT = 7; /* 7 (2.4.0) = en ITEMS: ítem crítico, lote mínimo y múltiplo de compra, y columnas calculadas del modelo de reposición. Los formatos 1 a 6 siguen importándose.
@@ -795,10 +802,11 @@ const byOrden = (a, b) => ((a.orden || 0) - (b.orden || 0)) || String(a.creadoEn
 const Status = {
   /* controlado = cantidad real vigente y no vencida | vencido = control anterior que ya venció | pendiente = sin control vigente */
   of(it, today = U.dateKey()) {
+    if (it.inactivo) return 'inactivo'; /* 2.6.3: desactivado (fuera de temporada): fuera del control */
     if (it.real != null) return (it.venceEl && it.venceEl > today) ? 'controlado' : 'vencido';
     return (it.venceEl && it.venceEl <= today) ? 'vencido' : 'pendiente';
   },
-  label: { controlado: 'Controlado', pendiente: 'Pendiente', vencido: 'Vencido' },
+  label: { controlado: 'Controlado', pendiente: 'Pendiente', vencido: 'Vencido', inactivo: 'Desactivado' },
   diff(esperada, real) { return real - esperada; },
   diffText(esperada, real) {
     const d = real - esperada;
@@ -820,6 +828,7 @@ const Stats = {
       const g = byG.get(it.grupoId);
       if (!g) continue; // ítem huérfano: no se cuenta dos veces ni fuera de grupo
       const st = Status.of(it, today);
+      if (st === 'inactivo') { g.inact = (g.inact || 0) + 1; all.inact = (all.inact || 0) + 1; continue; } /* 2.6.3: no cuenta en el avance */
       g.total++; all.total++;
       if (st === 'controlado') { g.ctrl++; all.ctrl++; }
       else if (st === 'vencido') { g.venc++; all.venc++; }
@@ -845,14 +854,17 @@ function pedHistHtml() {
   const all = PedHist.rows(), N = UI.pedHistN || 60, l = all.slice(0, N);
   if (!all.length) return `<div class="sech" style="margin-top:.2rem"><h2>Historial de pedidos</h2></div><div class="empty"><div class="eico">${ICON.clock}</div><h3>Sin movimientos todavía</h3><p>Acá quedan registrados los pedidos realizados, recibidos, anulados, los «No pedir» y los cambios de cantidad.</p></div>`;
   let day = '';
+  const sel = UI.pedSel, nSel = sel ? sel.size : 0;
   const li = l.map(({ it, x }) => { const g = Repo.group(it.grupoId), d = x.at.slice(0, 10), sep = d !== day ? `<li class="plday"><b>${U.fmtDate(d)}</b></li>` : ''; day = d;
-    return `${sep}<li data-lp="pedrec" data-id="${ESC(it.id + '|' + x.id)}"><span class="pld">${x.at.slice(11, 16)}</span><div class="plb"><b>${ESC(it.descripcion)}</b><span><span class="pltag ${ESC(x.tipo)}">${ESC(PED_TIPO[x.tipo] || x.tipo)}</span>${x.cant != null ? x.cant + ' unid.' : ''}</span>${x.det || g ? `<small>${g ? ESC(g.icono) + ' ' + ESC(g.nombre) : ''}${x.det ? ' · ' + ESC(x.det) : ''}</small>` : ''}</div></li>`; }).join('');
+    const ref = it.id + '|' + x.id, on = sel && sel.has(ref);
+    return `${sep}<li ${sel ? `data-act="pedsel" class="${on ? 'sel' : ''}"` : 'data-lp="pedrec"'} data-id="${ESC(ref)}">${sel ? `<span class="ck">${on ? '✓' : ''}</span>` : ''}<span class="pld">${x.at.slice(11, 16)}</span><div class="plb"><b>${ESC(it.descripcion)}</b><span><span class="pltag ${ESC(x.tipo)}">${ESC(PED_TIPO[x.tipo] || x.tipo)}</span>${x.cant != null ? x.cant + ' unid.' : ''}</span>${x.det || g ? `<small>${g ? ESC(g.icono) + ' ' + ESC(g.nombre) : ''}${x.det ? ' · ' + ESC(x.det) : ''}</small>` : ''}</div></li>`; }).join('');
   return `<div class="sech" style="margin-top:.2rem"><h2>Historial de pedidos</h2></div>
-    <button class="btn outline block" style="margin:0 0 .8rem" data-act="ped-hist-xls">${ICON.share} Descargar historial en Excel</button>
+    ${sel ? `<div class="plsel"><b>${nSel} ${U.plural(nSel, 'marcado', 'marcados')}</b><button class="btn outline sm" data-act="pedsel-all">${nSel >= all.length ? 'Desmarcar todo' : `Marcar todo (${all.length})`}</button><button class="btn sm danger" data-act="pedsel-del"${nSel ? '' : ' disabled'}>${ICON.trash} Eliminar</button><button class="btn ghost sm" data-act="pedsel-cancel">Cancelar</button></div>`
+      : `<button class="btn outline block" style="margin:0 0 .8rem" data-act="ped-hist-xls">${ICON.share} Descargar historial en Excel</button>`}
     <ul class="plg">${li}</ul>${all.length > N ? `<button class="btn ghost block" data-act="ped-hist-mas">Ver más (${all.length - N} más antiguos)</button>` : ''}
-    <p class="hint">Manteniendo presionado un movimiento (con la clave del administrador) se puede eliminar: si era un cambio de cantidad, un «No pedir», un aplazamiento o un «Pedido realizado», se deshace y la necesidad vuelve a «Realizar pedidos». Cada ítem guarda sus últimos 150 movimientos de pedidos. También están en la copia de seguridad (hoja PEDIDOS).</p>`;
+    <p class="hint">Manteniendo presionado un movimiento (con la clave del administrador) se puede eliminar, o «Marcar varios» para eliminar muchos juntos («Marcar todo» los marca a todos): si era un cambio de cantidad, un «No pedir», un aplazamiento o un «Pedido realizado», se deshace y la necesidad vuelve a «Realizar pedidos». Cada ítem guarda sus últimos 150 movimientos de pedidos. También están en la copia de seguridad (hoja PEDIDOS).</p>`;
 }
-const PED_TIPO = { aplazado: 'Aplazado una semana', 'aplazado-fin': 'Aplazamiento quitado', realizado: 'Pedido realizado', restablecido: 'Lista de pedidos restablecida', quitado: 'Salió de la lista (ya no está en el P.P.)', cantidad: 'Cantidad a pedir cambiada', recibido: 'Recibido completo', parcial: 'Entrega parcial', anulado: 'Anulado', 'no-pedir': 'No pedir', sugerido: 'Pasado a pedir (consumo estimado)' };
+const PED_TIPO = { aplazado: 'Aplazado una semana', 'aplazado-fin': 'Aplazamiento quitado', realizado: 'Pedido realizado', desactivado: 'Ítem desactivado', activado: 'Ítem activado', restablecido: 'Lista de pedidos restablecida', quitado: 'Salió de la lista (ya no está en el P.P.)', cantidad: 'Cantidad a pedir cambiada', recibido: 'Recibido completo', parcial: 'Entrega parcial', anulado: 'Anulado', 'no-pedir': 'No pedir', sugerido: 'Pasado a pedir (consumo estimado)' };
 const Repo = {
   async load() {
     const [g, i] = await Promise.all([DB.getAll('grupos'), DB.getAll('items')]);
@@ -1059,7 +1071,7 @@ const Repo = {
           /* Bajo el PP pasa a «por pedir». Si el administrador ya había cambiado la cantidad a pedir, se respeta.
              Desde 1.9.0 el pedido en espera ya NO se da por recibido al contar más: se cierra al registrar el ingreso. */
           const bajo = dec ? dec.pedir : real <= it.esperada, q = dec ? dec.q : it.esperada - real;
-          pedir = it.pedir && it.pedir.fijo ? it.pedir /* 2.6.0: cantidad decidida por el usuario: sigue en la lista hasta que él la saque */
+          pedir = it.inactivo ? null : it.pedir && it.pedir.fijo ? it.pedir /* 2.6.0: cantidad decidida por el usuario: sigue en la lista hasta que él la saque */
             : bajo && !aplazado(it, Date.parse(controlAt)) ? (it.pedir && it.pedir.manual ? it.pedir : { faltan: q, desde: controlAt }) : null; it.pedir = pedir; /* 2.4.2: un pedido aplazado no vuelve hasta su fecha */
           items.put(it);
         });
@@ -1211,6 +1223,27 @@ const Repo = {
   },
   /* 2.6.0: eliminar un movimiento del historial de pedidos. Si era un cambio de cantidad, un «No pedir», un aplazamiento o un
      «Pedido realizado», se deshace y la necesidad vuelve a «Realizar pedidos». */
+  /* Deshace el efecto de un movimiento (cambio de cantidad, «No pedir», aplazamiento, pedido realizado) sobre el ítem `it` (se modifica). */
+  _deshacerPed(it, x, at) {
+    const vuelve = q => { const r = Modelo.calc(Object.assign({}, it, { pedir: null })), n = r.pedir && r.q > 0 ? r.q : (q > 0 ? q : (r.q > 0 ? r.q : 1));
+      it.pedir = { faltan: n, desde: at }; return n; };
+    let res = null;
+    if (x.tipo === 'cantidad') {
+      if (it.pedir) { const sug = it.pedir.sugerido != null ? it.pedir.sugerido : it.pedir.faltan; it.pedir = { faltan: sug, desde: it.pedir.desde || at, estimado: it.pedir.estimado || undefined }; if (!it.pedir.estimado) delete it.pedir.estimado; res = { vuelve: sug }; }
+      else res = { vuelve: vuelve(x.cant) };
+    } else if (x.tipo === 'no-pedir') { delete it.pedNo; if (!it.pedir) res = { vuelve: vuelve(x.cant) }; }
+    else if (x.tipo === 'aplazado') { delete it.aplazadoHasta; if (!it.pedir) res = { vuelve: vuelve(x.cant) }; }
+    else if (x.tipo === 'realizado') {
+      if (!it.pedidoEn || x.at < it.pedidoEn) throw new UserError('Ese pedido ya se recibió o se anuló: no se puede deshacer desde acá.');
+      if ((it.ingresos || []).some(y => y.at >= x.at)) throw new UserError('Ya se registró mercadería después de ese pedido. Si no va a llegar el resto, anulá el saldo desde «Pendientes de recepción».');
+      const c = x.cant || 0, quedan = Math.max(0, (it.pedidoFaltan || 0) - c);
+      if (quedan > 0) { it.pedidoFaltan = quedan; it.pedidoTotal = Math.max(quedan, (it.pedidoTotal || 0) - c); }
+      else { it.pedidoEn = null; it.pedidoFaltan = null; it.pedidoTotal = null; it.pedidoParcialEn = null; it.pedidoUltEn = null; }
+      it.pedir = it.pedir ? Object.assign({}, it.pedir, { faltan: it.pedir.faltan + c }) : { faltan: c, desde: at };
+      res = { vuelve: it.pedir.faltan };
+    }
+    return res;
+  },
   async borrarPedLog(itemId, logId) {
     Lock.free();
     const at = U.localISO(); let res = null;
@@ -1219,28 +1252,50 @@ const Repo = {
       st.get(itemId).onsuccess = t.g(e => {
         const it = e.target.result; if (!it) throw new UserError('El ítem ya no existe.');
         const l = Array.isArray(it.pedLog) ? it.pedLog : [], x = l.find(y => y.id === logId); if (!x) throw new UserError('Ese movimiento ya no está en el historial.');
-        const vuelve = q => { const r = Modelo.calc(Object.assign({}, it, { pedir: null })), n = r.pedir && r.q > 0 ? r.q : (q > 0 ? q : (r.q > 0 ? r.q : 1));
-          it.pedir = { faltan: n, desde: at }; return n; };
-        if (x.tipo === 'cantidad') {
-          if (it.pedir) { const sug = it.pedir.sugerido != null ? it.pedir.sugerido : it.pedir.faltan; it.pedir = { faltan: sug, desde: it.pedir.desde || at, estimado: it.pedir.estimado || undefined }; if (!it.pedir.estimado) delete it.pedir.estimado; res = { vuelve: sug }; }
-          else res = { vuelve: vuelve(x.cant) };
-        } else if (x.tipo === 'no-pedir') { delete it.pedNo; if (!it.pedir) res = { vuelve: vuelve(x.cant) }; }
-        else if (x.tipo === 'aplazado') { delete it.aplazadoHasta; if (!it.pedir) res = { vuelve: vuelve(x.cant) }; }
-        else if (x.tipo === 'realizado') {
-          if (!it.pedidoEn || x.at < it.pedidoEn) throw new UserError('Ese pedido ya se recibió o se anuló: no se puede deshacer desde acá.');
-          if ((it.ingresos || []).some(y => y.at >= x.at)) throw new UserError('Ya se registró mercadería después de ese pedido. Si no va a llegar el resto, anulá el saldo desde «Pendientes de recepción».');
-          const c = x.cant || 0, quedan = Math.max(0, (it.pedidoFaltan || 0) - c);
-          if (quedan > 0) { it.pedidoFaltan = quedan; it.pedidoTotal = Math.max(quedan, (it.pedidoTotal || 0) - c); }
-          else { it.pedidoEn = null; it.pedidoFaltan = null; it.pedidoTotal = null; it.pedidoParcialEn = null; it.pedidoUltEn = null; }
-          it.pedir = it.pedir ? Object.assign({}, it.pedir, { faltan: it.pedir.faltan + c }) : { faltan: c, desde: at };
-          res = { vuelve: it.pedir.faltan };
-        }
+        if (!it.inactivo) res = Repo._deshacerPed(it, x, at);
         it.pedLog = l.filter(y => y.id !== logId); it.modificadoEn = at; st.put(it);
       });
     });
     await Tomb.add([logId]); /* no vuelve desde otro teléfono */
     await Repo.load();
     return res;
+  },
+  /* 2.6.3: borrar varios movimientos juntos. deshacer=true: además deshace los que todavía se pueden deshacer (del más nuevo al más viejo);
+     los que no (p. ej. pedidos ya recibidos) solo se borran del historial. → { borrados, deshechos } */
+  async borrarPedLogs(refs, deshacer) {
+    Lock.free();
+    const at = U.localISO(), porItem = new Map(); let borrados = 0, deshechos = 0;
+    refs.forEach(r => { const i = r.indexOf('|'); if (i < 0) return; const iid = r.slice(0, i), lid = r.slice(i + 1); let st = porItem.get(iid); if (!st) porItem.set(iid, st = new Set()); st.add(lid); });
+    await DB.tx('items', 'readwrite', t => {
+      const st = t.objectStore('items');
+      porItem.forEach((ids, iid) => { st.get(iid).onsuccess = t.g(e => {
+        const it = e.target.result; if (!it) return;
+        const l = Array.isArray(it.pedLog) ? it.pedLog : [], sel = l.filter(y => ids.has(y.id)).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+        if (!sel.length) return;
+        if (deshacer && !it.inactivo) sel.forEach(x => { try { if (Repo._deshacerPed(it, x, at)) deshechos++; } catch (err) { if (!(err instanceof UserError)) throw err; } });
+        it.pedLog = l.filter(y => !ids.has(y.id)); borrados += sel.length; it.modificadoEn = at; st.put(it);
+      }); });
+    });
+    await Tomb.add(refs.map(r => r.slice(r.indexOf('|') + 1)));
+    await Repo.load();
+    return { borrados, deshechos };
+  },
+  /* 2.6.3: «Desactivar» / «Activar» (ítems de temporada). Desactivado: sale de los conteos, metas y pedidos, y ese tiempo no cuenta
+     para el consumo. Al activarlo vuelve al control: queda para contar hoy. */
+  async setActivo(id, on) {
+    Lock.free();
+    const at = U.localISO();
+    await DB.tx('items', 'readwrite', t => {
+      const st = t.objectStore('items');
+      st.get(id).onsuccess = t.g(e => {
+        const it = e.target.result; if (!it) throw new UserError('El ítem ya no existe.');
+        if (!on) { if (it.inactivo) return; it.inactivo = at; logPed(it, 'desactivado', it.pedir ? it.pedir.faltan : null, it.pedir ? 'ítem desactivado: salió de «Realizar pedidos»' : 'ítem desactivado'); it.pedir = null; }
+        else { if (!it.inactivo) return; it.inactivos = (Array.isArray(it.inactivos) ? it.inactivos : []).concat([{ desde: it.inactivo, hasta: at }]).slice(-20); it.inactivo = null; it.venceEl = U.dateKey(); logPed(it, 'activado', null, 'ítem activado: vuelve al control (contarlo)'); }
+        it.modificadoEn = at; st.put(it);
+      });
+    });
+    await Repo.load();
+    if (on) { try { await Modelo.revisar([id], { pp: false }); } catch (e) { console.error(e); } }
   },
   /* El usuario cambia la cantidad a pedir (desde 2.4.2 sin clave: es responsabilidad de quien la cambia). Queda marcada como modificada y se respeta en los conteos siguientes */
   async setPedir(id, cantidad) {
@@ -1516,20 +1571,108 @@ const Repo = {
    Se registran aparte de los conteos y se guardan en el propio ítem: it.ingresos = [{ id, at, cant, origen, pedidoEn, saldo }].
    Consumo entre dos conteos = lo contado antes + lo que ingresó entre medio − lo contado ahora.
    Si un conteo da MÁS de lo posible (anterior + ingresos registrados), el excedente se toma como ingreso no registrado y ese tramo no cuenta como consumo. */
+/* 2.6.3 · Períodos en que el ítem estuvo desactivado (fuera de temporada): it.inactivo = desde (ISO) mientras está desactivado,
+   it.inactivos = [{ desde, hasta }] los ya cerrados. Ese tiempo no cuenta para el consumo ni para el stock estimado. */
+const Inact = {
+  per(it, now) {
+    const l = []; if (!it) return l;
+    if (Array.isArray(it.inactivos)) it.inactivos.forEach(x => { if (x && x.desde && x.hasta) { const a = Date.parse(x.desde), b = Date.parse(x.hasta); if (b > a) l.push([a, b]); } });
+    if (it.inactivo) { const a = Date.parse(it.inactivo), b = now != null ? now : Date.now(); if (b > a) l.push([a, b]); }
+    return l;
+  },
+  /* milisegundos desactivado dentro de [a, b] */
+  ov(it, a, b) { if (!it || (!it.inactivo && !(Array.isArray(it.inactivos) && it.inactivos.length))) return 0; let s = 0; for (const [x, y] of Inact.per(it, Math.max(b, Date.now()))) { const o = Math.min(b, y) - Math.max(a, x); if (o > 0) s += o; } return s; },
+  /* ¿se activó después del último conteo? (hay que contarlo para retomar) */
+  reactivado(it, last) { const l = Array.isArray(it.inactivos) ? it.inactivos : [], u = l.length ? l[l.length - 1] : null; return !!(u && u.hasta && (!last || u.hasta > last.t)); }
+};
+/* 2.6.3 · Índice de importancia de control (1 a 100): qué tan importante es contar el ítem ahora.
+   75 % = probabilidad de quedarse sin stock antes de poder reponer (consumo diario y su variación, stock estimado + lo que viene en
+   camino, demora del proveedor + una semana); 25 % = cuánto pasó desde el último conteo respecto de su frecuencia. */
+const Riesgo = {
+  _c: new Map(),
+  calc(it, now = Date.now()) {
+    if (!it || it.inactivo) return null;
+    const D = 864e5, h = Analytics.H.get(it.id) || [], last = h.length ? h[h.length - 1] : null, fr = Math.max(1, freqOf(it));
+    const key = [Math.floor(now / 6e4), it.modificadoEn, h.length, last ? last.t + last.real : '', (it.ingresos || []).length, (it.salidas || []).length, it.esperada, it.pedidoFaltan, it.grupoId].join('|');
+    const c = Riesgo._c.get(it.id); if (c && c.k === key) return c.v;
+    let v;
+    if (!last) v = { v: 70, P: null, U: 1, cob: null, L: null, since: null, nunca: true };
+    else {
+      const since = Math.max(0, (now - Date.parse(last.t) - Inact.ov(it, Date.parse(last.t), now)) / D);
+      const r = Modelo.calc(it, { now }), st = Analytics.stats(it, now);
+      const rate = r.usable && r.mu > 0 ? r.mu : (st.rate > 0 ? st.rate : 0), stock = r.stock != null ? r.stock : (st.est != null ? st.est : last.real);
+      const IP = Math.max(0, stock) + (r.O || 0), L = r.pl && r.pl.L > 0 ? r.pl.L : 14, H = L + 7;
+      let P = 0;
+      if (rate > 0) {
+        let s2 = r.s2; if (s2 == null) { try { s2 = Incert.s2(it, rate, h).s2; } catch (_) { s2 = 0; } }
+        const m = rate * H, sd = Math.sqrt(Math.max(rate * H, (s2 || 0) * (H + since), 0.25));
+        P = 1 - Incert.Phi((IP + 0.5 - m) / sd);
+      }
+      if (r.pq != null && isFinite(r.pq)) P = Math.max(P, r.pq);
+      if (stock <= 0 && !(r.O > 0) && it.esperada !== 0) P = Math.max(P, 0.95);
+      const U2 = Math.min(1, since / fr), re = Inact.reactivado(it, last);
+      v = { v: Math.max(1, Math.min(100, Math.round(1 + 99 * (0.75 * P + 0.25 * (re ? 1 : U2))))), P, U: U2, cob: rate > 0 ? IP / rate : null, L, since, rate, IP, re };
+    }
+    Riesgo._c.set(it.id, { k: key, v }); return v;
+  },
+  v(it) { const r = Riesgo.calc(it); return r ? r.v : null; },
+  nivel(v) { return v == null ? 'off' : v >= 67 ? 'hi' : v >= 34 ? 'mid' : 'lo'; },
+  texto(r) {
+    if (!r) return 'Desactivado: no se controla.';
+    if (r.nunca) return 'Nunca se contó.';
+    const f = Analytics.fmt, p = [];
+    p.push(r.cob == null ? 'sin consumo medido' : `stock${r.IP && r.cob != null ? '' : ''} para ~${f(Math.max(0, r.cob))} días`);
+    p.push(`demora del proveedor ~${f(r.L)} días`);
+    p.push(`${Math.round(r.P * 100)} % de probabilidad de quedarse sin stock antes de reponer`);
+    p.push(r.re ? 'se activó después del último conteo' : r.since < 1 ? 'contado hoy' : `último conteo hace ${Math.floor(r.since)} ${U.plural(Math.floor(r.since), 'día', 'días')}`);
+    return p.join(' · ');
+  },
+  /* los n ítems con mayor índice (activos, en un grupo, que no cumplan excluir(id)) */
+  top(n, excluir) {
+    return S.items.filter(i => !i.inactivo && Repo.group(i.grupoId) && !(excluir && excluir(i.id))).map(it => ({ it, r: Riesgo.calc(it) })).filter(x => x.r)
+      .sort((a, b) => b.r.v - a.r.v || (b.r.P || 0) - (a.r.P || 0) || String(a.it.id).localeCompare(String(b.it.id))).slice(0, n);
+  }
+};
 const Flow = {
-  list(it) { return (it && Array.isArray(it.ingresos) ? it.ingresos : []).filter(x => x && typeof x.at === 'string' && Number.isInteger(x.cant) && x.cant > 0).slice().sort((a, b) => a.at.localeCompare(b.at) || String(a.id).localeCompare(String(b.id))); },
+  /* tal como se registraron (para mostrar y exportar) */
+  raw(it) { return (it && Array.isArray(it.ingresos) ? it.ingresos : []).filter(x => x && typeof x.at === 'string' && Number.isInteger(x.cant) && x.cant > 0).slice().sort((a, b) => a.at.localeCompare(b.at) || String(a.id).localeCompare(String(b.id))); },
+  list(it) {
+    const l = (it && Array.isArray(it.ingresos) ? it.ingresos : []).filter(x => x && typeof x.at === 'string' && Number.isInteger(x.cant) && x.cant > 0).slice().sort((a, b) => a.at.localeCompare(b.at) || String(a.id).localeCompare(String(b.id)));
+    return it && it.id && typeof Analytics !== 'undefined' && Analytics.H ? Flow.corr(it, l, Analytics.H.get(it.id) || []) : l;
+  },
+  /* 2.6.3 · Ingreso registrado DESPUÉS de un conteo que ya lo incluía (se contó la mercadería y recién después se cargó el ingreso):
+     si ese conteo subió por lo menos la mitad de ese ingreso respecto del anterior (más lo registrado entre medio) y el ingreso
+     se cargó dentro de las 24 h siguientes, se toma como anterior al conteo. Si no, se sumaba dos veces: el stock estimado quedaba
+     alto y el tramo siguiente mostraba un consumo inflado. */
+  _cc: new Map(),
+  corr(it, l, h) {
+    if (!l.length || h.length < 2) return l;
+    const key = l.length + '|' + l[l.length - 1].at + '|' + l[0].at + '|' + h.length + '|' + h[h.length - 1].t + '|' + h[h.length - 1].real;
+    const c0 = Flow._cc.get(it.id); if (c0 && c0.k === key) return c0.v;
+    const out = l.map(x => x), D = 864e5;
+    for (let j = 0; j < out.length; j++) {
+      const x = out[j], tx = Date.parse(x.at); let i = -1;
+      for (let k = h.length - 1; k >= 1; k--) if (h[k].t < x.at) { i = k; break; }
+      if (i < 1 || tx - Date.parse(h[i].t) > D) continue;
+      const a = h[i - 1], b = h[i], I = Flow.sum(out, a.t, b.t), exc = b.real - (a.real + I);
+      if (exc > 0 && exc >= 0.5 * x.cant) out[j] = Object.assign({}, x, { at: U.localISO(new Date(Date.parse(b.t) - 1)), atReg: x.at, corrido: true });
+    }
+    out.sort((a, b) => a.at.localeCompare(b.at) || String(a.id).localeCompare(String(b.id)));
+    Flow._cc.set(it.id, { k: key, v: out }); return out;
+  },
   /* Retiros registrados (desde 2.1): it.salidas = [{ id, at, cant, nota }] */
   sal(it) { return (it && Array.isArray(it.salidas) ? it.salidas : []).filter(x => x && typeof x.at === 'string' && Number.isInteger(x.cant) && x.cant > 0).slice().sort((a, b) => a.at.localeCompare(b.at) || String(a.id).localeCompare(String(b.id))); },
   /* Suma de ingresos con fecha en (a, b]; a o b null = sin límite */
   sum(list, a, b) { let s = 0; for (const x of list) if ((a == null || x.at > a) && (b == null || x.at <= b)) s += x.cant; return s; },
   /* h: controles de más antiguo a más reciente [{t, real}] */
-  walk(h, list) {
+  walk(h, list, it) {
     const D = 864e5, o = { C: 0, dias: 0, nReg: list.length, ingReg: list.reduce((s, x) => s + x.cant, 0), nDet: 0, ingDet: 0, ult: list.length ? list[list.length - 1].at : null };
     for (let i = 1; i < h.length; i++) {
       const I = Flow.sum(list, h[i - 1].t, h[i].t), disp = h[i - 1].real + I, dd = (Date.parse(h[i].t) - Date.parse(h[i - 1].t)) / D;
       if (h[i].real > disp) { o.ingDet += h[i].real - disp; o.nDet++; if (!o.ult || h[i].t > o.ult) o.ult = h[i].t; continue; } /* ingreso no registrado: el tramo no es consumo */
-      if (dd <= 0) continue;
-      o.C += disp - h[i].real; o.dias += dd;
+      const ddA = it ? dd - Inact.ov(it, Date.parse(h[i - 1].t), Date.parse(h[i].t)) / D : dd; /* 2.6.3: sin los días desactivado */
+      if (ddA <= 0) continue;
+      o.C += disp - h[i].real; o.dias += ddA;
     }
     return o;
   }
@@ -1555,9 +1698,10 @@ const Analytics = {
     return { prev: last.real, plus, ret, total: Math.max(0, last.real + plus - ret) };
   },
   stats(it, now = Date.now()) {
-    const h = Analytics.H.get(it.id) || [], D = 864e5, L = Flow.list(it), w = Flow.walk(h, L);
+    const h = Analytics.H.get(it.id) || [], D = 864e5, L = Flow.list(it), w = Flow.walk(h, L, it);
     const dias = w.dias, ing = w.nReg + w.nDet, lastIng = w.ult;
-    const last = h.length ? h[h.length - 1] : null, since = last ? Math.max(0, (now - Analytics.ms(last.t)) / D) : null;
+    const last = h.length ? h[h.length - 1] : null; now = last ? now - Inact.ov(it, Analytics.ms(last.t), now) : now; /* 2.6.3: el tiempo desactivado no consume */
+    const since = last ? Math.max(0, (now - Analytics.ms(last.t)) / D) : null;
     const plus = last ? Flow.sum(L, last.t, null) : 0; /* ingresos registrados después del último conteo */
     const ret = last ? Flow.sum(Flow.sal(it), last.t, null) : 0; /* retiros registrados después del último conteo */
     const cr = Consumo.of(it, h), fm = last ? Modelo.ajuste(it) : null, mod = !!(fm && fm.fiable); /* registros (C/días, con 3 días medibles o más) y, si se cargó, el consumo mensual aproximado como punto de partida */
@@ -1579,7 +1723,7 @@ const Analytics = {
   /* Elige n ítems para las metas de hoy según la jerarquía de necesidades (ver Necesidad): se llena primero el nivel 1, después el 2, etc.
      Dentro de cada nivel, mayor intensidad primero; a igualdad, el que hace más que no se cuenta. Los contados hoy no se eligen. */
   elegir(k, have, n, now = Date.now()) {
-    const pool = S.items.filter(i => Repo.group(i.grupoId) && !have.has(i.id)).map(i => Object.assign({ i }, Necesidad.eval(i, now))).filter(x => x.nv < 6);
+    const pool = S.items.filter(i => Repo.group(i.grupoId) && !have.has(i.id) && !i.inactivo).map(i => Object.assign({ i }, Necesidad.eval(i, now))).filter(x => x.nv < 6);
     pool.sort((a, b) => b.k - a.k || b.s - a.s);
     return pool.slice(0, Math.max(0, n));
   }
@@ -1600,10 +1744,10 @@ const Consumo = {
     h = h || Analytics.H.get(it.id) || [];
     const b = Consumo.base(it), L = Flow.list(it);
     if (b) {
-      const W = b.w > 0 ? b.w : Consumo.W0, w = Flow.walk(h.filter(x => x.t >= b.at), L), peso = W / (W + w.dias);
+      const W = b.w > 0 ? b.w : Consumo.W0, w = Flow.walk(h.filter(x => x.t >= b.at), L, it), peso = W / (W + w.dias);
       return { rate: (b.mes / 30 * W + w.C) / (W + w.dias), dias: w.dias, C: w.C, peso, fuente: w.dias > 0 ? 'mixto' : 'usuario', base: b };
     }
-    const w = Flow.walk(h, L);
+    const w = Flow.walk(h, L, it);
     return { rate: w.dias >= 3 ? w.C / w.dias : null, dias: w.dias, C: w.C, peso: 0, fuente: w.dias >= 3 ? 'registros' : null, base: null };
   },
   /* Texto corto del origen del consumo mensual */
@@ -1793,9 +1937,11 @@ const Necesidad = {
   /* → { nv (nivel 1-6), x (intensidad 0-1), k (clave de orden), p (0-100), m (motivo), s (días sin contar) } */
   /* 2.4: con el modelo de reposición (datos suficientes) el riesgo se mide contra el punto de pedido del modelo y contra lo que viene en camino */
   eval(it, now = Date.now()) {
+    if (it.inactivo) return { nv: 6, x: 0, k: 0, p: 0, m: 'Desactivado (fuera de temporada)', s: 0 }; /* 2.6.3 */
     const h = Analytics.H.get(it.id) || [], last = h.length ? h[h.length - 1] : null;
+    if (last && Inact.reactivado(it, last)) return { nv: 3, x: 0.85, k: 3.85, p: 57, m: Necesidad.NOMBRE[3] + ': se activó de nuevo, contarlo para retomar el control', s: 0 };
     if (!last) return Necesidad.eval0(it, now);
-    const since = Math.max(0, (now - Date.parse(last.t)) / 864e5); if (since < 1) return Necesidad.eval0(it, now);
+    const since = Math.max(0, (now - Date.parse(last.t) - Inact.ov(it, Date.parse(last.t), now)) / 864e5); if (since < 1) return Necesidad.eval0(it, now);
     const r = Modelo.calc(it, { now }); if (!r.fiable || r.stock == null) return Necesidad.eval0(it, now);
     const fr = freqOf(it), f = Analytics.fmt, d = Math.floor(since);
     const out = (nv, x, m, s) => { x = Math.max(0, Math.min(0.99, x)); return { nv, x, k: (6 - nv) + x, p: nv >= 6 ? 0 : Math.min(100, Math.round((5 - nv) * 20 + 20 * x)), m: nv >= 6 ? m : Necesidad.NOMBRE[nv] + ': ' + m, s }; };
@@ -1820,7 +1966,7 @@ const Necesidad = {
       const rot = c.rate != null && P > 0 ? Math.min(1, c.rate * 30 / P) : 0;
       return out(3, 0.6 + 0.4 * rot, 'nunca se contó' + (c.rate != null ? ` (consumo cargado ~${f(c.rate * 30)}/mes)` : ''), 1e9);
     }
-    const since = Math.max(0, (now - Date.parse(last.t)) / 864e5), d = Math.floor(since);
+    const since = Math.max(0, (now - Date.parse(last.t) - Inact.ov(it, Date.parse(last.t), now)) / 864e5), d = Math.floor(since);
     if (since < 1) return out(6, 0, 'contado hoy', since);
     const open = !!(it.pedir || it.pedidoEn);
     let est = null, x2 = 0, v = 0, pl = null;
@@ -1911,7 +2057,7 @@ const Modelo = {
   tramos(it, h) {
     const L = Flow.list(it), out = [];
     for (let i = 1; i < h.length; i++) {
-      const a = h[i - 1], b = h[i], t0 = Date.parse(a.t), t1 = Date.parse(b.t);
+      const a = h[i - 1], b = h[i], t1 = Date.parse(b.t), t0 = Date.parse(a.t) + Inact.ov(it, Date.parse(a.t), t1); /* 2.6.3: el tiempo desactivado no cuenta */
       if (!((t1 - t0) / Modelo.D >= 0.5)) continue;
       const c = a.real + Flow.sum(L, a.t, b.t) - b.real; if (c < 0) continue;
       out.push({ t0, t1, c, cens: b.real === 0 });
@@ -2101,7 +2247,8 @@ const Modelo = {
     const f = Modelo.ajuste(it, o.hist), pl = Modelo.plazo(it), R = Modelo.R(now), rt = Modelo.retiros(it, now);
     const gc = PPCfg.grupo(it.grupoId); /* 2.6.0: cobertura y reserva del grupo del ítem */
     const alfa = it.critico ? cfg.servicioCrit : cfg.servicio, z = Modelo.z(alfa), m = gc.margen, C = gc.cobertura;
-    const dc = last ? Math.max(0, (now - Date.parse(last.t)) / D) : null, contado = o.stock != null;
+    const nowE = last ? now - Inact.ov(it, Date.parse(last.t), now) : now; /* 2.6.3: los días desactivado no descuentan consumo */
+    const dc = last ? Math.max(0, (nowE - Date.parse(last.t)) / D) : null, contado = o.stock != null;
     let stock = contado ? o.stock : null, plus = 0, ret = 0;
     if (!contado && last) { plus = Flow.sum(Flow.list(it), last.t, null); ret = Flow.sum(Flow.sal(it), last.t, null); }
     const atr = Modelo.atrasado(it, now, pl), O = it.pedidoEn && it.pedidoFaltan > 0 && !atr ? it.pedidoFaltan : 0;
@@ -2121,7 +2268,7 @@ const Modelo = {
       return r;
     }
     if (usable) {
-      const d = (now - f.tref) / D, k = Math.max(f.k, rt.k);
+      const d = (nowE - f.tref) / D, k = Math.max(f.k, rt.k);
       if (!contado && last) stock = Math.max(0, last.real + plus - Math.max(ret, f.mu0 * Modelo.F((Date.parse(last.t) - f.tref) / D, d, f.g)));
       const s2 = last ? Incert.s2(it, Modelo.mu(f, d), h).s2 : 0, sig2 = pl.s * pl.s;
       const VP = P => { const Mp = Modelo.M(f, d, 0, P); return { M: Mp, V: k * Mp + Math.pow(Modelo.mu(f, d + pl.L), 2) * sig2 + Mp * Mp * Modelo.vth(f, d, P) }; };
@@ -2173,6 +2320,7 @@ const Modelo = {
     const gs = new Set(S.grupos.map(g => g.id)), now = Date.now(), at = U.localISO(), cambios = new Map();
     for (const it of S.items) {
       if (!gs.has(it.grupoId) || (ids && !ids.includes(it.id))) continue;
+      if (it.inactivo) continue; /* 2.6.3: desactivado: fuera de pedidos */
       if (!(Analytics.H.get(it.id) || []).length) continue;
       const r = Modelo.calc(it, { now }), ch = {};
       if (conPP && r.fiable && !r.ppAMano && Modelo.difPP(it.esperada, r.sBase)) ch.pp = r.sBase;
@@ -2298,7 +2446,7 @@ const Smart = {
     }
     if (!h.length) a.faltan.push('Todavía no hay controles registrados: falta el historial de stock.');
     if (ok && h.length) {
-      const L = Flow.list(it), w = Flow.walk(h, L), last = h[h.length - 1];
+      const L = Flow.list(it), w = Flow.walk(h, L, it), last = h[h.length - 1];
       a.ingresos = w.ingReg + w.ingDet; a.nIng = w.nReg + w.nDet; a.ingDet = w.ingDet; a.ultIng = w.ult; a.C = w.C; a.diasObs = w.dias;
       a.inicio = h[0].t; a.antig = Math.max(0, (now - Date.parse(h[0].t)) / D);
       a.stockContado = last.real; a.ultimoControl = last.t; a.since = Math.max(0, (now - Date.parse(last.t)) / D);
@@ -2342,7 +2490,7 @@ const Smart = {
     }
     if (!h.length) a.faltan.push('Todavía no hay controles registrados: falta el historial de stock.');
     if (ok && h.length) {
-      const L = Flow.list(it), w = Flow.walk(h, L); /* consumo = anterior + ingresos registrados − actual; los excedentes sin registrar no son consumo */
+      const L = Flow.list(it), w = Flow.walk(h, L, it); /* consumo = anterior + ingresos registrados − actual; los excedentes sin registrar no son consumo */
       a.ingresos = w.ingReg + w.ingDet; a.nIng = w.nReg + w.nDet; a.ingDet = w.ingDet; a.ultIng = w.ult; a.C = w.C; a.diasObs = w.dias;
       const last = h[h.length - 1]; a.plus = Flow.sum(L, last.t, null);
       a.inicio = h[0].t; a.antig = Math.max(0, (now - Date.parse(h[0].t)) / D);
@@ -2488,10 +2636,19 @@ const Metas = {
         .forEach(x => { d.it.push({ id: x.i.id, d: x.i.descripcion, g: Repo.group(x.i.grupoId).nombre, h: false, at: null, p: x.p, m: x.m, nv: x.nv }); ch = true; });
     }
     if (+k.slice(8) === 16 && !d.ex) { d.ex = { h: false, at: null }; ch = true; }
+    /* 2.6.3: días con menos de 5 metas (controles al día): 5 metas extra con los ítems de mayor índice de importancia (riesgo de quiebre).
+       Son opcionales y suman puntos extra; al contarlos, su próximo control se recalcula como cualquier conteo. */
+    if (d.xt) { const n1 = d.xt.length; d.xt = d.xt.filter(x => x.h || (Repo.item(x.id) && !Repo.item(x.id).inactivo)); if (d.xt.length !== n1) ch = true; }
+    if (d.it.length < Metas.XT && !d.xt && S.items.length) {
+      const en = new Set(d.it.map(x => x.id)), hoyC = Metas.conteos().get(k) || new Set();
+      d.xt = Riesgo.top(Metas.XT, id => en.has(id) || hoyC.has(id)).map(({ it, r }) => ({ id: it.id, d: it.descripcion, g: Repo.group(it.grupoId).nombre, h: false, at: null, p: r.v, m: Riesgo.texto(r), xt: true }));
+      ch = true;
+    }
     if (ch) Metas.save().catch(console.error);
     return d;
   },
   stale() { return Metas.seen && Metas.seen !== U.dateKey(); },
+  XT: 5,
   /* 2.5.1: sábados y domingos también hay metas, pero son opcionales: cada una cumplida suma un punto extra, las no cumplidas no
      cuentan como incumplidas y esos días no cortan la racha. Los conteos de ítems que no estaban entre las metas del día
      (cualquier día) también suman un punto extra cada uno (un ítem por día). */
@@ -2506,7 +2663,7 @@ const Metas = {
     const m = new Map(); src.forEach(h => { const k = String(h.controlAt).slice(0, 10); let st = m.get(k); if (!st) m.set(k, st = new Set()); st.add(h.itemId); }); return m;
   },
   /* Conteos fuera de las metas de ese día (puntos extra) */
-  fuera(k, d, cc) { const st = cc.get(k); if (!st) return 0; const en = new Set(((d && d.it) || []).map(x => x.id)); let n = 0; st.forEach(id => { if (!en.has(id)) n++; }); return n; },
+  fuera(k, d, cc) { const st = cc.get(k); if (!st) return 0; const en = new Set(((d && d.it) || []).concat((d && d.xt) || []).map(x => x.id)); let n = 0; st.forEach(id => { if (!en.has(id)) n++; }); return n; },
   /* Día cumplido = todas sus metas (ítems + extra) hechas. Los días sin metas (app no abierta) y los sábados y domingos no cortan la racha.
      Hoy cuenta si ya está completo; si no, todavía no corta. */
   diaOk(d) { const hs = d.it.map(x => x.h).concat(d.ex ? [d.ex.h] : []); return hs.length > 0 && hs.every(Boolean); },
@@ -2525,17 +2682,18 @@ const Metas = {
   pendientes() { const d = Metas.ensure(); return d.it.filter(x => !x.h).length + (d.ex && !d.ex.h ? 1 : 0) + CustomGoals.pendientes(); },
   /* Las que se exigen hoy (sábado y domingo son opcionales): para los avisos */
   exigibles() { const d = Metas.ensure(); return (Metas.finde(U.dateKey()) ? 0 : d.it.filter(x => !x.h).length + (d.ex && !d.ex.h ? 1 : 0)) + CustomGoals.pendientes(); },
-  async mark(id) { const g = Metas.ensure().it.find(x => x.id === id && !x.h); if (!g) return; g.h = true; g.at = U.localISO(); await Metas.save(); },
+  async mark(id) { const d = Metas.ensure(), g = d.it.find(x => x.id === id && !x.h) || (d.xt || []).find(x => x.id === id && !x.h); if (!g) return; g.h = true; g.at = U.localISO(); await Metas.save(); },
+  xtOk(d) { return ((d && d.xt) || []).filter(x => x.h).length; },
   async onDownload() { const d = Metas.ensure(); if (d.ex && !d.ex.h) { d.ex.h = true; d.ex.at = U.localISO(); await Metas.save(); } },
   months(dias = Metas.data.dias) { return Array.from(new Set(Object.keys(dias).map(k => k.slice(0, 7)).concat(U.monthKey()))).sort(); },
   /* Cumplidas / no cumplidas (días cerrados) / pendientes de hoy, de lunes a viernes. % = cumplidas sobre lo ya exigible.
      Puntos extra: metas cumplidas sábado y domingo + ítems contados fuera de las metas del día. hist: lista del historial (exportar) */
   stats(mes, dias = Metas.data.dias, hist = null) {
-    const hoy = U.dateKey(), cc = Metas.conteos(hist); let ok = 0, no = 0, pend = 0, fin = 0, fuera = 0;
-    Object.keys(dias).forEach(k => { if (k.slice(0, 7) !== mes) return; const d = dias[k], fs = Metas.finde(k);
+    const hoy = U.dateKey(), cc = Metas.conteos(hist); let ok = 0, no = 0, pend = 0, fin = 0, fuera = 0, xt = 0;
+    Object.keys(dias).forEach(k => { if (k.slice(0, 7) !== mes) return; const d = dias[k], fs = Metas.finde(k); xt += Metas.xtOk(d);
       d.it.map(x => x.h).concat(d.ex ? [d.ex.h] : []).forEach(h => { if (fs) { if (h) fin++; } else if (h) ok++; else if (k === hoy) pend++; else no++; }); });
     cc.forEach((st, k) => { if (k.slice(0, 7) === mes && k <= hoy) fuera += Metas.fuera(k, dias[k], cc); });
-    return { ok, no, pend, fin, fuera, extra: fin + fuera, pct: ok + no ? Math.floor(100 * ok / (ok + no)) : null };
+    return { ok, no, pend, fin, fuera, xt, extra: fin + fuera + xt, pct: ok + no ? Math.floor(100 * ok / (ok + no)) : null };
   }
 };
 
@@ -2544,7 +2702,7 @@ const Metas = {
 const MetasAuto = {
   calc() {
     const gs = new Set(S.grupos.map(g => g.id)), today = U.dateKey(); let base = 0, venc = 0, nunca = 0;
-    S.items.forEach(i => { if (!gs.has(i.grupoId)) return; base += 1 / freqOf(i); if (!i.ultimoControl) nunca++; else if (Status.of(i, today) === 'vencido') venc++; });
+    S.items.forEach(i => { if (!gs.has(i.grupoId) || i.inactivo) return; base += 1 / freqOf(i); if (!i.ultimoControl) nunca++; else if (Status.of(i, today) === 'vencido') venc++; });
     if (!S.items.length) return 1;
     return Math.max(1, Math.min(50, Math.ceil(base + venc / 7 + nunca / 30 - 1e-9)));
   }
@@ -2553,7 +2711,7 @@ const MetasAuto = {
    hasta qué fecha (todos los días o de lunes a viernes) y si N alcanza para respetar las frecuencias (Σ 1/frecuencia por día). */
 const Repaso = {
   calc(N, desde = U.dateKey()) {
-    const gs = new Set(S.grupos.map(g => g.id)), its = S.items.filter(i => gs.has(i.grupoId)), T = its.length;
+    const gs = new Set(S.grupos.map(g => g.id)), its = S.items.filter(i => gs.has(i.grupoId) && !i.inactivo), T = its.length;
     N = Math.max(1, N | 0);
     const R = its.reduce((a, i) => a + 1 / freqOf(i), 0), D = Math.ceil(T / N), nunca = its.filter(i => !i.ultimoControl && !(Analytics.H.get(i.id) || []).length).length;
     let fin = desde, k = 0, finHab = desde, dd = desde; /* el día 1 es hoy */
@@ -2593,7 +2751,7 @@ const Anomalia = {
   eval(it) {
     const h = Analytics.H.get(it.id) || []; if (h.length < 3) return null;
     const L = Flow.list(it), last = h[h.length - 1], prev = h[h.length - 2];
-    const w0 = Flow.walk(h.slice(0, -1), L); if (w0.dias < 7 || !(w0.C > 0)) return null;
+    const w0 = Flow.walk(h.slice(0, -1), L, it); if (w0.dias < 7 || !(w0.C > 0)) return null;
     const dd = (Date.parse(last.t) - Date.parse(prev.t)) / 864e5; if (!(dd > 0)) return null;
     const cons = prev.real + Flow.sum(L, prev.t, last.t) - last.real; if (cons <= 0) return null;
     const normal = w0.C / w0.dias * dd, lim = Math.max(normal * 3, normal + Math.max(3, it.esperada * 0.5));
@@ -3051,9 +3209,9 @@ const Exporter = {
       name: 'ITEMS',
       header: ['ID ítem', 'ID grupo', 'Grupo', 'Descripción', 'Código', 'Posición', 'Proveedor', 'Punto de pedido (PP)', 'Frecuencia de control (días)', 'Cantidad real vigente', 'Último control', 'Próximo vencimiento', 'Estado', 'Orden', 'Fecha de creación (ISO)', 'Último control (ISO)', 'Próximo vencimiento (ISO)', 'Pedir cantidad faltante', 'Pedir desde (ISO)', 'Pedido realizado el (ISO)', 'Pedido saldo pendiente', 'Consumo mensual (calculado)', 'Cantidad esperada hoy (calculado)', 'Duración estimada en días (calculado)', 'Ingresos detectados (calculado)', 'P.P. inicial', 'Origen del P.P. inicial', 'Última modificación del P.P.', 'Última modificación del P.P. (ISO)', 'Plazo de reposición (días)', 'Días de seguridad', 'Plazos de reposición observados (días)', 'P.P. recomendado (calculado)', 'Estado P.P. inteligente (calculado)', 'qrId', 'qrData', 'Pedido cantidad total', 'Última entrega parcial (ISO)', 'Cantidad a pedir sugerida', 'Cantidad a pedir modificada', 'Frecuencia automática', 'Modificado (ISO)',
         'Consumo mensual aproximado (cargado)', 'Consumo aproximado cargado el (ISO)', 'Frecuencia recomendada (calculado)', 'Frecuencia recomendada descartada', 'Descartada el (ISO)',
-        'Ítem crítico', 'Lote mínimo de compra', 'Múltiplo de compra', 'Último pedido agregado (ISO)', 'Punto de pedido hoy (calculado)', 'Stock objetivo (calculado)', 'Consumo diario actual (calculado)', 'Tendencia mensual del consumo (calculado)', 'Cantidad a pedir hoy (calculado)', 'Pedido aplazado hasta (ISO)', 'Consumo cargado: peso (días)', 'Frecuencia cargada a mano (días)', 'Frecuencia cargada a mano el (ISO)', 'Plazos observados antes del plazo cargado (días)', 'Marcas de cambio (JSON)', 'Valor de la unidad (AR$)', '«No pedir» hasta otro control (control ISO)', 'Sugerencia descartada (control ISO)'],
-      types: ['txt', 'txt', 's', 's', 'txt', 's', 's', 'n', 'n', 'n', 'dt', 'd', 's', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'n', 'n', 'n', 'n', 'n', 'n', 's', 'dt', 'txt', 'n', 'n', 'txt', 'n', 's', 'txt', 'txt', 'n', 'txt', 'n', 's', 's', 'txt', 'n', 'txt', 'n', 'n', 'txt', 's', 'n', 'n', 'txt', 'n', 'n', 'n', 'n', 'n', 'txt', 'n', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt'],
-      widths: [26, 26, 22, 38, 16, 26, 22, 12, 12, 12, 20, 14, 12, 8, 26, 26, 14, 12, 26, 26, 12, 12, 12, 12, 12, 12, 22, 20, 26, 12, 12, 22, 14, 14, 30, 64, 12, 26, 12, 12, 12, 26, 14, 26, 14, 14, 26, 10, 12, 12, 26, 14, 14, 14, 14, 14, 26, 12, 12, 26, 22, 30, 16, 26, 26],
+        'Ítem crítico', 'Lote mínimo de compra', 'Múltiplo de compra', 'Último pedido agregado (ISO)', 'Punto de pedido hoy (calculado)', 'Stock objetivo (calculado)', 'Consumo diario actual (calculado)', 'Tendencia mensual del consumo (calculado)', 'Cantidad a pedir hoy (calculado)', 'Pedido aplazado hasta (ISO)', 'Consumo cargado: peso (días)', 'Frecuencia cargada a mano (días)', 'Frecuencia cargada a mano el (ISO)', 'Plazos observados antes del plazo cargado (días)', 'Marcas de cambio (JSON)', 'Valor de la unidad (AR$)', '«No pedir» hasta otro control (control ISO)', 'Sugerencia descartada (control ISO)', 'Desactivado desde (ISO)', 'Períodos desactivado (JSON)'],
+      types: ['txt', 'txt', 's', 's', 'txt', 's', 's', 'n', 'n', 'n', 'dt', 'd', 's', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'n', 'n', 'n', 'n', 'n', 'n', 's', 'dt', 'txt', 'n', 'n', 'txt', 'n', 's', 'txt', 'txt', 'n', 'txt', 'n', 's', 's', 'txt', 'n', 'txt', 'n', 'n', 'txt', 's', 'n', 'n', 'txt', 'n', 'n', 'n', 'n', 'n', 'txt', 'n', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'txt', 'txt'],
+      widths: [26, 26, 22, 38, 16, 26, 22, 12, 12, 12, 20, 14, 12, 8, 26, 26, 14, 12, 26, 26, 12, 12, 12, 12, 12, 12, 22, 20, 26, 12, 12, 22, 14, 14, 30, 64, 12, 26, 12, 12, 12, 26, 14, 26, 14, 14, 26, 10, 12, 12, 26, 14, 14, 14, 14, 14, 26, 12, 12, 26, 22, 30, 16, 26, 26, 22, 30],
       rows: items.map(i => [i.id, i.grupoId, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', i.posicion || '', i.proveedor || '',
         i.esperada, freqOf(i), i.real, i.ultimoControl, i.venceEl, Status.label[Status.of(i, today)], i.orden || 0, i.creadoEn, i.ultimoControl, i.venceEl].concat(Analytics.cols(i), Smart.cols(i), [i.qrId || null, i.qrData || null,
           i.pedidoTotal > 0 ? i.pedidoTotal : null, i.pedidoParcialEn || null, i.pedir && i.pedir.sugerido != null ? i.pedir.sugerido : null, i.pedir && (i.pedir.manual || i.pedir.fijo) ? 'Sí' : null, i.freqAuto ? 'Sí' : null, i.modificadoEn || null].concat((() => {
@@ -3064,13 +3222,13 @@ const Exporter = {
             i.critico ? 'Sí' : null, Number.isInteger(i.loteMin) ? i.loteMin : null, Number.isInteger(i.multiplo) ? i.multiplo : null, i.pedidoUltEn || null,
             m ? m.s : null, m ? m.S : null, m ? r2(m.mu) : null, m && m.gMes != null ? r2(m.gMes * 100) : null, m && m.pedir ? m.q : null,
             i.aplazadoHasta || null, b && b.w > 0 ? b.w : null, i.freqUser && freqOk(i.freqUser.f) ? i.freqUser.f : null, i.freqUser && freqOk(i.freqUser.f) ? i.freqUser.at : null,
-            Array.isArray(i.plazosObsAnt) && i.plazosObsAnt.length ? i.plazosObsAnt.join(', ') : null, i._ts && Object.keys(i._ts).length ? JSON.stringify(i._ts) : null, typeof i.valorUnit === 'number' ? i.valorUnit : null, i.pedNo || null, i.sugNo || null];
+            Array.isArray(i.plazosObsAnt) && i.plazosObsAnt.length ? i.plazosObsAnt.join(', ') : null, i._ts && Object.keys(i._ts).length ? JSON.stringify(i._ts) : null, typeof i.valorUnit === 'number' ? i.valorUnit : null, i.pedNo || null, i.sugNo || null, i.inactivo || null, Array.isArray(i.inactivos) && i.inactivos.length ? JSON.stringify(i.inactivos) : null];
         })())))
     };
     /* INGRESOS: recepciones de mercadería (desde 1.9.0), separadas de los conteos */
     const OR_ING = { qr: 'Código QR', recepcion: 'Pedidos / ítem', conteo: 'Detectado al contar', manual: 'Manual', archivo: 'Importado' };
     const igRows = [];
-    items.forEach(i => Flow.list(i).forEach(x => igRows.push([x.id, i.id, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', x.at, x.cant, x.pedidoEn || null, x.saldo == null ? null : x.saldo, OR_ING[x.origen] || x.origen || '', x.at, x.pedidoEn || null, (x => x && x.editado ? JSON.stringify(x.editado) : null)(x)])));
+    items.forEach(i => Flow.raw(i).forEach(x => igRows.push([x.id, i.id, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', x.at, x.cant, x.pedidoEn || null, x.saldo == null ? null : x.saldo, OR_ING[x.origen] || x.origen || '', x.at, x.pedidoEn || null, (x => x && x.editado ? JSON.stringify(x.editado) : null)(x)])));
     igRows.sort((x, y) => String(x[5]).localeCompare(String(y[5])) || String(x[0]).localeCompare(String(y[0])));
     const igs = { name: 'INGRESOS', header: ['ID ingreso', 'ID ítem', 'Grupo', 'Ítem (al momento)', 'Código', 'Fecha y hora del ingreso', 'Cantidad ingresada', 'Pedido del', 'Saldo pendiente después', 'Registrado desde', 'Fecha y hora del ingreso (ISO)', 'Pedido del (ISO)', 'Corrección (JSON)'],
       types: ['txt', 'txt', 's', 's', 'txt', 'dt', 'n', 'dt', 'n', 's', 'txt', 'txt', 'txt'], widths: [28, 26, 22, 38, 16, 20, 12, 20, 12, 20, 26, 26, 30], rows: igRows };
@@ -3362,7 +3520,10 @@ const Importer = {
         pedidoTotal: pe && ptot.ok && ptot.n > 0 ? ptot.n : (pe && pq.ok ? pq.n : null), pedidoParcialEn: pe && pq.ok && pq.n > 0 && ppar ? ppar : null, ingresos: [],
         aplazadoHasta: (() => { const a = Importer.str(rec.get('Pedido aplazado hasta (ISO)')); const v = a ? U.parseDateAny(a) : null; return v || undefined; })(),
         /* 2.6.0: «No pedir» y sugerencias descartadas también viajan en el Excel (antes se perdían y el ítem volvía a «Realizar pedidos») */
-        pedNo: Importer.str(rec.get('«No pedir» hasta otro control (control ISO)')) || undefined, sugNo: Importer.str(rec.get('Sugerencia descartada (control ISO)')) || undefined
+        pedNo: Importer.str(rec.get('«No pedir» hasta otro control (control ISO)')) || undefined, sugNo: Importer.str(rec.get('Sugerencia descartada (control ISO)')) || undefined,
+        /* 2.6.3: ítems desactivados (de temporada) */
+        inactivo: Importer.str(rec.get('Desactivado desde (ISO)')) || undefined,
+        inactivos: (() => { try { const t = Importer.str(rec.get('Períodos desactivado (JSON)')), a = t ? JSON.parse(t) : null; return Array.isArray(a) ? a.filter(x => x && typeof x.desde === 'string' && typeof x.hasta === 'string').map(x => ({ desde: x.desde, hasta: x.hasta })) : undefined; } catch (_) { return undefined; } })()
       });
     });
     if (qrNuevos) warn(`${qrNuevos} ${U.plural(qrNuevos, 'ítem no traía', 'ítems no traían')} código QR (archivo de una versión anterior): se ${U.plural(qrNuevos, 'generó', 'generaron')} automáticamente a partir del ID del ítem.`);
@@ -4248,7 +4409,7 @@ const Pedidos = {
   list() {
     const gm = new Map(S.grupos.map(g => [g.id, g]));
     /* 2.6.0: orden fijo (grupo y orden del ítem): al cambiar la cantidad el ítem no se mueve de lugar */
-    return S.items.filter(i => i.pedir && gm.has(i.grupoId)).map(it => ({ it, g: gm.get(it.grupoId) }))
+    return S.items.filter(i => i.pedir && !i.inactivo && gm.has(i.grupoId)).map(it => ({ it, g: gm.get(it.grupoId) }))
       .sort((a, b) => ((a.g.orden || 0) - (b.g.orden || 0)) || String(a.g.id).localeCompare(String(b.g.id)) || ((a.it.orden || 0) - (b.it.orden || 0)) || String(a.it.id).localeCompare(String(b.it.id)));
   },
   count() { return Pedidos.list().length; },
@@ -4334,8 +4495,8 @@ function expBox(it) {
 }
 function metaCard(g) {
   const it = Repo.item(g.id), grp = it && Repo.group(it.grupoId), draft = UI.drafts[g.id], val = draft !== undefined ? draft : '';
-  const head = `<div class="ith"><h3>${ESC(it ? it.descripcion : g.d)}</h3><span class="chip st">${g.h ? 'Cumplida' : 'Por revisar'}</span></div>
-    <div class="itm"><span>${ESC(grp ? grp.icono + ' ' + grp.nombre : g.g)}</span>${it && it.codigo ? `<span>Código: ${ESC(it.codigo)}</span>` : ''}${it ? `<span class="pos">${ICON.pin}${it.posicion ? ESC(it.posicion) : 'Sin posición'}</span>` : ''}</div>${!g.h && g.m ? (g.nv >= 1 && g.nv <= 5 ? `<p class="mot">🎯 <b class="n${g.nv}">Nivel ${g.nv}</b> · ${ESC(g.m)}</p>` : `<p class="mot">🎯 ${ESC(g.m)}${g.p != null ? ' · prioridad ' + g.p + '/100' : ''}</p>`) : ''}`;
+  const head = `<div class="ith"><h3>${ESC(it ? it.descripcion : g.d)}</h3><span class="chip st">${g.h ? 'Cumplida' : g.xt ? 'Extra ⭐' : 'Por revisar'}</span></div>
+    <div class="itm"><span>${ESC(grp ? grp.icono + ' ' + grp.nombre : g.g)}</span>${it && it.codigo ? `<span>Código: ${ESC(it.codigo)}</span>` : ''}${it ? `<span class="pos">${ICON.pin}${it.posicion ? ESC(it.posicion) : 'Sin posición'}</span>` : ''}</div>${!g.h && g.m ? (g.nv >= 1 && g.nv <= 5 ? `<p class="mot">🎯 <b class="n${g.nv}">Nivel ${g.nv}</b> · ${ESC(g.m)}</p>` : g.xt ? `<p class="mot">⭐ <b>Índice ${g.p}/100</b> · ${ESC(g.m)}</p>` : `<p class="mot">🎯 ${ESC(g.m)}${g.p != null ? ' · prioridad ' + g.p + '/100' : ''}</p>`) : ''}`;
   const esp = it ? it.esperada : 0;
   const body = g.h ? `<div class="itq">${expBox(it)}<div class="exp"><small>Real registrada</small><b>${it && it.real != null ? it.real : '—'}</b></div></div>
       ${it && it.real != null ? `<div class="diff">${Status.diffText(it.esperada, it.real)}</div>` : ''}<small>Cumplida a las ${(g.at || '').slice(11, 16)}</small>`
@@ -4360,7 +4521,8 @@ function goalCard(x) {
 function viewMetas() {
   const d = Metas.ensure(), cg = CustomGoals.today(), cgOk = cg.filter(x => x.at).length, hoy = U.dateKey(), fs = Metas.finde(hoy), fu = Metas.fuera(hoy, d, Metas.conteos());
   const sTot = d.it.length + (d.ex ? 1 : 0), sOk = d.it.filter(x => x.h).length + (d.ex && d.ex.h ? 1 : 0);
-  const tot = sTot + cg.length, ok = sOk + cgOk, pc = tot ? Math.floor(100 * ok / tot) : 0, ext = (fs ? sOk : 0) + fu;
+  const xt = d.xt || [], xtOk = Metas.xtOk(d);
+  const tot = sTot + cg.length, ok = sOk + cgOk, pc = tot ? Math.floor(100 * ok / tot) : 0, ext = (fs ? sOk : 0) + fu + xtOk;
   const sub = `<div class="subbar"><span>${fs ? 'Fin de semana: metas opcionales' : 'Hoy ' + U.fmtDate(hoy)} · ${ok} de ${tot} ${U.plural(tot, 'meta cumplida', 'metas cumplidas')}${ext ? ` · ⭐ ${ext} ${U.plural(ext, 'punto extra', 'puntos extra')}` : ''}</span><div class="bar sm"><i class="${tot && ok === tot ? 'full' : ''}" style="width:${pc}%"></i></div></div>`;
   const nota = `<p class="hint">${fs ? 'Sábado y domingo las metas son opcionales: cada una que cumplas suma un punto extra y las que queden sin hacer no cuentan como incumplidas ni cortan la racha. ' : ''}Contar ítems que no están en las metas del día también suma: un punto extra por ítem${fu ? ` (hoy ya ${U.plural(fu, 'sumaste 1', 'sumaste ' + fu)})` : ''}.</p>`;
   /* Recorrido: primero las pendientes ordenadas por posición (para no ir y volver por el depósito), después las cumplidas */
@@ -4368,8 +4530,8 @@ function viewMetas() {
   const pend = d.it.filter(x => !x.h).length;
   return `${header({ title: 'Metas diarias', search: false, sub })}
   <main class="main">${sTot ? `${pend ? `<button class="btn primary block" style="margin:0 0 .9rem" data-act="meta-ronda">${ICON.camera} Contar con la cámara</button>` : ''}${d.ex ? extraCard(d.ex) : ''}<div class="ilist">${ruta.map(metaCard).join('')}</div><p class="hint">Cada día recibes ${Metas.cant()} ${U.plural(Metas.cant(), 'ítem', 'ítems')}${S.prefs.metasAuto ? ' (cantidad automática)' : ''} elegidos por jerarquía de necesidades (1 riesgo de quiebre, 2 pedido sin detectar, 3 dato a confirmar, 4 control vencido, 5 rotación) y ordenados por posición, para recorrer el depósito en orden. Cuenta lo que hay, escribe la cantidad real y toca ✓, o usa «Contar con la cámara» y saca una foto de cada etiqueta.</p>` : ''}
-    ${sTot ? nota : ''}${cg.length ? `<div class="sech"><h2>Mis metas · ${cgOk} de ${cg.length}</h2></div><div class="ilist">${cg.map(goalCard).join('')}</div>` : ''}
-    ${!sTot && !cg.length ? `<div class="empty"><div class="eico">${ICON.box}</div><h3>Sin metas por ahora</h3><p>Crea ítems para empezar a recibir tus metas diarias, o crea tus propias metas en Opciones → Crear metas.</p></div>` : ''}</main>${nav()}`;
+    ${sTot ? nota : ''}${xt.length ? `<div class="sech"><h2>Metas extra ⭐ · ${xtOk} de ${xt.length}</h2></div><p class="hint left" style="margin-top:-.3rem">Hoy hay menos de 5 metas: aprovechá el tiempo libre para reforzar los ítems con más riesgo de quiebre (mayor índice de importancia). Son opcionales y cada una suma un punto extra; al contarlos, la app recalcula sola cuándo toca el próximo control.</p><div class="ilist">${xt.slice().sort((a, b) => (a.h - b.h) || (b.p - a.p)).map(metaCard).join('')}</div>` : ''}${cg.length ? `<div class="sech"><h2>Mis metas · ${cgOk} de ${cg.length}</h2></div><div class="ilist">${cg.map(goalCard).join('')}</div>` : ''}
+    ${!sTot && !cg.length && !xt.length ? `<div class="empty"><div class="eico">${ICON.box}</div><h3>Sin metas por ahora</h3><p>Crea ítems para empezar a recibir tus metas diarias, o crea tus propias metas en Opciones → Crear metas.</p></div>` : ''}</main>${nav()}`;
 }
 function viewMetasAdmin() {
   const l = CustomGoals.sorted(), t = U.dateKey(), n = l.length;
@@ -4476,11 +4638,11 @@ function viewPedidos() {
     : `<div class="pdval none"><small>Sin valor de la unidad cargado</small></div>`;
   const conV = l.filter(({ it }) => typeof it.valorUnit === 'number'), totV = conV.reduce((a, { it }) => a + it.pedir.faltan * it.valorUnit, 0);
   const totBox = n ? `<div class="pdtot"><span>Valor total a pedir</span><b>${ars(totV)}</b>${conV.length < n ? `<small>${n - conV.length} de ${n} ${U.plural(n, 'ítem', 'ítems')} sin valor de la unidad: no suman</small>` : `<small>${n} ${U.plural(n, 'ítem', 'ítems')}</small>`}</div>` : '';
-  const rows = l.map(({ it, g }) => `<article class="pd"><div class="pdb"><div class="pdn">${ESC(it.descripcion)}</div>
+  const rows = l.map(({ it, g }) => `<article class="pd" data-lp="item" data-id="${it.id}"><div class="pdb"><div class="pdn">${ESC(it.descripcion)}</div>
     <div class="pdm">${ESC(g.icono)} ${ESC(g.nombre)}${meta(it)} · ${it.pedir.estimado ? `Por estimación (${U.fmtDate(it.pedir.desde)}): conviene contarlo antes de comprar` : 'Control ' + U.fmtDate(it.pedir.desde)}</div>
     <span class="chip bad">Pedir ${it.pedir.faltan} ${U.plural(it.pedir.faltan, 'unidad', 'unidades')}</span>${it.pedir.manual ? `<span class="pdmod">(sugerido ${it.pedir.sugerido})</span>` : ''}<button class="pdlink" data-act="ped-edit" data-id="${it.id}">Cambiar</button>${valPed(it)}${it.pedidoEn ? `<div class="pdw">Ya pedido el ${U.fmtDate(it.pedidoEn)} · faltan llegar ${it.pedidoFaltan || 0}${Modelo.atrasado(it, Date.now()) ? ' (atrasado: no se cuenta)' : ' (ya descontado)'}</div>` : ''}${pedInfo(it)}</div>
     <div class="pdacts"><button class="btn primary pdbtn" data-act="pedido-ok" data-id="${it.id}">${ICON.check}<span>Pedido realizado</span></button><button class="btn outline pdbtn" data-act="ped-aplazar" data-id="${it.id}"><span>Aplazar 1 semana</span></button><button class="btn ghost pdbtn" data-act="ped-negar" data-id="${it.id}"><span>No pedir</span></button></div></article>`).join('');
-  const apRows = ap.map(({ it, g }) => `<article class="pd"><div class="pdb"><div class="pdn">${ESC(it.descripcion)}</div>
+  const apRows = ap.map(({ it, g }) => `<article class="pd" data-lp="item" data-id="${it.id}"><div class="pdb"><div class="pdn">${ESC(it.descripcion)}</div>
     <div class="pdm">${ESC(g.icono)} ${ESC(g.nombre)}${meta(it)}</div><span class="chip warn">Aplazado hasta el ${U.fmtDate(it.aplazadoHasta)}</span></div>
     <div class="pdacts"><button class="btn ghost pdbtn" data-act="ped-desaplazar" data-id="${it.id}"><span>Quitar aplazamiento</span></button></div></article>`).join('');
   const hacer = `<div class="sech" style="margin-top:.2rem"><h2>Realizar pedidos</h2><button class="pdlink" data-act="ped-reset">Restablecer lista</button></div>${n
@@ -4579,7 +4741,7 @@ function groupCard(g, s) {
   s = s || { total: 0, ctrl: 0, pend: 0, venc: 0 };
   const pct = Stats.pct(s.ctrl, s.total), done = s.total > 0 && s.ctrl === s.total;
   const chips = s.total === 0 ? '<span class="chip neutral">Sin ítems</span>' : done ? `<span class="chip ok">${ICON.check} Completo</span>` :
-    (s.pend ? `<span class="chip warn">${s.pend} ${U.plural(s.pend, 'pendiente', 'pendientes')}</span>` : '') + (s.venc ? `<span class="chip bad">${s.venc} ${U.plural(s.venc, 'vencido', 'vencidos')}</span>` : '');
+    (s.inact ? `<span class="chip neutral">${s.inact} ${U.plural(s.inact, 'desactivado', 'desactivados')}</span>` : '') + (s.pend ? `<span class="chip warn">${s.pend} ${U.plural(s.pend, 'pendiente', 'pendientes')}</span>` : '') + (s.venc ? `<span class="chip bad">${s.venc} ${U.plural(s.venc, 'vencido', 'vencidos')}</span>` : '');
   return `<article class="gcard${done ? ' done' : ''}" data-lp="group" data-id="${g.id}" data-act="open-group" tabindex="0">
     <div class="gico">${ESC(g.icono)}</div>
     <div class="gbody"><div class="gname">${ESC(g.nombre)}</div><div class="gmeta">${s.total} ${U.plural(s.total, 'ítem', 'ítems')} · ${s.ctrl} ${U.plural(s.ctrl, 'controlado', 'controlados')}</div>
@@ -4596,18 +4758,22 @@ function viewGroup() {
     : `<div class="empty"><div class="eico">${ICON.box}</div><h3>Este grupo no tiene ítems</h3><p>Crea el primero con el botón de abajo.</p></div>`}</main>
   <div class="cta"><button class="btn primary big block" data-act="new-item">${ICON.plus} Crear nuevo ítem</button></div>`;
 }
+function idxBadge(it) {
+  const r = Riesgo.calc(it), v = r ? r.v : null;
+  return `<button class="idx ${Riesgo.nivel(v)}" data-act="idx-info" data-id="${it.id}" aria-label="Índice de importancia de control">${v == null ? 'Desactivado' : '⚑ ' + v}</button>`;
+}
 function itemCard(it, today) {
   const st = Status.of(it, today), draft = UI.drafts[it.id];
   const val = draft !== undefined ? draft : (it.real != null ? String(it.real) : '');
   const dirty = draft !== undefined && draft !== '' && (st !== 'controlado' || draft !== String(it.real));
   const dcls = it.real == null ? '' : it.real < it.esperada ? 'neg' : it.real > it.esperada ? 'pos' : 'eq';
   return `<article class="it ${st}" data-lp="item" data-id="${it.id}" data-item="${it.id}">
-    <div class="ith"><h3>${ESC(it.descripcion)}</h3><span class="chip st">${Status.label[st]}</span></div>
+    <div class="ith"><h3>${ESC(it.descripcion)}</h3>${st === 'inactivo' ? '' : idxBadge(it)}<span class="chip st">${Status.label[st]}</span></div>${st === 'inactivo' ? `<p class="hn" style="margin:.3rem 0 0">Desactivado desde el ${U.fmtDate(it.inactivo)}: no se controla ni se pide y ese tiempo no cuenta para el consumo. Para volver a controlarlo: mantené presionado → «Activar».</p>` : ''}
     <div class="itm">${it.codigo ? `<span>Código: ${ESC(it.codigo)}</span>` : ''}<span class="pos">${ICON.pin}${it.posicion ? ESC(it.posicion) : 'Sin posición'}</span>${it.proveedor ? `<span>Proveedor: ${ESC(it.proveedor)}</span>` : ''}<span class="pos">${ICON.clock}Control cada ${freqOf(it)} días${it.freqAuto && S.prefs.freqAuto ? ' (auto)' : ''}</span>${(() => { const r = FreqRec.pendiente(it); return r ? `<button type="button" class="chip rec" data-act="freq-rec" data-id="${it.id}">💡 Recomendado: cada ${r.f} días</button>` : ''; })()}</div>
     <div class="itq">${expBox(it)}
       <label class="real"><small>Real (cantidad encontrada)</small><span class="qrow"><input class="qty${dirty ? ' dirty' : ''}" data-id="${it.id}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="—" value="${ESC(val)}" aria-label="Cantidad real de ${ESC(it.descripcion)}"><button class="okb" data-act="commit" data-id="${it.id}" aria-label="Registrar control" ${dirty ? '' : 'hidden'}>${ICON.check}</button></span></label></div>
-    ${stockBar(it)}
-    ${it.real != null && st === 'controlado' ? `<div class="diff ${dcls}">${Status.diffText(it.esperada, it.real)}</div>` : (st === 'vencido' ? '<div class="diff late">Control vencido: vuelve a contar este ítem.</div>' : '')}
+    ${st === 'inactivo' ? '' : stockBar(it)}
+    ${st === 'inactivo' ? '' : it.real != null && st === 'controlado' ? `<div class="diff ${dcls}">${Status.diffText(it.esperada, it.real)}</div>` : (st === 'vencido' ? '<div class="diff late">Control vencido: vuelve a contar este ítem.</div>' : '')}
     <div class="itd"><span><small>Último control</small><b>${U.fmtDateTime(it.ultimoControl)}</b></span><span><small>Próx. vencimiento</small><b>${U.fmtDate(it.venceEl)}</b></span></div></article>`;
 }
 
@@ -4641,7 +4807,7 @@ function viewHistory() {
 }
 async function loadHistory() {
   const id = UI.iid; const box = $('#histList'); if (!box) return;
-  const h = await Repo.history(id), itm = Repo.item(id), L = Flow.list(itm);
+  const h = await Repo.history(id), itm = Repo.item(id), L = Flow.raw(itm);
   if (UI.view !== 'history' || UI.iid !== id || !$('#histList')) return;
   $('#hcount').textContent = `Línea de tiempo · ${h.length} ${U.plural(h.length, 'control', 'controles')}${L.length ? ` · ${L.length} ${U.plural(L.length, 'ingreso', 'ingresos')}` : ''}`;
   const nS = Flow.sal(itm).length, nP = (itm.pedLog || []).length;
@@ -4766,7 +4932,8 @@ async function openPedRec(itemId, logId) {
   const it = Repo.item(itemId), x = it && (it.pedLog || []).find(y => y.id === logId); if (!x) { toast('Ese movimiento ya no está en el historial.', 'bad'); return; }
   const deshace = { cantidad: 'Se deshace el cambio de cantidad y vuelve la cantidad sugerida.', 'no-pedir': 'Se deshace el «No pedir»: la necesidad vuelve a «Realizar pedidos».', aplazado: 'Se quita el aplazamiento: la necesidad vuelve a «Realizar pedidos».', realizado: 'Se deshace el pedido: sale de «Pendientes de recepción» y vuelve a «Realizar pedidos».' }[x.tipo];
   ctxSheet(`${ESC(it.descripcion)}<br><small>${ESC(PED_TIPO[x.tipo] || x.tipo)}${x.cant != null ? ' · ' + x.cant + ' unid.' : ''} · ${U.fmtDateTime(x.at)}</small>${deshace ? `<br><small>${deshace}</small>` : ''}`,
-    [{ act: 'pedrec-del', id: itemId + '|' + logId, icon: ICON.trash, label: deshace ? 'Eliminar y deshacer' : 'Eliminar del historial', cls: 'danger' }]);
+    [{ act: 'pedrec-del', id: itemId + '|' + logId, icon: ICON.trash, label: deshace ? 'Eliminar y deshacer' : 'Eliminar del historial', cls: 'danger' },
+     { act: 'pedsel-start', id: itemId + '|' + logId, icon: ICON.check, label: 'Marcar varios para eliminar' }]);
 }
 async function openHistRec(itemId, ref) {
   if (!(await Admin.pedir('Corregir o eliminar un registro del historial es una tarea del administrador.'))) return;
@@ -5160,7 +5327,8 @@ function openContext(kind, id) {
       { act: 'ctx-ingreso', id, icon: ICON.down, label: 'Registrar ingreso de mercadería' },
       { act: 'ctx-retiro', id, icon: ICON.up, label: 'Registrar retiro (saqué unidades)' },
       { act: 'ctx-history', id, icon: ICON.clock, label: 'Ver historial' },
-      { act: 'ctx-qr', id, icon: ICON.qr, label: 'Código QR' }]);
+      { act: 'ctx-qr', id, icon: ICON.qr, label: 'Código QR' },
+      it.inactivo ? { act: 'ctx-activo', id, icon: ICON.check, label: 'Activar (vuelve al control)' } : { act: 'ctx-activo', id, icon: ICON.clock, label: 'Desactivar (fuera de temporada)' }]);
   }
 }
 
@@ -5398,7 +5566,7 @@ const AddXl = {
      distintos teléfonos; lo borrado no vuelve (lápidas); los registros automáticos repetidos (el mismo cambio del P.P. del modelo
      o el mismo pase a pedir por estimación, calculados en dos teléfonos) se cuentan una sola vez. */
   DATOS: ['descripcion', 'codigo', 'posicion', 'proveedor', 'esperada', 'frecuenciaDias', 'freqAuto', 'plazoRep', 'diasSeg', 'plazosObs', 'plazosObsAnt', 'consumoBase', 'freqNo', 'freqUser', 'critico', 'loteMin', 'multiplo', 'valorUnit', 'alerta',
-    'ppInicial', 'ppInicialOrigen', 'orden', 'freqRecAt'], /* 2.6.0: también el P.P. inicial, el orden y la fecha de la frecuencia recomendada */
+    'ppInicial', 'ppInicialOrigen', 'orden', 'freqRecAt', 'inactivo', 'inactivos'], /* 2.6.3: desactivado; 2.6.0: también el P.P. inicial, el orden y la fecha de la frecuencia recomendada */
   PEDIDO: ['pedir', 'pedidoEn', 'pedidoFaltan', 'pedidoTotal', 'pedidoParcialEn', 'pedidoUltEn', 'sugNo', 'pedNo', 'aplazadoHasta'],
   CONTEO: ['real', 'ultimoControl', 'venceEl'],
   ult(it) { return [it.ultimoControl, ...(it.pedLog || []).map(x => x.at), ...(it.ingresos || []).map(x => x.at), it.pedir && it.pedir.modificadoEn].filter(Boolean).sort().pop() || ''; },
@@ -5457,7 +5625,9 @@ const AddXl = {
     Object.keys(fd).forEach(k => { const a = md.dias[k], b = fd[k];
       if (!a) { if (k < today) { md.dias[k] = b; n += b.it.length; } return; }
       b.it.forEach(x => { const y = a.it.find(z => z.id === x.id); if (y) { if (x.h && !y.h) { y.h = true; y.at = x.at; n++; } } else if (k < today) { a.it.push(x); n++; } });
-      if (b.ex && b.ex.h && !(a.ex && a.ex.h)) a.ex = b.ex; });
+      if (b.ex && b.ex.h && !(a.ex && a.ex.h)) a.ex = b.ex;
+      if (Array.isArray(b.xt)) { a.xt = a.xt || []; b.xt.forEach(x => { const y = a.xt.find(z => z.id === x.id); if (y) { if (x.h && !y.h) { y.h = true; y.at = x.at; n++; } } else if (k < today) { a.xt.push(x); n++; } }); } });
+    Object.keys(md.dias).forEach(k => (md.dias[k].xt || []).forEach(x => { if (!x.h && primer.has(x.id + '|' + k)) { x.h = true; x.at = primer.get(x.id + '|' + k); n++; } }));
     Object.keys(md.dias).forEach(k => md.dias[k].it.forEach(x => { if (!x.h && primer.has(x.id + '|' + k)) { x.h = true; x.at = primer.get(x.id + '|' + k); n++; } }));
     return { md, n };
   },
@@ -5791,8 +5961,8 @@ const Informe = {
     for (let i = 1; i < h.length; i++) {
       const a = h[i - 1], b = h[i]; if (b.t <= a.t) continue;
       const disp = a.real + sumIn(L, a.t, b.t); if (b.real > disp) continue; /* hubo un ingreso sin registrar: ese tramo no mide consumo */
-      const C = disp - b.real;
-      M.forEach((q, k) => { const ov = Math.min(b.t, q.e) - Math.max(a.t, q.s); if (ov > 0) { cons[k] += C * ov / (b.t - a.t); cov[k] += ov; } });
+      const C = disp - b.real, act = (x, y) => Math.max(0, (y - x) - Inact.ov(it, x, y)), durA = act(a.t, b.t); if (!(durA > 0)) continue; /* 2.6.3: el consumo se reparte solo en los días activos */
+      M.forEach((q, k) => { const x0 = Math.max(a.t, q.s), x1 = Math.min(b.t, q.e); if (x1 > x0) { const ov = act(x0, x1); if (ov > 0) { cons[k] += C * ov / durA; cov[k] += ov; } } });
     }
     const tl = h.length ? h[h.length - 1].t : -Infinity; /* retiros registrados después del último conteo */
     Sa.forEach(x => { if (x.t <= tl) return; M.forEach((q, k) => { if (x.t >= q.s && x.t < q.e) { cons[k] += x.c; ret[k] = true; } }); });
@@ -5819,11 +5989,11 @@ const Informe = {
     const C = { dark: '#12373F', teal: '#0F766E', grey: '#6B7580', light: '#9AA3AD', line: '#E3E6EA', soft: '#F5F7F9', cons: '#E08A3C', ing: '#3C8DBC', pp: '#C62828', ok: '#1A7F37' };
     const PER = 26, nIdx = Math.ceil(L.length / PER), pIdx = 1, pItem = k => 1 + nIdx + k;
     const D = L.map((x, k) => { if (prog && k % 10 === 0) prog(k, L.length); return Informe.datos(x.it, y, m); });
-    const estado = d => d.sel.stock == null ? ['Sin datos', '#EEF0F3', '#55606B'] : d.sel.pp != null && d.sel.stock <= d.sel.pp ? ['Bajo P.P.', '#FDECEA', C.pp] : ['OK', '#E3F4E8', C.ok];
+    const estado = (d, it) => it && it.inactivo ? ['Desactivado', '#FFF4CC', '#8A6100'] : d.sel.stock == null ? ['Sin datos', '#EEF0F3', '#55606B'] : d.sel.pp != null && d.sel.stock <= d.sel.pp ? ['Bajo P.P.', '#FDECEA', C.pp] : ['OK', '#E3F4E8', C.ok];
     const foot = (n) => { doc.line(MX, 806, W - MX, 806, '#EEF0F3'); doc.text(MX, 818, `GSA · Gestión de Stock Asistida · informe de ${MES} · generado el ${gen}`, { size: 7.5, color: C.light }); doc.text(W - MX, 818, `Página ${n}`, { size: 7.5, color: C.light, align: 'right' }); };
     /* Portada */
     doc.page(); doc.rect(0, 0, W, doc.H, { fill: C.dark });
-    const bajos = D.filter(d => estado(d)[0] === 'Bajo P.P.').length, sinr = D.filter(d => d.prom == null).length;
+    const bajos = D.filter((d, k) => estado(d, L[k].it)[0] === 'Bajo P.P.').length, sinr = D.filter(d => d.prom == null).length;
     doc.text(MX + 8, 300, 'GSA · GESTIÓN DE STOCK ASISTIDA', { size: 10, bold: true, color: '#9FD8CF' });
     doc.text(MX + 8, 345, 'Informe de stock', { size: 34, bold: true, color: '#FFFFFF' });
     doc.text(MX + 8, 375, MES, { size: 18, color: '#9FD8CF' });
@@ -5843,7 +6013,7 @@ const Informe = {
       [['Ítem', 1, 'left'], ['Código', 2, 'left'], ['Stock', 3, 'right'], ['P.P.', 4, 'right'], ['Hoja', 5, 'right']].forEach(([t, i, a]) => doc.text(cx[i], 124.5, t, { size: 9, bold: true, color: C.dark, align: a }));
       let yy = 132, lastG = null;
       L.slice(q * PER, q * PER + PER).forEach((x, j) => {
-        const k = q * PER + j, d = D[k], e = estado(d), rh = 25;
+        const k = q * PER + j, d = D[k], e = estado(d, L[k].it), rh = 25;
         if (x.g.id !== lastG) { lastG = x.g.id; }
         doc.line(MX, yy + rh, W - MX, yy + rh, '#E9ECEF');
         doc.text(cx[0], yy + 16, String(k + 1), { size: 8.5, color: C.light });
@@ -5862,7 +6032,7 @@ const Informe = {
     const G = new Map();
     L.forEach((x, k) => {
       if (prog && k % 10 === 0) prog(k, L.length, true);
-      const it = x.it, d = D[k], s = d.sel, e = estado(d); doc.page(); const pg = pItem(k);
+      const it = x.it, d = D[k], s = d.sel, e = estado(d, it); doc.page(); const pg = pItem(k);
       let gm = G.get(x.g.id); if (!gm) G.set(x.g.id, gm = doc.mark(x.g.nombre, pg)); doc.mark(it.descripcion, pg, gm);
       doc.text(MX, 40, '‹ Índice', { size: 9, bold: true, color: C.teal }); doc.link(MX - 4, 28, 60, 18, pIdx + Math.floor(k / PER));
       doc.text(W / 2, 40, `Informe de stock · ${MES}`, { size: 8.5, color: C.light, align: 'center' }); doc.text(W - MX, 40, `Ítem ${k + 1} de ${L.length}`, { size: 8.5, color: C.light, align: 'right' });
@@ -7202,7 +7372,7 @@ const A = {
     if (!ok) return;
     await Repo.cerrarSaldo(it.id); render(); toast('Saldo cerrado');
   },
-  'ped-tab'(el) { UI.pedTab = ['recep', 'hist'].includes(el.dataset.v) ? el.dataset.v : 'hacer'; UI.pedHistN = 60; render(); },
+  'ped-tab'(el) { UI.pedTab = ['recep', 'hist'].includes(el.dataset.v) ? el.dataset.v : 'hacer'; UI.pedHistN = 60; UI.pedSel = null; render(); },
   'ped-hist-mas'() { UI.pedHistN = (UI.pedHistN || 60) + 100; render(); },
   async 'ped-hist-xls'() {
     try {
@@ -7277,6 +7447,34 @@ const A = {
     const ok = await confirmDialog({ title: 'Eliminar ítem', msg: '¿Seguro que quiere eliminar este ítem? También se eliminarán sus registros históricos.', yes: 'Sí, eliminar', no: 'No, cancelar', danger: true });
     if (!ok) return;
     await Repo.deleteItem(it.id); delete UI.drafts[it.id]; render(); toast('Ítem eliminado');
+  },
+  /* 2.6.3: historial de pedidos con selección múltiple */
+  'pedsel-start'(el) { const id = el.dataset.id; Layer.closeAllThen(() => { UI.pedSel = new Set([id]); UI.pedTab = 'hist'; render(); }); },
+  pedsel(el) { if (!UI.pedSel) return; const id = el.dataset.id; if (UI.pedSel.has(id)) UI.pedSel.delete(id); else UI.pedSel.add(id); render(); },
+  'pedsel-all'() { if (!UI.pedSel) return; const all = PedHist.rows().map(({ it, x }) => it.id + '|' + x.id); UI.pedSel = UI.pedSel.size >= all.length ? new Set() : new Set(all); render(); },
+  'pedsel-cancel'() { UI.pedSel = null; render(); },
+  async 'pedsel-del'() {
+    const refs = UI.pedSel ? Array.from(UI.pedSel) : []; if (!refs.length) return;
+    if (!(await Admin.pedir('Eliminar movimientos del historial de pedidos es una tarea del administrador.'))) return;
+    const v = await choiceDialog({ title: `Eliminar ${refs.length} ${U.plural(refs.length, 'movimiento', 'movimientos')}`, msg: '«Solo del historial» borra los registros y no cambia nada más. «Eliminar y deshacer» además deshace los cambios de cantidad, los «No pedir», los aplazamientos y los pedidos realizados que todavía no llegaron: esa necesidad vuelve a «Realizar pedidos». No se puede deshacer.',
+      options: [['solo', 'Eliminar solo del historial', 'danger'], ['des', 'Eliminar y deshacer', 'outline'], ['', 'Cancelar', 'ghost']] });
+    if (!v) return;
+    try { const r = await Repo.borrarPedLogs(refs, v === 'des'); UI.pedSel = null; render(); toast(`${r.borrados} ${U.plural(r.borrados, 'movimiento eliminado', 'movimientos eliminados')}${r.deshechos ? ` · ${r.deshechos} ${U.plural(r.deshechos, 'deshecho', 'deshechos')}: volvieron a «Realizar pedidos»` : ''}`); }
+    catch (e) { fail(e); }
+  },
+  /* 2.6.3: índice de importancia de control */
+  'idx-info'(el) { const it = Repo.item(el.dataset.id); if (!it) return; const r = Riesgo.calc(it); toast(r ? `Índice de importancia ${r.v}/100: ${Riesgo.texto(r)}` : 'Desactivado: no se controla.'); },
+  /* 2.6.3: Activar / Desactivar (ítems de temporada) */
+  async 'ctx-activo'(el) {
+    const id = el.dataset.id, it = Repo.item(id); if (!it) return;
+    Layer.closeAllThen(async () => {
+      try {
+        if (!(await Admin.pedir(it.inactivo ? 'Activar un ítem es una tarea del administrador.' : 'Desactivar un ítem es una tarea del administrador.'))) return;
+        const on = !!it.inactivo;
+        if (!on) { const ok = await confirmDialog({ title: `¿Desactivar «${ESC(it.descripcion)}»?`, msg: 'Sale de los conteos, las metas y «Realizar pedidos» (los pedidos ya realizados siguen esperando la recepción). El tiempo que esté desactivado no cuenta para el consumo. Se activa de nuevo manteniéndolo presionado → «Activar».', yes: 'Desactivar' }); if (!ok) return; }
+        await Repo.setActivo(id, on); render(); toast(on ? `«${it.descripcion}» activado: contalo para retomar el control.` : `«${it.descripcion}» desactivado.`);
+      } catch (e) { fail(e); }
+    });
   },
   async 'ctx-config-group'(el) { const id = el.dataset.id; Layer.closeAllThen(() => openGroupConfig(id).catch(fail)); },
   async 'ped-reset'() {
