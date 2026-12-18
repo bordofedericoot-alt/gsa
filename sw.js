@@ -1,8 +1,10 @@
-/* GSA · Gestión de Stock Asistida — service worker (v2.6.4)
+/* GSA · Gestión de Stock Asistida — service worker (v3.0.2)
    - Funciona sin Internet: guarda la app en caché y la sirve aunque no haya red.
-   - Avisos en la barra del teléfono (sincronización periódica de Chrome con la app instalada):
-     lee el resumen que deja la app en IndexedDB (ControlStockDB → meta → notifEstado) y avisa como mucho una vez por día y tema. */
-const VER = 'gsa-2.6.4', CACHE = VER;
+   - Avisos en la barra del teléfono con la app cerrada (sincronización periódica de Chrome, app instalada):
+     de lunes a sábado, en los horarios de la app (7:00, 8:30, 10:00, 11:30 y 13:00, hasta las 14), solo si hay algo para
+     informar. Lee el resumen que deja la app en IndexedDB (ControlStockDB → meta → notifEstado) y no repite un horario
+     que la app ya avisó estando abierta (meta → avisos). Chrome decide cada cuánto despierta al service worker. */
+const VER = 'gsa-3.0.2', CACHE = VER;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/badge-96.png', './icons/apple-touch-icon.png'];
 
 /* cache: 'reload' = siempre del servidor (si no, el navegador puede entregar la versión anterior que tenía guardada) */
@@ -25,43 +27,64 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.match(rq, { ignoreSearch: true }).then(r => r || fetch(rq).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(rq, cp)); } return res; })));
 });
 
-function hoy() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function leerEstado() {
+const pad = n => String(n).padStart(2, '0');
+function hoy(d = new Date()) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+/* Horarios de aviso, iguales a los de la app (Avisos.SLOTS): cada uno dura 1 h 30; domingo y después de las 14 no se avisa */
+const SLOTS = [[7, 0], [8, 30], [10, 0], [11, 30], [13, 0]];
+function slot(now = new Date()) {
+  if (now.getDay() === 0) return null;
+  const m = now.getHours() * 60 + now.getMinutes(); if (m > 14 * 60) return null;
+  let k = null; SLOTS.forEach(([h, mi]) => { const s = h * 60 + mi; if (m >= s && m < s + 90) k = `${hoy(now)}|${pad(h)}:${pad(mi)}`; });
+  return k;
+}
+function leerMeta(keys) {
   return new Promise(res => {
-    let rq; try { rq = indexedDB.open('ControlStockDB'); } catch (_) { return res(null); }
-    rq.onupgradeneeded = () => { try { rq.transaction.abort(); } catch (_) { } res(null); }; /* la base todavía no existe: no se crea */
-    rq.onerror = () => res(null);
+    let rq; try { rq = indexedDB.open('ControlStockDB'); } catch (_) { return res({}); }
+    rq.onupgradeneeded = () => { try { rq.transaction.abort(); } catch (_) { } res({}); }; /* la base todavía no existe: no se crea */
+    rq.onerror = () => res({});
     rq.onsuccess = () => {
-      const db = rq.result;
-      try { const g = db.transaction('meta', 'readonly').objectStore('meta').get('notifEstado'); g.onsuccess = () => { res(g.result ? g.result.value : null); db.close(); }; g.onerror = () => { res(null); db.close(); }; }
-      catch (_) { res(null); db.close(); }
+      const db = rq.result, out = {};
+      try {
+        const t = db.transaction('meta', 'readonly'), st = t.objectStore('meta');
+        keys.forEach(k => { const g = st.get(k); g.onsuccess = () => { out[k] = g.result ? g.result.value : null; }; });
+        t.oncomplete = () => { res(out); db.close(); }; t.onerror = t.onabort = () => { res(out); db.close(); };
+      } catch (_) { res(out); db.close(); }
     };
   });
 }
-async function yaAvisado(tag) { const c = await caches.open('gsa-avisos'), r = await c.match('/aviso/' + tag); return r ? (await r.text()) === hoy() : false; }
-async function marcar(tag) { const c = await caches.open('gsa-avisos'); await c.put('/aviso/' + tag, new Response(hoy())); }
-async function avisar(tag, title, body, url) {
-  if (await yaAvisado(tag)) return;
-  await self.registration.showNotification(title, { body, tag, icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', data: { url } });
-  await marcar(tag);
+async function yaAvisado(k) { const c = await caches.open('gsa-avisos'), r = await c.match('/aviso/' + encodeURIComponent(k)); return !!r; }
+async function marcar(k) {
+  const c = await caches.open('gsa-avisos'); await c.put('/aviso/' + encodeURIComponent(k), new Response(new Date().toISOString()));
+  const ks = await c.keys(); const lim = hoy(new Date(Date.now() - 7 * 864e5)); /* se borran las marcas de más de una semana */
+  await Promise.all(ks.filter(r => { const m = decodeURIComponent(new URL(r.url).pathname).match(/\/aviso\/(\d{4}-\d{2}-\d{2})/); return m && m[1] < lim; }).map(r => c.delete(r)));
 }
-/* Revisión periódica: metas del día y saldos para consultar */
+const limpio = s => String(s || '').replace(/<[^>]*>/g, '');
+/* Revisión periódica: arma el aviso del horario con el resumen que dejó la app (solo si hay algo para informar) */
 async function revisar(forzar) {
-  const s = await leerEstado(); if (!s || !s.on) return;
-  const h = forzar ? 12 : new Date().getHours(); if (h < 8 || h > 20) return; /* solo en horario de trabajo */
-  if (s.dia !== hoy()) await avisar('gsa-metas', 'Metas de hoy', 'Abrí GSA para ver qué ítems hay que contar hoy.', './?v=metas');
-  else if (s.pend > 0 && h >= 11) await avisar('gsa-metas', `Quedan ${s.pend} ${s.pend === 1 ? 'meta' : 'metas'} de hoy`, 'Abrí GSA y hacé la ronda de metas con la cámara.', './?v=metas');
-  if (s.saldos > 0) await avisar('gsa-saldos', 'Consultar al administrador', `Hay ${s.saldos} ${s.saldos === 1 ? 'pedido con saldo pendiente' : 'pedidos con saldo pendiente'} de recepción.`, './?v=pedidos&t=recep');
-  if (s.porPedir > 0 && h >= 9) await avisar('gsa-pedidos', `${s.porPedir} ${s.porPedir === 1 ? 'ítem para pedir' : 'ítems para pedir'}`, 'Están en la lista «Realizar pedidos».', './?v=pedidos');
+  const m = await leerMeta(['notifEstado', 'avisos']), s = m.notifEstado; if (!s || !s.on) return;
+  const k = forzar ? hoy() + '|prueba-' + Date.now() : slot(); if (!k) return;
+  if (!forzar && ((m.avisos && m.avisos.log && m.avisos.log[k]) || await yaAvisado(k))) return; /* la app ya avisó este horario */
+  let title = '', body = '', url = './', go = null;
+  const l = s.dia === hoy() && Array.isArray(s.avisos) ? s.avisos : [];
+  if (l.length) {
+    const a = l[0], resto = l.length - 1;
+    title = 'GSA · ' + limpio(a.tit); body = limpio(a.txt) + (resto ? ` · y ${resto} ${resto === 1 ? 'aviso más' : 'avisos más'}` : ''); url = a.url || './';
+  } else if (s.dia !== hoy() && !(await yaAvisado(hoy() + '|dia'))) {
+    /* la app no se abrió hoy: un solo recordatorio en el día */
+    title = 'GSA · Avisos de hoy'; body = s.modo === 'admin' ? 'Abrí GSA para ver las metas, los pedidos y lo que requiere atención.' : 'Abrí GSA para ver qué ítems hay que contar hoy.';
+    url = './?v=' + (s.modo === 'admin' ? 'avisos' : 'metas') + '&m=' + (s.modo === 'admin' ? 'a' : 'u'); await marcar(hoy() + '|dia');
+  } else { await marcar(k); return; } /* nada para informar: no se molesta */
+  try { const q = new URL(url, self.registration.scope).searchParams; go = { v: q.get('v') || 'home', id: q.get('id') || undefined, tab: q.get('t') || undefined }; } catch (_) { }
+  await self.registration.showNotification(title, { body, tag: 'gsa-avisos', renotify: true, icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', data: { url, abrir: go && go.v, go } });
+  await marcar(k);
 }
 self.addEventListener('periodicsync', e => { if (e.tag === 'gsa-avisos') e.waitUntil(revisar()); });
 self.addEventListener('message', e => { const d = e.data || {}; if (d === 'revisar' || d.revisar) e.waitUntil(revisar(!!d.forzar)); });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = (e.notification.data && e.notification.data.url) || './';
-  const v = /v=pedidos/.test(url) ? 'pedidos' : /v=metas/.test(url) ? 'metas' : null;
+  const data = e.notification.data || {}, url = data.url || './';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
-    for (const c of cs) { if ('focus' in c) { if (v) c.postMessage({ abrir: v, tab: /t=recep/.test(url) ? 'recep' : undefined }); return c.focus(); } }
+    for (const c of cs) { if ('focus' in c) { c.postMessage({ go: data.go, url, abrir: data.abrir }); return c.focus(); } } /* la app abierta va a la pantalla del aviso */
     return self.clients.openWindow(url);
   }));
 });
