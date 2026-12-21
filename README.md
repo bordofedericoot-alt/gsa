@@ -3,7 +3,15 @@
 App de control de stock (metas diarias, códigos QR, pedidos y recepciones). Funciona sin Internet.
 Los datos **no están en este repositorio**: cada teléfono guarda los suyos. Acá solo está la app.
 
-Versión 3.0.2. **Íconos de los grupos:** al crear o editar un grupo se puede elegir entre todos los emojis (más de 1.900):
+Versión 3.7.0. **Revisión de fórmulas**: un solo modelo de riesgo para el punto de pedido, las metas, el índice de riesgo, aplazar y los golpes (binomial negativa y retiros de tamaño aleatorio en vez de la normal; plazo del proveedor log-normal; pedido demorado que cuenta según la probabilidad de llegar; stock estimado con la parte del consumo que se registra; «P.P. de hoy» con los días sin contar; stock objetivo = P.P. + ciclo, sin reserva). **Consumo esporádico**: los artículos que se usan de a golpes se reconocen solos y su punto de pedido cubre un golpe más la chance de otro mientras llega el pedido. 
+Novedades de la 3.6.0: **Modo Easy 3.0** (Opciones, en los dos modos): pantallas simples, botones grandes, poco texto y movimiento; el usuario tiene Contar, Metas, Recibir (foto del remito, QR o a mano), Retirar, Buscar y Avisos, y el administrador una versión simple de cada pantalla. **Opciones agrupadas** con un buscador que entiende errores de tipeo y sinónimos. **Gráficos 3D** y animaciones (se apagan con «Animaciones: No»). **Indicador «Remito conocido»** en cada artículo. **Confiabilidad de entregas** de cada proveedor (regularidad de plazos, pedidos completos y exactitud de los remitos) y su ficha armada con sus remitos (razones sociales, CUIT, unidades, formato). **Lectura de remitos más fuerte** (sombras, fotos torcidas, segunda pasada) y **aprendizaje de las correcciones** (artículos rechazados, renglones que no son mercadería, abreviaturas, equivalencias, formato y punto de venta de cada proveedor, varias razones sociales y CUIT).
+Novedades de la 3.5.0: **Primera vez:** al abrir GSA en un teléfono nuevo, lo primero es crear la contraseña del administrador (o importar una copia en Excel que ya traiga las cuentas). **Restablecer de fábrica** (Más → Administración del inventario) borra todo y deja la app como recién instalada. **Lectura de remitos y facturas** (foto o PDF, con OCR que funciona dentro del teléfono) que prepara la recepción para que solo haya que confirmar; **aprendizaje** de nombres de proveedores, descripciones de artículos y **equivalencias de unidades por proveedor** (1 caja = 10…); **cantidades decimales** (metros, kg, litros); **diseño para tablets, notebooks y monitores** (barra lateral, varias columnas, pantallas 4K); **centro de ayuda con recorridos guiados**; **asistente** que responde con los datos de la app; panel con próximos a vencer y confiabilidad.
+Novedades de la 3.3.0: El Excel guarda **todo**: también las cuentas de administrador (solo la huella de cada contraseña), todas las preferencias y el historial del dólar. **Lotes y vencimientos** por ítem (FEFO), **una notificación por artículo** («ALERTA: Contar cantidad — artículo — motivo»), **centro de notificaciones** con historial y **calendario de conteos** de 14 días.
+Novedades de la 3.2.0: **Analítica** (predicción, consumos anormales, confiabilidad, fecha de quiebre y estacionalidad), **presupuesto y gastos por grupo** con gráficos circulares, **panel ejecutivo**, **objetivos**, **simulador de abastecimiento** y «Podrías aprovechar y adelantar compras».
+Novedades de la 3.1.0: **Varios administradores** (cada uno con su contraseña, que identifica la cuenta; Opciones → Administradores), **cobertura propia por ítem**, **«No pedir» que vuelve solo** a la lista, **compras anticipadas**, **stock negativo** sin recortes artificiales (déficit), marca **↻ Alta rotación** y auditoría matemática.
+**Importante (desde la 3.4): subí también la carpeta `ocr`** (unos 12 MB: Tesseract.js y pdf.js, licencia Apache-2.0). Es el lector de remitos y facturas; la app la descarga recién la primera vez que se lee un documento y la guarda para usar sin conexión. Si falta, la app intenta bajarla de jsDelivr (solo la biblioteca: los documentos nunca salen del teléfono). El instructivo está en `docs/Instructivo_GSA.docx`.
+Detalle en `docs/CHANGELOG.md`, fórmulas en `docs/AUDITORIA_MATEMATICA.md` y pruebas en `docs/PRUEBAS.md` (la carpeta `docs` es opcional).
+Novedades de la 3.0.2: **Íconos de los grupos:** al crear o editar un grupo se puede elegir entre todos los emojis (más de 1.900):
 «Sugeridos» para un almacén, categorías (caras, personas, animales y naturaleza, comida, viajes y lugares, actividades, objetos,
 símbolos y banderas) y un buscador en español que no distingue tildes («llave», «balde», «camion»). Solo se ofrecen los emojis que el
 teléfono puede dibujar (los más nuevos se ven como un cuadrado vacío en teléfonos viejos). Los emojis compuestos (👨‍👩‍👧‍👦, 🧑‍🔧,
@@ -133,7 +141,7 @@ o con «Escanear el QR».
    |---|---|
    | Package ID | `ar.com.cagnoli.gsa` (otra empresa: el suyo, por ejemplo `com.empresa.gsa`; no se puede cambiar después) |
    | App name / Launcher name | `GSA` |
-   | App version / version code | `3.0.2` / el siguiente número (la primera APK `1`; en cada APK nueva, uno más) |
+   | App version / version code | `3.7.0` / el siguiente número (la primera APK `1`; en cada APK nueva, uno más) |
    | Display mode | **Standalone** (sin barra de dirección; la barra del reloj y la batería queda visible con el color de la app). **Fullscreen** la oculta también |
    | Orientation | **Default** (así gira con el teléfono; no elegir Portrait) |
    | Status bar / Navigation bar color | `#12373F` |
@@ -163,28 +171,29 @@ Android solo abre la app a pantalla completa si el sitio confirma que la APK es 
 ## Actualizar la app
 - Cambios en la app (nuevo `index.html`): subirlo a GitHub reemplazando el anterior. Los teléfonos toman la
   versión nueva la próxima vez que abren la app con conexión. **No hace falta una APK nueva.**
-- **De la 3.0.x, 2.6.x o 2.5.x a la 3.0.2:** subir `index.html` y `sw.js` reemplazando los anteriores (el `config.json` que ya tenga el Id. de la aplicación no se toca). No hace falta una APK nueva.
-  Las copias en Excel de la 3.0.x usan el formato 8: un teléfono que todavía tenga la 2.6.x no las puede importar hasta que abra la app con conexión y se actualice.
-- **De la 2.4.x a la 3.0.2:** subir `index.html`, `sw.js` y `config.json` (con el Id. de la aplicación, ver 1 bis) reemplazando los anteriores. No hace falta una APK nueva.
+- **De la 3.x, 2.6.x o 2.5.x a la 3.7.0:** subir `index.html`, `sw.js` y la carpeta `ocr` reemplazando los anteriores (el `config.json` que ya tenga el Id. de la aplicación no se toca). No hace falta una APK nueva.
+  Las copias en Excel de la 3.6 y 3.7 usan el formato 14: un teléfono que todavía tenga una versión anterior no las puede importar hasta que abra la app con conexión y se actualice. Desde la 3.3.1 la copia incluye las cuentas de administrador (solo huellas de las contraseñas): guardala como archivo confidencial.
+- **De la 2.4.x a la 3.7.0:** subir `index.html`, `sw.js`, `config.json` y la carpeta `ocr` (con el Id. de la aplicación, ver 1 bis) reemplazando los anteriores. No hace falta una APK nueva.
   Sin `config.json` la app funciona igual que antes: el trabajo compartido pide el Id. en Opciones.
   La regla simple del punto de pedido se elige en Opciones → P.P. inteligente → «Cómo se calcula el punto de pedido»
   (o viene encendida en una copia de Excel con `pp_regla_simple = si` en CONFIGURACIÓN; la 2.4.1 ignora esa clave).
 - **De la 2.4.0 a la 2.4.1:** subir `index.html` y `sw.js` reemplazando los anteriores. No hace falta una APK nueva.
   Al abrir la 2.4.1 se activa una vez «Aplicar sola la frecuencia recomendada» (Opciones → Metas); si se apaga después, queda apagada.
-- **De la 2.3.x (o anterior) a la 3.0.2:** subir `index.html` y `sw.js` reemplazando los anteriores
+- **De la 2.3.x (o anterior) a la 3.7.0:** subir `index.html`, `sw.js` y la carpeta `ocr` reemplazando los anteriores
   (si vienen de la 2.1.x, también la carpeta `screenshots`). No tocar `.well-known/assetlinks.json`
   (si se pisa, vuelve a aparecer la barra de dirección en la APK). **No hace falta una APK nueva.**
-  Los datos de cada teléfono se conservan: al abrir la 3.0.2 con el consumo ya registrado, la app recalcula sola el
+  Los datos de cada teléfono se conservan: al abrir la 3.7.0 con el consumo ya registrado, la app recalcula sola el
   punto de pedido de cada ítem (los ítems con pocos registros siguen con el P.P. cargado hasta juntar datos) y la frecuencia de control.
   Las copias en Excel de la 2.4.x usan el formato 7: un teléfono que todavía tenga la 2.3.x o anterior no las puede
   importar hasta que abra la app con conexión y se actualice. Las copias viejas (formatos 1 a 6) se importan sin problema.
 - Solo hace falta una APK nueva si cambia el nombre, el ícono o el Package ID (se firma con la misma clave guardada).
-- Si se cambian íconos o el manifiesto, cambiar también `VER` en `sw.js` (por ejemplo `gsa-3.0.3`).
+- Si se cambian íconos o el manifiesto, cambiar también `VER` en `sw.js` (por ejemplo `gsa-3.1.1`).
 
 ## Para tener en cuenta
 - **Requisitos:** Android 5.0 o superior con **Google Chrome** instalado y actualizado (la APK usa el motor de Chrome).
 - **Los datos viven en el teléfono**, dentro de Chrome. Si en Chrome se borran los datos de navegación de
   `USUARIO.github.io` o se desinstala Chrome, se pierden. Hacer copias con **Opciones → Exportar Excel**.
-- **Clave del administrador:** este repositorio es público y el código se puede leer. Después de instalar,
-  cambiar la clave de fábrica en **Opciones → Clave del administrador** (la clave nueva se guarda cifrada en el teléfono).
+- **Administradores:** este repositorio es público y el código se puede leer. Después de instalar, crear las cuentas en
+  **Opciones → Administradores**: desde la primera cuenta la clave de fábrica deja de funcionar. Las contraseñas se guardan como
+  huella PBKDF2 con sal (esa huella viaja en la copia de Excel y en el trabajo compartido, nunca la contraseña); es una protección local del teléfono, no equivale a un sistema con servidor.
 - Funciona sin Internet: solo necesita conexión para la primera apertura y para recibir actualizaciones.
