@@ -1,5 +1,16 @@
 # GSA · Registro de cambios
 
+## 3.7.2 — 21/12/2026
+
+### Notificaciones sin saturar el teléfono
+- **En el teléfono salen como mucho 3 notificaciones seguidas** («seguidas»: con menos de 1 hora entre una y otra). Con la tercera empieza **1 hora sin notificaciones, sonido ni vibración**.
+- Si en ese momento había más avisos, la tercera no es uno más sino un **resumen**: «GSA · N avisos más en la campana», con los primeros artículos y la hora hasta la que dura la pausa. Tocándolo se abre el historial de la campana.
+- **La campana guarda todas, completas**: también las que no salieron en el teléfono y los avisos generales que manda el service worker con la app cerrada. Ya no hay «máximo de alertas por horario» (antes 12 por horario y el resto en los horarios siguientes): todas las alertas pendientes van juntas a la campana.
+- El tope lo comparten la app abierta y el service worker (app cerrada), así entre los dos tampoco se pasan de 3. Con la app a la vista, un grupo de avisos muestra un solo cartel («12 avisos nuevos») y suena una sola vez.
+- «Probar un aviso ahora» sale siempre y no gasta el tope. Si la hora del teléfono se atrasa, el tope empieza de nuevo (no queda trabado).
+- Configurar (en Notificaciones) explica la regla y, si el teléfono está en pausa, hasta qué hora.
+- Con la copia real (149 artículos), el primer horario tenía 23 alertas pendientes: antes salían 12 notificaciones de golpe (y 11 más en el horario siguiente); ahora salen 3 y las 23 quedan en la campana.
+
 ## 3.7.1 — 21/12/2026
 
 ### Revisión del remito en tarjetas

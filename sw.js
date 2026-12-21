@@ -1,4 +1,4 @@
-/* GSA · Gestión de Stock Asistida — service worker (v3.7.1)
+/* GSA · Gestión de Stock Asistida — service worker (v3.7.2)
    - Funciona sin Internet: guarda la app en caché y la sirve aunque no haya red.
    - Avisos en la barra del teléfono con la app cerrada (sincronización periódica de Chrome, app instalada):
      de lunes a sábado, en los horarios de la app (7:00, 8:30, 10:00, 11:30 y 13:00, hasta las 14), solo si hay algo para
@@ -7,7 +7,7 @@
    - 3.3.0: una notificación POR ARTÍCULO («ALERTA: Contar cantidad — artículo — motivo», etiqueta propia por artículo), sin repetir
      mientras el problema siga igual (firma en meta → alertSig y en la caché gsa-avisos). Lo que se avisa con la app cerrada se anota en
      meta → notifSW para que la app lo sume a su historial de notificaciones. */
-const VER = 'gsa-3.7.1', CACHE = VER;
+const VER = 'gsa-3.7.2', CACHE = VER;
 /* 3.4.0: el lector de documentos (carpeta ocr/, ~12 MB) va en su propia caché: se descarga la primera vez que se usa y no se vuelve a bajar con cada actualización de la app */
 const OCR_CACHE = 'gsa-ocr-5.1.1';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/badge-96.png', './icons/apple-touch-icon.png'];
@@ -77,10 +77,34 @@ function anotar(list) {
       t.oncomplete = () => { db.close(); res(); }; t.onerror = t.onabort = () => { db.close(); res(); }; } catch (_) { db.close(); res(); } };
   });
 }
+/* 3.7.2: tope de notificaciones en el teléfono, compartido con la app (meta 'notifGate'): como mucho 3 seguidas y después 1 hora
+   sin notificaciones. «Seguidas» = con menos de 1 hora entre una y otra. La campana de la app recibe todo igual. */
+const TOPE = 3, PAUSA = 3600e3;
+function paso(st0, k, now) {
+  const x = st0 && typeof st0 === 'object' ? st0 : {}, st = { n: Number.isInteger(x.n) && x.n >= 0 ? x.n : 0, last: +x.last || 0, hasta: +x.hasta || 0, ret: +x.ret || 0 };
+  if (st.last > now + 6e4 || st.hasta > now + PAUSA) { st.n = 0; st.last = 0; st.hasta = 0; }
+  if (st.hasta && now >= st.hasta) { st.hasta = 0; st.n = 0; st.ret = 0; }
+  if (now - st.last >= PAUSA) st.n = 0;
+  const c = st.hasta > now ? 0 : Math.max(0, Math.min(k, TOPE - st.n));
+  if (c) { st.n += c; st.last = now; }
+  if (st.n >= TOPE) { st.hasta = now + PAUSA; st.n = 0; st.ret = 0; }
+  st.ret += Math.max(0, k - c);
+  return [c, st];
+}
+function tomar(k, now) {
+  return new Promise(res => {
+    let c = Math.min(k, TOPE), rq; try { rq = indexedDB.open('ControlStockDB'); } catch (_) { return res(c); }
+    rq.onupgradeneeded = () => { try { rq.transaction.abort(); } catch (_) { } res(c); }; rq.onerror = () => res(c);
+    rq.onsuccess = () => { const db = rq.result; try { const t = db.transaction('meta', 'readwrite'), st = t.objectStore('meta'), g = st.get('notifGate');
+      g.onsuccess = () => { const r = paso(g.result ? g.result.value : null, k, now); c = r[0]; st.put({ key: 'notifGate', value: r[1] }); };
+      t.oncomplete = () => { db.close(); res(c); }; t.onerror = t.onabort = () => { db.close(); res(c); }; } catch (_) { db.close(); res(c); } };
+  });
+}
+const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 /* alertas por artículo que todavía no se avisaron con esa firma (ni por la app ni por el service worker) */
 async function alertasItems(s, sig) {
-  const l = Array.isArray(s.items) ? s.items : [], max = s.max > 0 ? s.max : 12, out = [];
-  for (const x of l) { if (out.length >= max) break; if (sig && sig[x.id] && sig[x.id].sig === x.sig) continue; if (await yaAvisado('it|' + x.id + '|' + x.sig)) continue; out.push(x); }
+  const l = Array.isArray(s.items) ? s.items : [], out = []; /* 3.7.2: todas (la campana las recibe completas; el tope es del teléfono) */
+  for (const x of l) { if (sig && sig[x.id] && sig[x.id].sig === x.sig) continue; if (await yaAvisado('it|' + x.id + '|' + x.sig)) continue; out.push(x); }
   return out;
 }
 /* Revisión periódica: arma el aviso del horario con el resumen que dejó la app (solo si hay algo para informar) */
@@ -90,27 +114,35 @@ async function revisar(forzar) {
   if (!forzar && ((m.avisos && m.avisos.log && m.avisos.log[k]) || await yaAvisado(k))) return; /* la app ya avisó este horario */
   /* 3.3.0: si la app está a la vista, avisa ella (no se duplica) */
   if (!forzar) { try { const cs = await self.clients.matchAll({ type: 'window' }); if (cs.some(c => c.visibilityState === 'visible')) return; } catch (_) { } }
-  /* 3.3.0: primero, una notificación por artículo */
+  /* 3.3.0: una notificación por artículo · 3.7.2: todas a la campana, al teléfono con el tope */
+  const lista = [], at = new Date(), iso = at.getFullYear() + '-' + pad(at.getMonth() + 1) + '-' + pad(at.getDate()) + 'T' + pad(at.getHours()) + ':' + pad(at.getMinutes()) + ':' + pad(at.getSeconds());
+  const destino = u => { try { const q = new URL(u, self.registration.scope).searchParams; return { v: q.get('v') || 'home', id: q.get('id') || undefined, tab: q.get('t') || undefined }; } catch (_) { return null; } };
   let nIt = 0;
-  if (!forzar) { const al = await alertasItems(s, m.alertSig), reg = [], at = new Date(); const iso = at.getFullYear() + '-' + pad(at.getMonth() + 1) + '-' + pad(at.getDate()) + 'T' + pad(at.getHours()) + ':' + pad(at.getMinutes()) + ':' + pad(at.getSeconds());
-    for (const x of al) { const u = x.url || './'; let g = null; try { const q = new URL(u, self.registration.scope).searchParams; g = { v: q.get('v') || 'home', id: q.get('id') || undefined }; } catch (_) { }
-      await self.registration.showNotification(limpio(x.tit), { body: limpio(x.txt), tag: 'gsa-it-' + x.id, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', data: { url: u, abrir: g && g.v, go: g } });
-      await marcar('it|' + x.id + '|' + x.sig); reg.push({ at: iso, itemId: x.id, sig: x.sig, tipo: x.tipo, motivo: x.motivo, tit: limpio(x.tit), txt: limpio(x.txt), prio: x.prio, go: g, k: x.id + '|' + x.sig }); nIt++; }
+  if (!forzar) { const al = await alertasItems(s, m.alertSig), reg = [];
+    for (const x of al) { const u = x.url || './', g = destino(u);
+      await marcar('it|' + x.id + '|' + x.sig); reg.push({ at: iso, itemId: x.id, sig: x.sig, tipo: x.tipo, motivo: x.motivo, tit: limpio(x.tit), txt: limpio(x.txt), prio: x.prio, go: g, k: x.id + '|' + x.sig }); nIt++;
+      lista.push({ tit: limpio(x.tit), txt: limpio(x.txt), tag: 'gsa-it-' + x.id, url: u, go: g, corto: limpio(x.nom || x.tit) }); }
     await anotar(reg); }
-  let title = '', body = '', url = './', go = null;
   const l = s.dia === hoy() && Array.isArray(s.avisos) ? s.avisos : [];
   if (l.length) {
-    const a = l[0], resto = l.length - 1;
-    title = 'GSA · ' + limpio(a.tit); body = limpio(a.txt) + (resto ? ` · y ${resto} ${resto === 1 ? 'aviso más' : 'avisos más'}` : ''); url = a.url || './';
-  } else if (nIt) { await marcar(k); return; } /* ya salieron las alertas por artículo */
-  else if (s.dia !== hoy() && !(await yaAvisado(hoy() + '|dia'))) {
+    const a = l[0], resto = l.length - 1, u = a.url || './';
+    if (!forzar) await anotar(l.filter(x => x.id).map(x => ({ at: iso, tipo: 'general', tit: limpio(x.tit), txt: limpio(x.txt), prio: x.prio, go: x.go || destino(x.url || './'), k: 'gen|' + x.id + '|' + hoy() })));
+    lista.push({ tit: 'GSA · ' + limpio(a.tit), txt: limpio(a.txt) + (resto ? ` · y ${resto} ${resto === 1 ? 'aviso más' : 'avisos más'}` : ''), tag: 'gsa-avisos', url: u, go: destino(u), corto: limpio(a.tit) });
+  } else if (!nIt && s.dia !== hoy() && !(await yaAvisado(hoy() + '|dia'))) {
     /* la app no se abrió hoy: un solo recordatorio en el día */
-    title = 'GSA · Avisos de hoy'; body = s.modo === 'admin' ? 'Abrí GSA para ver las metas, los pedidos y lo que requiere atención.' : 'Abrí GSA para ver qué ítems hay que contar hoy.';
-    url = './?v=' + (s.modo === 'admin' ? 'avisos' : 'metas') + '&m=' + (s.modo === 'admin' ? 'a' : 'u'); await marcar(hoy() + '|dia');
-  } else { await marcar(k); return; } /* nada para informar: no se molesta */
-  try { const q = new URL(url, self.registration.scope).searchParams; go = { v: q.get('v') || 'home', id: q.get('id') || undefined, tab: q.get('t') || undefined }; } catch (_) { }
-  await self.registration.showNotification(title, { body, tag: 'gsa-avisos', renotify: true, icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', data: { url, abrir: go && go.v, go } });
+    const u = './?v=' + (s.modo === 'admin' ? 'avisos' : 'metas') + '&m=' + (s.modo === 'admin' ? 'a' : 'u');
+    lista.push({ tit: 'GSA · Avisos de hoy', txt: s.modo === 'admin' ? 'Abrí GSA para ver las metas, los pedidos y lo que requiere atención.' : 'Abrí GSA para ver qué ítems hay que contar hoy.', tag: 'gsa-avisos', url: u, go: destino(u), corto: 'Avisos de hoy' });
+    await marcar(hoy() + '|dia');
+  }
   await marcar(k);
+  if (!lista.length) return; /* nada para informar: no se molesta */
+  /* el tope: la prueba pedida a mano sale siempre (una) y no cuenta */
+  const now = Date.now(), c = forzar ? 1 : await tomar(lista.length, now);
+  if (!c) return; /* en pausa: quedó todo en la campana */
+  let out = lista.slice(0, c);
+  if (lista.length > c) { const r = lista.slice(c - 1), nom = r.map(x => x.corto).filter(Boolean), n = r.length;
+    out = lista.slice(0, c - 1).concat([{ tit: `GSA · ${n} ${n === 1 ? 'aviso más' : 'avisos más'} en la campana`, txt: `${nom.slice(0, 2).join(' · ')}${nom.length > 2 ? ` y ${nom.length - 2} más` : ''}. Para no llenar el teléfono, hasta las ${hm(now + PAUSA)} quedan solo en la campana, completos.`, tag: 'gsa-resumen', url: './?v=avisos&t=hist', go: { v: 'avisos', tab: 'hist' } }]); }
+  for (const x of out) { try { await self.registration.showNotification(x.tit, { body: x.txt, tag: x.tag, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', data: { url: x.url, abrir: x.go && x.go.v, go: x.go } }); } catch (e) { console.warn(e); } }
 }
 self.addEventListener('periodicsync', e => { if (e.tag === 'gsa-avisos') e.waitUntil(revisar()); });
 self.addEventListener('message', e => { const d = e.data || {}; if (d === 'revisar' || d.revisar) e.waitUntil(revisar(!!d.forzar)); });
