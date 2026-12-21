@@ -1,5 +1,14 @@
 # GSA · Registro de cambios
 
+## 3.7.1 — 21/12/2026
+
+### Revisión del remito en tarjetas
+- Cada renglón del remito o la factura es una tarjeta con tres campos editables, en este orden: **el artículo en la app** (reconocido; sugerido con ✓ y ✕; o para elegir con el buscador), **cómo lo llama el proveedor** (descripción y código, se pueden corregir y lo corregido se aprende al confirmar) y **la cantidad a ingresar** (con − y +, o escribiéndola).
+- La equivalencia que falta se carga en la misma tarjeta («1 caja = …»). Si se cambia la cantidad, la tarjeta pregunta si llegó otra cantidad (queda como diferencia con el documento) o si cada caja trae otra cantidad (se aprende).
+- Arriba, un resumen de un vistazo: anillo con el porcentaje listo, cuántos renglones faltan revisar (tocándolo va al primero), cuántas unidades se ingresan y en cuántos artículos. El proveedor, el tipo, el número y la fecha quedan en una sola tarjeta.
+- Los renglones que no se registran (flete, envío o los que sacás con ✕) quedan juntos al final, con «Incluir».
+- Colores suaves por estado (listo, para revisar, a corregir), entrada escalonada de las tarjetas y un pulso al editar; sin animaciones si están desactivadas. En pantallas anchas los tres campos quedan en una fila.
+
 ## 3.7.0 — 20/12/2026
 
 ### Revisión de fórmulas: un solo modelo de riesgo
