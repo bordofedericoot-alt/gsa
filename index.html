@@ -1473,10 +1473,8 @@ html[data-easy="1"] .dc4artt b{font-size:1.12rem}html[data-easy="1"] .dc4num{fon
 .nbinv1>span .ic{width:2rem;height:2rem;color:var(--brand)}.nbinv1 b{display:block;font-size:1.05rem}.nbinv1 small{color:var(--mut)}
 .nb3 .nbbig1{margin-bottom:.55rem}
 
-.nav3.n6{grid-template-columns:1fr 1fr 70px 1fr 1fr 1fr;padding-left:.15rem;padding-right:.15rem}
-.nav3.n6 .ntx{font-size:.62rem;letter-spacing:-.01em}
-.nav3.n6 .nic{width:40px}
-.nvmain .tabs3{margin-bottom:.7rem}
+.nvfil{margin:.2rem 0 .3rem}
+.nvmain>.tabs3{margin-bottom:.7rem}
 .nvtop{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin:0 0 .5rem}
 .nvtop>div,.nvtop>button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.55rem .2rem;border-radius:16px;background:var(--surf);border:1px solid var(--line);color:var(--ink);font:inherit}
 .nvtop b{font-size:1.15rem;line-height:1.1}
@@ -9811,11 +9809,11 @@ function nav() {
   const bg = (c, cls) => c ? `<span class="bdg ${cls || ''}">${c > 99 ? '99+' : c}</span>` : '';
   const tb = (x, ic, t, b) => `<button data-act="tab" data-v="${x}" class="${on(x)}" aria-label="${t}"><span class="nic">${ic}${b || ''}</span><span class="ntx">${t}</span></button>`;
   const fab = `<button class="fab${Assist.mode ? ' asson' : ''}" data-act="qr-scan" aria-label="Escanear código QR"><span class="fabring"></span>${ICON.scan}<span class="ntx">Escanear</span></button>`;
-  const left = adm ? tb('home', ICON.chart, 'Panel', bg(Avisos.urgentes(), 'w')) + tb('almacen', ICON.store, 'Almacén')
+  const left = adm ? tb('home', ICON.chart, 'Panel', bg(Avisos.urgentes(), 'w')) + tb('almacen', ICON.store, 'Almacén', bg(Novedades.nuevos()))
     : tb('home', ICON.home, 'Hoy') + tb('almacen', ICON.store, 'Almacén');
-  const right = adm ? tb('novedades', Novedades.IC, 'Novedades', bg(Novedades.nuevos())) + tb('pedidos', ICON.cart, 'Pedidos', bg(Pedidos.count())) + tb('options', ICON.more, 'Más')
+  const right = adm ? tb('pedidos', ICON.cart, 'Pedidos', bg(Pedidos.count())) + tb('options', ICON.more, 'Más')
     : tb('metas', ICON.target, 'Metas', bg(Metas.pendientes(), 'w')) + tb('options', ICON.gear, 'Opciones');
-  return `<nav class="nav nav3${adm ? ' n6' : ''}">${left}${fab}${right}</nav>`;
+  return `<nav class="nav nav3">${left}${fab}${right}</nav>`;
 }
 
 /* ---------- Componentes ---------- */
@@ -10024,9 +10022,9 @@ function itemsBlock(list, ctx) {
   return `<p class="cnt3">${l.length} ${U.plural(l.length, 'ítem', 'ítems')}</p><div class="ilist i3">${l.map((it, i) => itemCard(it, today, i)).join('')}</div>`;
 }
 function viewAlmacen() {
-  const tab = UI.view === 'items' || UI.almTab === 'todos' ? 'todos' : 'grupos', adm = Modo.admin(), { all, byG } = Stats.compute();
-  const tabs = C3.tabs('alm-tab', [['grupos', 'Grupos', S.grupos.length], ['todos', 'Todos los ítems', S.items.filter(i => Repo.group(i.grupoId)).length]], tab);
-  const body = tab === 'grupos'
+  const adm = Modo.admin(), tab = UI.view === 'items' || UI.almTab === 'todos' ? 'todos' : UI.almTab === 'novedades' && adm ? 'novedades' : 'grupos', { all, byG } = Stats.compute();
+  const tabs = C3.tabs('alm-tab', [['grupos', 'Grupos', S.grupos.length], ['todos', adm ? 'Ítems' : 'Todos los ítems', S.items.filter(i => Repo.group(i.grupoId)).length]].concat(adm ? [['novedades', 'Novedades', Novedades.nuevos()]] : []), tab);
+  const body = tab === 'novedades' ? Novedades.cuerpo() : tab === 'grupos'
     ? (S.grupos.length ? `<div class="glist g3l">${S.grupos.map(g => groupCard(g, byG.get(g.id))).join('')}</div>${adm ? `<button class="btn outline block" data-act="new-group">${ICON.plus} Crear grupo</button>` : ''}<p class="hint3">Tocá un grupo para ver sus ítems${adm ? ' · mantenelo presionado para editarlo, configurarlo o imprimir sus etiquetas' : ''}.</p>`
       : C3.empty(ICON.box, 'Todavía no hay grupos', adm ? 'Creá el primer grupo para cargar ítems, o importá una copia de seguridad desde Más → Excel.' : 'El administrador todavía no cargó el inventario.', adm ? `<button class="btn primary" data-act="new-group">${ICON.plus} Crear grupo</button>` : ''))
     : filtrosHtml(true) + itemsBlock(S.items.filter(i => Repo.group(i.grupoId)), 'all');
@@ -12773,7 +12771,7 @@ Object.assign(A, {
   'guia-metas'() { Lock.free(); Guia.metas(); },
   'meta-ronda'() { Lock.free(); Guia.metas(); },
   'retiro-start'() { Lock.free(); UI.scanModo = 'retiro'; QRScan.open(true); },
-  'alm-tab'(el) { UI.almTab = el.dataset.v === 'todos' ? 'todos' : 'grupos'; if (UI.view === 'items') UI.view = 'almacen'; Sfx.tap(); render(); },
+  'alm-tab'(el) { UI.almTab = el.dataset.v === 'todos' ? 'todos' : el.dataset.v === 'novedades' ? 'novedades' : 'grupos'; if (UI.view === 'items') UI.view = 'almacen'; Sfx.tap(); render(); },
   async vista(el) { await Prefs.set({ vista: el.dataset.v === 'lista' ? 'lista' : 'cards' }); Sfx.tap(); render(); },
   fest(el) { (UI.f || (UI.f = {})).est = el.dataset.v; Sfx.tap(); render(); },
   'sel-one'(el) { const s = UI.sel || (UI.sel = new Set()); if (el.checked) s.add(el.dataset.id); else s.delete(el.dataset.id); const tr = el.closest('tr'); if (tr) tr.classList.toggle('sel', el.checked); refreshBulkBar(); },
@@ -13714,10 +13712,10 @@ const Easy = {
   bg() { return '<div class="ezbg" aria-hidden="true"><i></i><i></i><i></i></div>'; },
   hd(t, o = {}) { return `<header class="hd hd3 ezhd">${o.back ? `<button class="ib hb back" data-act="back" aria-label="Volver">${ICON.back}</button>` : `<span class="hdlogo3">${GSA_SVG}</span>`}<div class="hdtx"><h1>${t}</h1></div><div class="hdacts">${o.right || ''}<button class="ib hb" data-act="go" data-v="avisos" aria-label="Avisos">${ICON.bell}${Avisos.badge() ? `<span class="hbdg">${Avisos.badge() > 9 ? '9+' : Avisos.badge()}</span>` : ''}</button></div></header>`; },
   nav() {
-    const adm = Modo.admin(), v = UI.view, on = x => (v === x || (x === 'almacen' && ['group', 'items', 'almacen'].includes(v))) ? 'on' : '';
+    const adm = Modo.admin(), v = UI.view, on = x => (v === x || (x === 'almacen' && ['group', 'items', 'almacen', 'novedades'].includes(v))) ? 'on' : '';
     const tb = (x, ic, t, b) => `<button data-act="tab" data-v="${x}" class="${on(x)}" aria-label="${t}"><span class="nic">${ic}${b ? `<span class="bdg">${b > 99 ? '99+' : b}</span>` : ''}</span><span class="ntx">${t}</span></button>`;
     const fab = `<button class="fab ezfab" data-act="qr-scan" aria-label="Escanear código QR"><span class="fabring"></span>${ICON.scan}<span class="ntx">Escanear</span></button>`;
-    return adm ? `<nav class="nav nav3 eznav n6">${tb('home', ICON.home, 'Inicio')}${tb('pedidos', ICON.cart, 'Pedidos', Pedidos.count())}${fab}${tb('almacen', ICON.store, 'Almacén')}${tb('novedades', Novedades.IC, 'Novedades', Novedades.nuevos())}${tb('options', ICON.more, 'Más')}</nav>`
+    return adm ? `<nav class="nav nav3 eznav">${tb('home', ICON.home, 'Inicio')}${tb('pedidos', ICON.cart, 'Pedidos', Pedidos.count())}${fab}${tb('almacen', ICON.store, 'Almacén', Novedades.nuevos())}${tb('options', ICON.more, 'Más')}</nav>`
       : `<nav class="nav nav3 eznav u">${tb('home', ICON.home, 'Inicio')}${fab}${tb('options', ICON.gear, 'Opciones')}</nav>`;
   },
   tile(o) { return `<button class="ezt ${o.cls || ''}" style="--i:${o.i || 0};--t1:${o.c1};--t2:${o.c2}" data-act="${o.act}"${o.v != null ? ` data-v="${ESC(o.v)}"` : ''}${o.id ? ` data-id="${ESC(o.id)}"` : ''}><span class="ezti">${o.ic}</span><b>${o.t}</b>${o.d ? `<small>${o.d}</small>` : ''}${o.n ? `<span class="eztn">${o.n > 99 ? '99+' : o.n}</span>` : ''}</button>`; },
@@ -16648,7 +16646,8 @@ const Novedades = {
     if (r.k === 'sal' && r.despues != null && r.despues < 0) a.push('Sacaron más de lo que había según los registros');
     return a;
   },
-  nuevos() { if (UI.view !== 'novedades') Novedades._en = false; if (!Modo.admin()) return 0; try { const v = Novedades.visto; if (!v) return 0; return Novedades.todos().filter(r => r.at > v).length; } catch (_) { return 0; } },
+  abierta() { return UI.view === 'novedades' || (UI.view === 'almacen' && UI.almTab === 'novedades' && Modo.admin()); },
+  nuevos() { if (!Novedades.abierta()) Novedades._en = false; if (!Modo.admin()) return 0; try { const v = Novedades.visto; if (!v) return 0; return Novedades.todos().filter(r => r.at > v).length; } catch (_) { return 0; } },
   dia(k) {
     const hoy = U.dateKey(), ay = U.addDays(hoy, -1), d = new Date(k + 'T12:00:00');
     const dn = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][d.getDay()], mn = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d.getMonth()];
@@ -16679,13 +16678,13 @@ const Novedades = {
       ${r.rev.length || r.ed || nuevo ? `<div class="nvf">${r.rev.map(t => `<span class="chip warn">⚠ ${ESC(t)}</span>`).join('')}${r.ed ? '<span class="chip info">✎ Corregido</span>' : ''}${nuevo ? '<span class="chip ok">Nuevo</span>' : ''}</div>` : ''}
     </article>`;
   },
-  view() {
+  cuerpo() {
     if (!Novedades._en) { Novedades.antes = Novedades.visto; Novedades._en = true; }
     const N = Novedades, dias = Math.min(90, UI.novDias || 7), desde = U.addDays(U.dateKey(), -(dias - 1)), tab = UI.novTab || 'todo', solo = !!UI.novRev;
     const all = N.todos().filter(r => r.at.slice(0, 10) >= desde);
     const cnt = k => all.filter(r => r.k === k).length, nRev = all.filter(r => r.rev.length).length;
     const l = all.filter(r => (tab === 'todo' || r.k === tab) && (!solo || r.rev.length));
-    const tabs = C3.tabs('nov-tab', [['todo', 'Todo'], ['ctl', 'Conteos'], ['ing', 'Ingresos'], ['sal', 'Retiros']], tab);
+    const fil = `<div class="ppfil fil3 nvfil">${[['todo', 'Todo'], ['ctl', 'Conteos'], ['ing', 'Ingresos'], ['sal', 'Retiros']].map(([v, t]) => `<button data-act="nov-tab" data-v="${v}" class="${tab === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
     const porDia = new Map(); l.forEach(r => { const k = r.at.slice(0, 10); if (!porDia.has(k)) porDia.set(k, []); porDia.get(k).push(r); });
     const grupos = Array.from(porDia.entries()).map(([k, rs]) => {
       const c = { ctl: 0, ing: 0, sal: 0 }; rs.forEach(r => c[r.k]++); const rv = rs.filter(r => r.rev.length).length;
@@ -16696,16 +16695,22 @@ const Novedades = {
       <p class="hint3 left">${dias === 1 ? 'Hoy' : `Últimos ${dias} días`}. «Según registros» es el último conteo más lo que ingresó menos lo que se retiró. Tocá un registro para ver el ítem; mantenelo presionado para <b>corregirlo o eliminarlo</b>.</p>`;
     const vacio = C3.empty(N.IC, solo ? 'Nada para revisar' : 'Sin novedades', solo ? 'En estos días no hay registros con diferencias para revisar.' : 'Todavía no hay conteos, ingresos ni retiros en estos días.');
     const mas = dias < 90 ? `<button class="btn outline block" data-act="nov-mas">Ver ${Math.min(7, 90 - dias)} días más</button>` : '';
-    setTimeout(() => { if (UI.view === 'novedades') N.marcarVisto(); }, 0);
-    const body = `${tabs}${top}${grupos || vacio}${mas}`;
-    if (typeof Easy !== 'undefined' && Easy.on()) return Easy.wrap(Easy.hd('Novedades'), body, { cls: 'nvmain' });
-    return `${header({ title: 'Novedades', search: false })}<main class="main nvmain">${body}</main>${nav()}`;
-  }
+    setTimeout(() => { if (Novedades.abierta()) N.marcarVisto(); }, 0);
+    return `<div class="nvmain">${top}${fil}${grupos || vacio}${mas}</div>`;
+  },
+  /* pantalla propia: solo en el modo simple (el clásico la muestra como pestaña de Almacén) */
+  view() {
+    if (typeof Easy !== 'undefined' && Easy.on()) return Easy.wrap(Easy.hd('Almacén'), Novedades.ezTabs('novedades') + Novedades.cuerpo(), { cls: 'nvmain' });
+    UI.view = 'almacen'; UI.almTab = 'novedades'; return viewAlmacen();
+  },
+  ezTabs(cur) { return Modo.admin() ? C3.tabs('ez-alm', [['grupos', 'Grupos', S.grupos.length], ['novedades', 'Novedades', Novedades.nuevos()]], cur) : ''; }
 };
 (function () {
   const ld = Metas.load; Metas.load = async function () { await ld.apply(this, arguments); await Novedades.load(); };
   A['nov-tab'] = el => { UI.novTab = el.dataset.v; render(); };
   A['nov-rev'] = () => { UI.novRev = !UI.novRev; render(); };
+  A['ez-alm'] = el => { UI.view = el.dataset.v === 'novedades' ? 'novedades' : 'almacen'; UI.gid = UI.iid = null; Sfx.tap(); render(); };
+  const ea = Easy.almacen; Easy.almacen = function () { const h = ea.apply(this, arguments); if (!Modo.admin()) return h; const i = h.indexOf('<main class="main ezm'); if (i < 0) return h; const j = h.indexOf('</div>', h.indexOf('class="ezbg"', i)) + 6; return h.slice(0, j) + Novedades.ezTabs('grupos') + h.slice(j); };
   A['nov-mas'] = () => { UI.novDias = Math.min(90, (UI.novDias || 7) + 7); render(); };
   /* tocar un registro: ver el ítem (el «mantener presionado» abre corregir / eliminar) */
   const oi = A['open-item'];

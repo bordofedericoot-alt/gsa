@@ -2,6 +2,9 @@
 
 ## 3.8.4 — 23/12/2026
 
+### Novedades, dentro de Almacén
+- «Novedades» pasa a ser la tercera pestaña de **Almacén** (Grupos · Ítems · Novedades) en el modo administrador. La barra de abajo vuelve a tener 2 botones de cada lado con el escáner al centro. El botón Almacén y la pestaña muestran cuántos registros nuevos hay. Los filtros de Novedades pasan a ser botones (Todo, Conteos, Ingresos, Retiros).
+
 ### Ordenar el almacén a gusto
 - **«Ordenar por»** en Todos los ítems, en cada grupo, en la vista de lista y en el modo simple: como se cargaron, nombre (A → Z / Z → A, con números en orden: «Correa 2» antes que «Correa 10»), criticidad (índice ⚑, más crítico primero), cantidad (menos o más stock primero), lo que antes se agota, ubicación (recorrido), último conteo (más antiguo primero) y código.
 - Cada teléfono recuerda su criterio. Los desactivados quedan al final. En modo usuario, al ordenar por cantidad cada tarjeta muestra el stock.
