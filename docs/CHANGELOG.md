@@ -1,5 +1,40 @@
 # GSA · Registro de cambios
 
+## 3.8.2 — 23/12/2026
+
+### Metas por ingreso: verificar la cantidad total después de un pedido
+- **2 días después de la fecha estimada de llegada** de un pedido, haya ingresado o no, el artículo entra a las metas de conteo para verificar la cantidad total.
+- **Si llegó después de la fecha estimada,** también entra al día siguiente del ingreso.
+- La fecha estimada es la misma que muestra «Llegaría ~» al hacer el pedido (día del pedido + plazo de entrega). Queda guardada en el teléfono para que no se mueva cuando el plazo se recalcula con la llegada.
+- Si no se cuenta ese día (por ejemplo, cae en fin de semana), sigue en las metas de los días siguientes, hasta 14 días. Si ya se contó después de la fecha estimada y del ingreso, no se vuelve a pedir.
+- Ocupan lugar en las metas del día y van primero, como lo programado en el calendario de conteos; nunca se quitan al bajar la cantidad de metas. En la tarjeta se ven con «📦 Ingreso» y el motivo, también para los usuarios.
+
+## 3.8.1 — 22/12/2026
+
+### Nube más fácil: sumarse con un QR, crear en una pantalla, Excel a la nube
+- **Invitar = un QR.** «Invitar a alguien»: se elige con un toque qué va a hacer la persona (operador, supervisor o administrador), para cuántas personas y cuánto vale. Aparece un QR, el código y «Mandar el link» (WhatsApp, mail…).
+- **Sumarse sin tipear.** La otra persona escanea el QR con la cámara de su teléfono o abre el link: GSA se abre con «Te invitaron a un espacio», «Continuar con Google» y una sola tarjeta «Sumarte a…» con quién invitó y el rol. Si su teléfono estaba vacío, entra directo; si tenía artículos, una sola pregunta (usar lo del espacio —recomendado, queda «Deshacer»— o sumar lo suyo). El QR también lo reconoce el lector de etiquetas de GSA, y el código se puede pegar o tipear (con o sin guiones, en minúsculas).
+- **La configuración viaja en la invitación.** Si la conexión a Firebase se pegó solo en el teléfono del administrador, el link la lleva: los teléfonos nuevos no necesitan que nadie les cargue nada. Un link de otro proyecto nunca cambia la conexión de un teléfono vinculado.
+- **Crear en una sola pantalla:** nombre (ya puesto) y con qué inventario empieza (el del teléfono, una copia en Excel o vacío). Un toque; el avance se ve paso a paso (creando, subiendo n de N, verificando) y al final propone invitar.
+- **Excel a la nube:** crear el espacio desde una copia en Excel (se carga, se sube y se verifica), o «Cargar un Excel al espacio» en uno existente con un resumen (artículos nuevos, con datos más nuevos, movimientos) y «Sumar al espacio» o, para administradores, «Reemplazar todo el espacio».
+- Lista de invitaciones con «Nueva invitación» y «Ver QR».
+
+## 3.8.0 — 22/12/2026
+
+### Nube con Firebase: cuentas Google, espacios, invitaciones, roles y sincronización
+- **La misma GSA, con trabajo en la nube.** Todo sigue en el teléfono (IndexedDB) y funciona sin Internet; la nube es la copia compartida entre teléfonos y usuarios. Sin la configuración de Firebase, la app funciona igual que la 3.7.2.
+- **Arranque:** la pantalla de carga dura 5 s más y muestra sus pasos (Inicializando GSA, Recuperando información local, Verificando cuenta, Comprobando conexión, Preparando espacio de trabajo). La primera vez, bienvenida con «Continuar con Google» o «Usar GSA solo en este teléfono» (sin Internet, solo local). La sesión de Google queda guardada y se recupera sola.
+- **«¿Cómo querés trabajar hoy?»:** si el teléfono ya estaba vinculado, muestra cuenta, espacio y rol y deja elegir nube o local (trabajar localmente no abandona el espacio). Opción «Recordar y no preguntar al abrir».
+- **Espacios:** crear uno propio (sube el inventario, lo verifica registro por registro y recién ahí activa la sincronización; si falla, lo local queda intacto y se reintenta sin repetir) o sumarse con un código de invitación (GSA-XXXX-XXXX-XXXX, 60 bits al azar). Al sumarse muestra las diferencias con lo local y deja elegir: usar el espacio, combinar, bajar antes una copia en Excel o cancelar.
+- **Roles:** administrador, supervisor y operador, verificados en el servidor con las reglas de Firestore (`firestore.rules`): pertenencia, rol, teléfono activo, invitación vigente/no revocada/con usos (el uso se descuenta en la misma escritura). Nadie puede darse permisos. Son independientes de las contraseñas de administrador de GSA.
+- **Administración del espacio:** invitaciones (generar, copiar, compartir, revocar, vencimiento, usos), usuarios (rol, último acceso, revocar), teléfonos (revocar, volver a habilitar), permisos de los operadores y auditoría.
+- **Motor de sincronización:** cada cambio deja una operación en la cola local (almacén `syncops`, en la misma transacción); se sube con una transacción que combina el registro de la nube con el del teléfono usando las reglas de GSA (marca por dato con reloj híbrido, desempate determinista, uniones, lápidas). Operaciones idempotentes con registro de auditoría. Escucha solo lo nuevo; descarga por páginas; reintentos con espera progresiva y azar; conciliación por huellas como red de seguridad. Épocas para los reemplazos completos (solo administradores, con conexión y confirmación; la versión anterior queda guardada).
+- **Indicador de estado** en el encabezado y **Opciones → Nube y sincronización**.
+- **Excel:** hojas NUBE y NUBE_OPERACIONES; importa todas las versiones anteriores; combinar una copia vieja no pisa lo nuevo ni revive lo borrado.
+- **Microsoft 365:** al pasar a la nube de GSA queda en pausa en ese teléfono (nunca dos motores a la vez) y se puede volver.
+- Base local versión 2 (almacén de operaciones pendientes). El SDK oficial de Firebase (13.5.1, Apache 2.0) va dentro del HTML y se activa solo con la nube configurada.
+- Guía completa: `docs/GSA_3.8.0_Nube_Firebase.docx`. Reglas y pruebas de reglas: paquete `GSA_3.8.0_Firebase.zip`.
+
 ## 3.7.2 — 21/12/2026
 
 ### Notificaciones sin saturar el teléfono

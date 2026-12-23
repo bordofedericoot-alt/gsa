@@ -1,4 +1,4 @@
-/* GSA · Gestión de Stock Asistida — service worker (v3.7.2)
+/* GSA · Gestión de Stock Asistida — service worker (v3.8.2)
    - Funciona sin Internet: guarda la app en caché y la sirve aunque no haya red.
    - Avisos en la barra del teléfono con la app cerrada (sincronización periódica de Chrome, app instalada):
      de lunes a sábado, en los horarios de la app (7:00, 8:30, 10:00, 11:30 y 13:00, hasta las 14), solo si hay algo para
@@ -7,7 +7,7 @@
    - 3.3.0: una notificación POR ARTÍCULO («ALERTA: Contar cantidad — artículo — motivo», etiqueta propia por artículo), sin repetir
      mientras el problema siga igual (firma en meta → alertSig y en la caché gsa-avisos). Lo que se avisa con la app cerrada se anota en
      meta → notifSW para que la app lo sume a su historial de notificaciones. */
-const VER = 'gsa-3.7.2', CACHE = VER;
+const VER = 'gsa-3.8.2', CACHE = VER;
 /* 3.4.0: el lector de documentos (carpeta ocr/, ~12 MB) va en su propia caché: se descarga la primera vez que se usa y no se vuelve a bajar con cada actualización de la app */
 const OCR_CACHE = 'gsa-ocr-5.1.1';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/badge-96.png', './icons/apple-touch-icon.png'];
