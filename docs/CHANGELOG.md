@@ -1,5 +1,28 @@
 # GSA · Registro de cambios
 
+## 3.8.4 — 23/12/2026
+
+### Ordenar el almacén a gusto
+- **«Ordenar por»** en Todos los ítems, en cada grupo, en la vista de lista y en el modo simple: como se cargaron, nombre (A → Z / Z → A, con números en orden: «Correa 2» antes que «Correa 10»), criticidad (índice ⚑, más crítico primero), cantidad (menos o más stock primero), lo que antes se agota, ubicación (recorrido), último conteo (más antiguo primero) y código.
+- Cada teléfono recuerda su criterio. Los desactivados quedan al final. En modo usuario, al ordenar por cantidad cada tarjeta muestra el stock.
+
+### Varios proveedores por artículo, cada uno con su código
+- En la ficha del artículo, **«🚚 Proveedores»**: todos los proveedores que lo pueden traer, con **su código** y **cómo lo llama** cada uno en sus remitos. El **principal** es el que se usa en los pedidos. También desde mantener presionado el artículo → «Proveedores y sus códigos».
+- **Al leer un remito**, el renglón se reconoce por el código o el nombre de ese proveedor desde el primer remito («reconocido por el código del proveedor»). Lo confirmado en remitos anteriores sigue teniendo prioridad. El mismo código con otro proveedor no se toma solo: queda como sugerencia para confirmar. No se puede cargar el mismo código de un proveedor en dos artículos.
+- La ficha junta lo cargado y lo aprendido de los remitos confirmados (códigos, nombres, unidades y cantidad de remitos de cada proveedor).
+- El filtro por proveedor y la búsqueda del almacén encuentran el artículo por cualquiera de sus proveedores y sus códigos.
+- Se guarda en el Excel (columna «Proveedores (JSON)» de la hoja de ítems), en la nube y al combinar teléfonos.
+
+## 3.8.3 — 23/12/2026
+
+### Novedades: supervisar lo que registran los usuarios
+- **Nueva pestaña «Novedades»** en el modo administrador (también en el modo simple): todos los conteos, ingresos y retiros agrupados por día, con un resumen de cada día.
+- Cada registro muestra el **stock según los registros antes → después** (en los conteos: «Según registros» → «Contó» y la diferencia), la cantidad cargada, la hora y **quién lo registró**. Los conteos muestran además el conteo anterior, lo que entró y salió desde entonces y el P.P.; los ingresos, el pedido, si quedó completo, de dónde vino y el lote; los retiros, para qué.
+- **Para revisar:** se destacan los conteos que subieron sin ingreso registrado, los que bajaron mucho más de lo que se consume, los contados en 0 y los retiros de más de lo que había. Filtros: Todo, Conteos, Ingresos, Retiros y «para revisar».
+- **Mantener presionado** un registro abre «Corregir» y «Eliminar» (el mismo menú del historial del ítem, queda marcado como corregido). Tocarlo abre el ítem.
+- La pestaña marca cuántos registros nuevos hay desde la última vez que la miraste.
+- Desde esta versión cada conteo, ingreso y retiro guarda **quién lo registró** (la cuenta de Google en la nube, la cuenta de administrador o «Usuario»). Se guarda en el Excel (columna «Registrado por» en historial, ingresos y retiros). Los registros anteriores no tienen ese dato.
+
 ## 3.8.2 — 23/12/2026
 
 ### Metas por ingreso: verificar la cantidad total después de un pedido
