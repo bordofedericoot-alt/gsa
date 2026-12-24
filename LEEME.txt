@@ -1,0 +1,6 @@
+Carpeta del lector de remitos y facturas de GSA (OCR). Subila a GitHub tal como está, junto a index.html.
+- tesseract.min.js, worker.min.js: Tesseract.js 5.1.1 (Apache-2.0)
+- core/: motor Tesseract compilado a WebAssembly (tesseract.js-core 5.1.1, Apache-2.0)
+- lang/spa.traineddata.gz: modelo de español (tessdata_best_int, Apache-2.0)
+- pdf.min.js, pdf.worker.min.js: pdf.js 3.11.174, versión «legacy» para Android más viejos (Apache-2.0)
+La app los descarga recién la primera vez que se lee un documento y quedan guardados para usar sin conexión.

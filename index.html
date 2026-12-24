@@ -1525,10 +1525,55 @@ html[data-easy="1"] .dc4artt b{font-size:1.12rem}html[data-easy="1"] .dc4num{fon
 .pvf2{display:grid;grid-template-columns:1fr 1.4fr;gap:.5rem}
 @media (max-width:380px){.pvf2{grid-template-columns:1fr}}
 
+/* 3.8.5 · inicio: olas suaves que se mecen detrás del ícono */
+#splash{overflow:hidden}
+.spl-in{position:relative;z-index:2}
+.spl-olas{position:absolute;inset:0;z-index:0;pointer-events:none}
+.spl-olas svg{position:absolute;left:-30%;width:160%;height:46%;bottom:-8%}
+.spl-olas .o1{opacity:.16;animation:splMece 9s ease-in-out infinite alternate}
+.spl-olas .o2{opacity:.10;bottom:-2%;height:52%;animation:splMece2 13s ease-in-out infinite alternate}
+.spl-olas .o3{opacity:.07;top:-14%;bottom:auto;height:38%;transform:rotate(180deg);animation:splMece3 15s ease-in-out infinite alternate}
+.spl-glow{position:absolute;left:50%;top:40%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(47,184,163,.22) 0,rgba(47,184,163,.08) 45%,rgba(47,184,163,0) 70%);animation:splRespira 5.5s ease-in-out infinite;z-index:1;pointer-events:none}
+@keyframes splMece{0%{transform:translateX(-5%) translateY(0) rotate(-1.6deg)}100%{transform:translateX(5%) translateY(-2%) rotate(1.6deg)}}
+@keyframes splMece2{0%{transform:translateX(6%) translateY(-1%) rotate(1.2deg)}100%{transform:translateX(-6%) translateY(1%) rotate(-1.2deg)}}
+@keyframes splMece3{0%{transform:rotate(180deg) translateX(-4%)}100%{transform:rotate(181.5deg) translateX(4%)}}
+@keyframes splRespira{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+@media (prefers-reduced-motion:reduce){.spl-olas svg,.spl-glow{animation:none!important}}
+/* Actualizar */
+.hbref.gira .ic{animation:hbGira .8s linear infinite}
+@keyframes hbGira{to{transform:rotate(360deg)}}
+/* respaldos */
+.bk3{display:flex;align-items:center;gap:.5rem;padding:.55rem .1rem;border-bottom:1px solid var(--line)}
+.bk3>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.bk3 small{color:var(--mut);font-size:.75rem}
+.btn.sm{padding:.4rem .7rem;font-size:.8rem;min-height:0}
+
+/* 3.8.6 · inicio: olas difuminadas, un poco más oscuras y con un movimiento leve y continuo */
+.spl-olas svg{filter:blur(7px);will-change:transform}
+.spl-olas path{fill:#1E9486}
+.spl-olas .o1{opacity:.18;animation:splOla1 17s ease-in-out infinite}
+.spl-olas .o2{opacity:.12;animation:splOla2 23s ease-in-out infinite}
+.spl-olas .o3{opacity:.08;filter:blur(9px);animation:splOla3 27s ease-in-out infinite}
+@keyframes splOla1{0%,100%{transform:translate3d(-2.5%,0,0) rotate(-.6deg)}33%{transform:translate3d(1%,-1.2%,0) rotate(.3deg)}66%{transform:translate3d(2.5%,.6%,0) rotate(.6deg)}}
+@keyframes splOla2{0%,100%{transform:translate3d(2.5%,.4%,0) rotate(.5deg)}40%{transform:translate3d(-1%,-1%,0) rotate(-.2deg)}75%{transform:translate3d(-2.5%,.8%,0) rotate(-.5deg)}}
+@keyframes splOla3{0%,100%{transform:rotate(180deg) translate3d(-2%,0,0)}50%{transform:rotate(180.6deg) translate3d(2%,1%,0)}}
+@media (prefers-reduced-motion:reduce){.spl-olas svg{animation:none!important}}
+/* 3.8.6 · tiempos de entrega del proveedor */
+.pi3w{margin:.6rem 0 .2rem}
+.pi3g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:.5rem;margin:.5rem 0}
+.pi3{border:1px solid var(--line);border-radius:12px;padding:.55rem .65rem;display:flex;flex-direction:column;gap:.1rem;background:var(--card,transparent);border-left-width:4px}
+.pi3 small{font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.pi3 b{font-size:1.15rem}
+.pi3 span{font-size:.74rem;color:var(--mut);line-height:1.25}
+.pi3.ok{border-left-color:var(--ok,#2a9d6f)}.pi3.warn{border-left-color:var(--warn,#d99a1e)}.pi3.bad{border-left-color:var(--bad,#d0463b)}.pi3.neutral{border-left-color:var(--line)}
+.pz3r{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.btnrow.left{justify-content:flex-start}
+
 </style>
 </head>
 <body>
 <div id="splash" role="img" aria-label="GSA · Gestión de Stock Asistida">
+  <div class="spl-olas" aria-hidden="true"><svg class="o1" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 120 C150 60 300 180 450 120 S750 60 900 120 S1100 180 1200 120 V300 H0Z" fill="#2FB8A3"/></svg><svg class="o2" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 150 C200 90 350 210 600 150 S1000 90 1200 150 V300 H0Z" fill="#9FE3D6"/></svg><svg class="o3" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 130 C180 80 380 190 600 130 S980 70 1200 130 V300 H0Z" fill="#2FB8A3"/></svg></div><div class="spl-glow" aria-hidden="true"></div>
   <div class="spl-in"><svg class="spl-ic" viewBox="0 0 512 512" aria-hidden="true"><rect class="spl-bg" width="512" height="512" rx="112" fill="#FFFFFF"/>
 <g class="spl-box"><g class="spl-lid"><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/></g>
 <rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/>
@@ -1536,7 +1581,7 @@ html[data-easy="1"] .dc4artt b{font-size:1.12rem}html[data-easy="1"] .dc4num{fon
 <text class="spl-tx" x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></g></svg>
     <div class="spl-name">GSA</div>
     <div class="spl-sub">Gestión de Stock Asistida</div>
-    <div class="spl-ver">Almacén · versión 3.8.4</div>
+    <div class="spl-ver">Almacén · versión 3.8.6</div>
     <div class="spl-bar"><i></i></div>
     <div class="spl-msg" id="splmsg" aria-live="polite">Inicializando GSA</div>
   </div>
@@ -1635,7 +1680,7 @@ Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/L
 /* =====================================================================
    CONTROL DE STOCK — módulo núcleo
    ===================================================================== */
-const APP_VERSION = '3.8.4'; /* 3.8.4: ordenar el almacén y varios proveedores por artículo · 3.8.3: pestaña Novedades del administrador · 3.8.2: metas por ingreso (2 días después de la fecha estimada y el día siguiente a un ingreso atrasado) · 3.8.1: nube más fácil (invitación con QR y link, crear en una pantalla, Excel a la nube) · 3.8.0: nube con Firebase (cuenta Google, espacios, invitaciones, roles, sincronización por registro con operaciones pendientes) · 3.7.2: tope de notificaciones en el teléfono (como mucho 3 seguidas y 1 h de pausa; la campana guarda todas) · 3.7.1: revisión del remito en tarjetas (artículo en la app, cómo lo llama el proveedor, cantidad a ingresar; todo editable en la tarjeta) · 3.7.0: revisión de fórmulas: un solo modelo de riesgo (binomial negativa y retiros de tamaño aleatorio, plazo log-normal, pedido demorado según la probabilidad de llegar, stock estimado con la parte registrada, P.P. de hoy con los días sin contar, objetivo = P.P. + ciclo sin reserva, detector único de golpes, consumo esporádico) · 3.6.0: modo Easy 3.0, opciones agrupadas con buscador, gráficos 3D y movimiento, indicador de remito conocido por artículo, confiabilidad de entregas y ficha del proveedor, lectura de remitos más fuerte y aprendizaje de las correcciones · 3.5.0: diseño para pantallas grandes, ayuda con recorridos guiados, asistente y panel completo · 3.4.0: lectura de remitos y facturas (OCR), aprendizaje de proveedores, artículos y unidades, recepción precargada, cantidades decimales · 3.3.1: el Excel guarda también las cuentas de administrador (huellas), todas las preferencias y el historial del dólar · 3.3.0: lotes y vencimientos, una alerta por artículo, centro de notificaciones y calendario de conteos · 3.2.0: analítica (predicción, anomalías, confiabilidad, fecha de quiebre, estacionalidad), presupuesto y gastos por grupo con gráficos circulares, panel ejecutivo, objetivos, simulador de abastecimiento, «Podrías adelantar compras». 3.1.0: varios administradores (contraseña con PBKDF2), cobertura propia por ítem, «No pedir» que vuelve solo, compras anticipadas, stock negativo sin recortes, alta rotación, auditoría matemática. 3.0.2: ícono de los grupos con todos los emojis (más de 1.900, en categorías, con buscador en español; muestra solo los que el teléfono puede dibujar). 3.0.1: interfaz nueva con modo usuario y modo administrador (pantalla de inicio que pregunta quién usa la app, cambio de modo en Opciones); navegación por secciones con botón central de escaneo; lector QR con la cámara en vivo (la foto queda como respaldo); ítems en tarjetas o en lista tipo tabla con edición de varios ítems a la vez; confirmaciones que muestran el impacto de cada opción; asistentes guiados (conteo, recepción, retiro, pedidos, presupuesto, parametrización); precios en dólares con equivalente en pesos (valor del dólar en Opciones) e informes en las dos monedas; prioridad 1-2-3 (imprescindible, importante, secundario); plazos de entrega por proveedor y por artículo (mediana, mínimo y máximo de cada ocasión); consumo de golpe y consumo no lineal (excepcional / sigue en aumento); pedidos por proveedor (copiar, editar, juntar pedidos sin riesgo de quiebre), revocados por presupuesto; avisos cada 1 h 30 de 7 a 14 h de lunes a sábado según el modo; PDF de valorización del almacén; «pañol» pasa a llamarse «almacén»; sigue leyendo las copias de la 2.6.4. 2.6.4: «Consumos inteligentes» (Más → P.P. inteligente): consumo de cada ítem autorregulado o fijo, con AUMENTAR/DISMINUIR/MANTENER/REVISAR; P.P. fijo; con P.P. y consumo fijos la app calcula todo con esos valores; Indicadores: riesgo de quiebre en 2 semanas con el consumo medido por la app; Pedidos: hasta cuándo alcanza el stock. 2.6.3: metas extra (5, con puntos extra) cuando hay menos de 5 metas, elegidas por el índice de importancia de control (1-100: riesgo de quiebre según consumo, stock y demora del proveedor, más días sin contar), que se muestra en cada ítem; «Desactivar»/«Activar» ítems de temporada (fuera del control, sin consumo en ese tiempo, fondo amarillo); en «Realizar pedidos» mantener presionado abre el menú del ítem; historial de pedidos con «Marcar varios» y «Marcar todo»; consumo: un ingreso cargado después de un conteo que ya lo incluía ya no se cuenta dos veces. 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la contraseña de administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
+const APP_VERSION = '3.8.6'; /* 3.8.6: limpieza del historial con resumen, tiempos de entrega por proveedor, olas difuminadas · 3.8.5: lectura de remitos reforzada, sin Microsoft 365, conexión incluida, Actualizar, respaldos automáticos · 3.8.4: ordenar el almacén y varios proveedores por artículo · 3.8.3: pestaña Novedades del administrador · 3.8.2: metas por ingreso (2 días después de la fecha estimada y el día siguiente a un ingreso atrasado) · 3.8.1: nube más fácil (invitación con QR y link, crear en una pantalla, Excel a la nube) · 3.8.0: nube con Firebase (cuenta Google, espacios, invitaciones, roles, sincronización por registro con operaciones pendientes) · 3.7.2: tope de notificaciones en el teléfono (como mucho 3 seguidas y 1 h de pausa; la campana guarda todas) · 3.7.1: revisión del remito en tarjetas (artículo en la app, cómo lo llama el proveedor, cantidad a ingresar; todo editable en la tarjeta) · 3.7.0: revisión de fórmulas: un solo modelo de riesgo (binomial negativa y retiros de tamaño aleatorio, plazo log-normal, pedido demorado según la probabilidad de llegar, stock estimado con la parte registrada, P.P. de hoy con los días sin contar, objetivo = P.P. + ciclo sin reserva, detector único de golpes, consumo esporádico) · 3.6.0: modo Easy 3.0, opciones agrupadas con buscador, gráficos 3D y movimiento, indicador de remito conocido por artículo, confiabilidad de entregas y ficha del proveedor, lectura de remitos más fuerte y aprendizaje de las correcciones · 3.5.0: diseño para pantallas grandes, ayuda con recorridos guiados, asistente y panel completo · 3.4.0: lectura de remitos y facturas (OCR), aprendizaje de proveedores, artículos y unidades, recepción precargada, cantidades decimales · 3.3.1: el Excel guarda también las cuentas de administrador (huellas), todas las preferencias y el historial del dólar · 3.3.0: lotes y vencimientos, una alerta por artículo, centro de notificaciones y calendario de conteos · 3.2.0: analítica (predicción, anomalías, confiabilidad, fecha de quiebre, estacionalidad), presupuesto y gastos por grupo con gráficos circulares, panel ejecutivo, objetivos, simulador de abastecimiento, «Podrías adelantar compras». 3.1.0: varios administradores (contraseña con PBKDF2), cobertura propia por ítem, «No pedir» que vuelve solo, compras anticipadas, stock negativo sin recortes, alta rotación, auditoría matemática. 3.0.2: ícono de los grupos con todos los emojis (más de 1.900, en categorías, con buscador en español; muestra solo los que el teléfono puede dibujar). 3.0.1: interfaz nueva con modo usuario y modo administrador (pantalla de inicio que pregunta quién usa la app, cambio de modo en Opciones); navegación por secciones con botón central de escaneo; lector QR con la cámara en vivo (la foto queda como respaldo); ítems en tarjetas o en lista tipo tabla con edición de varios ítems a la vez; confirmaciones que muestran el impacto de cada opción; asistentes guiados (conteo, recepción, retiro, pedidos, presupuesto, parametrización); precios en dólares con equivalente en pesos (valor del dólar en Opciones) e informes en las dos monedas; prioridad 1-2-3 (imprescindible, importante, secundario); plazos de entrega por proveedor y por artículo (mediana, mínimo y máximo de cada ocasión); consumo de golpe y consumo no lineal (excepcional / sigue en aumento); pedidos por proveedor (copiar, editar, juntar pedidos sin riesgo de quiebre), revocados por presupuesto; avisos cada 1 h 30 de 7 a 14 h de lunes a sábado según el modo; PDF de valorización del almacén; «pañol» pasa a llamarse «almacén»; sigue leyendo las copias de la 2.6.4. 2.6.4: «Consumos inteligentes» (Más → P.P. inteligente): consumo de cada ítem autorregulado o fijo, con AUMENTAR/DISMINUIR/MANTENER/REVISAR; P.P. fijo; con P.P. y consumo fijos la app calcula todo con esos valores; Indicadores: riesgo de quiebre en 2 semanas con el consumo medido por la app; Pedidos: hasta cuándo alcanza el stock. 2.6.3: metas extra (5, con puntos extra) cuando hay menos de 5 metas, elegidas por el índice de importancia de control (1-100: riesgo de quiebre según consumo, stock y demora del proveedor, más días sin contar), que se muestra en cada ítem; «Desactivar»/«Activar» ítems de temporada (fuera del control, sin consumo en ese tiempo, fondo amarillo); en «Realizar pedidos» mantener presionado abre el menú del ítem; historial de pedidos con «Marcar varios» y «Marcar todo»; consumo: un ingreso cargado después de un conteo que ya lo incluía ya no se cuenta dos veces. 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la contraseña de administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
 const APP_NAME = 'GSA · Gestión de Stock Asistida';
 const GSA_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/><rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/><rect x="100" y="226" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><rect x="100" y="392" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><text x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></svg>';
 const BACKUP_FORMAT = 14; /* 14 (3.6.0) = hoja APRENDIZAJE REGLAS; renglones de documentos con lo recibido contra lo que decía el remito */ const _BF13 = 13; /* 13 (3.4.0) = unidad interna y decimales (ITEMS), documento de origen (INGRESOS), hojas PROVEEDORES ALIAS, ARTICULOS ALIAS, EQUIVALENCIAS, DOCUMENTOS y APRENDIZAJE HISTORIAL; cuit_empresa. 12 (3.3.1) = hojas ADMINISTRADORES e HISTORIAL DÓLAR; preferencias_json, alertas_enviadas_json, adelantar_ignorados_json y recordatorio en CONFIGURACIÓN. 11 (3.3.0) = lote de cada ingreso (INGRESOS), «Controla lotes y vencimientos» y correcciones de lotes (ITEMS), hojas LOTES (informativa), CALENDARIO y NOTIFICACIONES. 10 (3.2.0) = GRUPOS: presupuesto mensual; PEDIDOS: precio y grupo del momento del pedido; hoja OBJETIVOS. 9 (3.1.0) = en ITEMS: cobertura propia, decisión «No pedir», detalle del pedido (compra anticipada), alta rotación y stock registrado (puede ser negativo); en PEDIDOS: administrador que lo hizo; en CONFIGURACIÓN: alta rotación; sin huellas de contraseñas. Los formatos 1 a 8 siguen importándose. 8 (3.0.1) = en ITEMS: valor de la unidad en US$, precio cargado con su moneda y tipo de cambio, prioridad 1-2-3; en HISTORIAL COMPLETO: consumo del tramo excepcional o en aumento; en CONFIGURACIÓN: valor del dólar. Los formatos 1 a 7 siguen importándose.
@@ -4862,7 +4907,7 @@ const Exporter = {
         })())))
     };
     /* INGRESOS: recepciones de mercadería (desde 1.9.0), separadas de los conteos */
-    const OR_ING = { qr: 'Código QR', recepcion: 'Pedidos / ítem', conteo: 'Detectado al contar', manual: 'Manual', archivo: 'Importado', documento: 'Remito o factura' };
+    const OR_ING = { qr: 'Código QR', recepcion: 'Pedidos / ítem', conteo: 'Detectado al contar', manual: 'Manual', archivo: 'Importado', documento: 'Remito o factura', resumen: 'Resumen (limpieza del historial)' };
     const igRows = [];
     items.forEach(i => Flow.raw(i).forEach(x => igRows.push([x.id, i.id, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', x.at, x.cant, x.pedidoEn || null, x.saldo == null ? null : x.saldo, OR_ING[x.origen] || x.origen || '', x.at, x.pedidoEn || null, (x => x && x.editado ? JSON.stringify(x.editado) : null)(x), x.lote ? x.lote.num || '' : null, x.lote && x.lote.vence ? x.lote.vence : null, x.lote ? JSON.stringify(x.lote) : null, x.doc ? JSON.stringify(x.doc) : null, x.por || null])));
     igRows.sort((x, y) => String(x[5]).localeCompare(String(y[5])) || String(x[0]).localeCompare(String(y[0])));
@@ -4978,7 +5023,7 @@ const Exporter = {
     const ahi = { name: 'APRENDIZAJE HISTORIAL', header: ['ID', 'Fecha y hora (ISO)', 'Acción', 'Tipo', 'Referencia', 'Detalle', 'Por'], types: ['txt', 'txt', 's', 's', 'txt', 's', 's'], widths: [24, 24, 12, 12, 24, 80, 20], rows: AD.hist.map(h => [h.id, h.at, h.accion, h.tipo, h.ref || '', h.det || '', h.por || '']) };
     /* 3.6.0: reglas aprendidas de las correcciones (rechazos, renglones que no son mercadería, abreviaturas y formato de cada proveedor) */
     const arg = { name: 'APRENDIZAJE REGLAS', header: ['ID', 'Tipo', 'Proveedor', 'Texto', 'Valor', 'ID ítem', 'Ítem en GSA', 'Veces', 'Estado', 'Por', 'Creada (ISO)', 'Modificada (ISO)', 'Datos (JSON)'], types: ['txt', 's', 's', 's', 's', 'txt', 's', 'n', 's', 's', 'txt', 'txt', 'txt'], widths: [24, 12, 26, 40, 22, 26, 34, 8, 11, 20, 24, 24, 50],
-      rows: [].concat((AD.rech || []).map(a => [a.id, 'rechazo', a.prov || '', a.desc || '', '', a.itemId, iNom(a.itemId), 1, a.estado, a.por || '', a.creado || null, a.mod || null, null]),
+      rows: [].concat((AD.plz || []).map(a => [a.id, 'plazo', a.prov || '', 'Tiempos de entrega (días)', `${a.min} · ${a.med} · ${a.max}`, '', '', 1, a.estado, a.por || '', a.creado || null, a.mod || null, JSON.stringify({ min: a.min, med: a.med, max: a.max })]), (AD.rech || []).map(a => [a.id, 'rechazo', a.prov || '', a.desc || '', '', a.itemId, iNom(a.itemId), 1, a.estado, a.por || '', a.creado || null, a.mod || null, null]),
         (AD.ign || []).map(a => [a.id, 'ignorar', a.prov || '', a.txt || '', '', null, null, a.n || 1, a.estado, a.por || '', a.creado || null, a.mod || null, null]),
         (AD.tok || []).map(a => [a.id, 'abreviatura', '', a.a, a.b, null, null, a.n || 1, a.estado, '', a.creado || null, a.mod || null, null]),
         (AD.fmt || []).map(a => [a.id, 'formato', a.prov || '', '', '', null, null, a.docs || 0, a.estado || 'activa', '', a.creado || null, a.mod || null, JSON.stringify({ ini: a.ini || 0, fin: a.fin || 0, cod: a.cod || 0, n: a.n || 0, tipo: a.tipo || {}, pv: a.pv || [], docs: a.docs || 0 })])) };
@@ -5242,7 +5287,7 @@ const Importer = {
     let ingCount = 0;
     if (by.ingresos) {
       const itById = new Map(items.map(i => [i.id, i])), seenIn = new Set(); let orph = 0, bad = 0;
-      const orMap = { 'codigo qr': 'qr', 'pedidos item': 'recepcion', 'detectado al contar': 'conteo', manual: 'manual', importado: 'archivo', 'remito o factura': 'documento' };
+      const orMap = { 'codigo qr': 'qr', 'pedidos item': 'recepcion', 'detectado al contar': 'conteo', manual: 'manual', importado: 'archivo', 'remito o factura': 'documento', 'resumen limpieza del historial': 'resumen' };
       Importer.table(by.ingresos, ['ID ingreso', 'ID ítem', 'Cantidad ingresada'], 'INGRESOS').forEach(rec => {
         const id = Importer.str(rec.get('ID ingreso')), it = itById.get(Importer.str(rec.get('ID ítem')));
         if (!it) { orph++; return; }
@@ -5464,6 +5509,7 @@ const Importer = {
       if (ti === 'rechazo') { const iid = Importer.str(rec.get('ID ítem')); if (okIt.has(iid) && tx) aprende.rech.push({ id, prov: pv, desc: tx, k: Aprende.k(tx), itemId: iid, creado: cr, mod, estado: e, por: Importer.str(rec.get('Por')) }); }
       else if (ti === 'ignorar') { if (tx) aprende.ign.push({ id, prov: pv, txt: tx, k: Aprende.k(tx), creado: cr, usado: mod, mod, estado: e, por: Importer.str(rec.get('Por')), n }); }
       else if (ti === 'abreviatura') { const a = Aprende.k(tx), b = Aprende.k(Importer.str(rec.get('Valor'))); if (a && b && !/\s/.test(a) && !/\s/.test(b)) aprende.tok.push({ id, a, b, n, creado: cr, mod, estado: e }); }
+      else if (ti === 'plazo') { let j = {}; try { j = JSON.parse(Importer.str(rec.get('Datos (JSON)')) || '{}') || {}; } catch (_) { j = {}; } const okd = x => Number.isInteger(x) && x >= 1 && x <= 365; if (pv && okd(j.min) && okd(j.med) && okd(j.max) && j.min <= j.med && j.med <= j.max) (aprende.plz = aprende.plz || []).push({ id, prov: pv, min: j.min, med: j.med, max: j.max, creado: cr, mod, estado: e, por: Importer.str(rec.get('Por')) }); }
       else if (ti === 'formato') { let j = {}; try { j = JSON.parse(Importer.str(rec.get('Datos (JSON)')) || '{}') || {}; } catch (_) { j = {}; } const nn = v => Number.isInteger(v) && v >= 0 ? v : 0; if (pv) aprende.fmt.push({ id, prov: pv, ini: nn(j.ini), fin: nn(j.fin), cod: nn(j.cod), n: nn(j.n), tipo: j.tipo && typeof j.tipo === 'object' ? { remito: nn(j.tipo.remito), factura: nn(j.tipo.factura), otro: nn(j.tipo.otro) } : {}, pv: Array.isArray(j.pv) ? j.pv.map(String).filter(x => /^\d{1,5}$/.test(x)).slice(-6) : [], docs: nn(j.docs), creado: cr, mod, estado: e }); } });
     if (by.aprendizajehistorial) Importer.table(by.aprendizajehistorial, ['ID', 'Fecha y hora (ISO)'], 'APRENDIZAJE HISTORIAL').forEach(rec => { const id = Importer.str(rec.get('ID')), at = isoS(rec.get('Fecha y hora (ISO)')); if (id && at) aprende.hist.push({ id, at, accion: Importer.str(rec.get('Acción')), tipo: Importer.str(rec.get('Tipo')), ref: Importer.str(rec.get('Referencia')), det: Importer.str(rec.get('Detalle')).slice(0, 300), por: Importer.str(rec.get('Por')) }); });
     if (by.documentos) Importer.table(by.documentos, ['ID', 'Tipo'], 'DOCUMENTOS').forEach(rec => { const id = Importer.str(rec.get('ID')), at = isoS(rec.get('Cargado (ISO)')); if (!id || !at) return; let ls = []; try { const v = JSON.parse(Importer.str(rec.get('Renglones (JSON)')) || '[]'); if (Array.isArray(v)) ls = v.slice(0, 300); } catch (_) { }
@@ -9795,7 +9841,7 @@ function header({ title, back, search = true, sub, right, money, scan }) {
   const nA = Avisos.badge(), adm = Modo.admin();
   const bell = `<button class="ib hb" data-act="go" data-v="avisos" aria-label="Avisos${nA ? ': ' + nA + ' para ver' : ''}">${ICON.bell}${nA ? `<span class="hbdg">${nA > 9 ? '9+' : nA}</span>` : ''}</button>`;
   const cur = money && adm ? `<button class="curchip" data-act="moneda-toggle" aria-label="Cambiar moneda">${Money.vista() === 'ARS' ? '$ AR' : 'US$'}</button>` : '';
-  const acts = right != null ? right : `${cur}${scan ? `<button class="ib hb" data-act="qr-scan" aria-label="Escanear código QR">${ICON.scan}</button>` : ''}${search ? `<button class="ib hb" data-act="search" aria-label="Buscar">${ICON.search}</button>` : ''}${bell}`;
+  const acts = right != null ? right : `${cur}${scan ? `<button class="ib hb" data-act="qr-scan" aria-label="Escanear código QR">${ICON.scan}</button>` : ''}${search ? `<button class="ib hb" data-act="search" aria-label="Buscar">${ICON.search}</button>` : ''}${back ? '' : Actualizar.btn()}${bell}`;
   return `<header class="hd hd3">${back ? `<button class="ib hb back" data-act="back" aria-label="Volver">${ICON.back}</button>` : `<span class="hdlogo3">${GSA_SVG}</span>`}
     <div class="hdtx"><h1 class="${cls.trim()}" title="${ESC(txt)}" data-act="hd-title">${title}</h1><small>${adm ? 'Administrador' : 'Usuario'} · ${U.fmtDate(U.dateKey())}</small></div>
     <div class="hdacts">${acts}</div></header>${sub || ''}`;
@@ -13496,8 +13542,7 @@ const OPC = {
       row('aprende', ICON.layers, 'Documentos y aprendizaje', 'Remitos leídos y lo que la app aprendió de cada proveedor', 'go', 'aprende', 'remito factura ocr equivalencias')] };
     const equipoU = { id: 'equipo', t: 'Equipo y almacenamiento', ic: ICON.swap, items: [
       row('nube', NubeUI.ic, 'Nube y sincronización', NubeUI.rowDesc(), 'nube-open', null, 'firebase google nube espacio sincronizar invitacion cuenta equipo'),
-      { id: 'sync', t: 'Trabajo compartido', d: 'Estado de la carpeta compartida', kw: 'compartir microsoft onedrive sincronizar', html: () => `<div data-sync-st>${syncEstadoHtml() || '<p class="hint3 left">Este teléfono trabaja solo.</p>'}</div>` },
-      { id: 'stor', t: 'Almacenamiento', d: sc.d, kw: 'memoria espacio datos', html: () => `<button class="stor ${sc.k}" data-act="storage-info"><span class="dot"></span><span><b>${sc.t}</b><small>${sc.d}</small></span></button>` }] };
+            { id: 'stor', t: 'Almacenamiento', d: sc.d, kw: 'memoria espacio datos', html: () => `<button class="stor ${sc.k}" data-act="storage-info"><span class="dot"></span><span><b>${sc.t}</b><small>${sc.d}</small></span></button>` }] };
     if (!adm) return [pantalla, contar, avisosU, ayudaU, equipoU];
     return [
       { id: 'gestion', t: 'Gestión y análisis', ic: ICON.chart, items: [
@@ -13540,7 +13585,8 @@ const OPC = {
       { id: 'equipo', t: 'Cuentas, equipos y datos', ic: ICON.key, items: [
         row('admins', ICON.key, 'Administradores', Admins.hay() ? `${Admins.activos().length} ${U.plural(Admins.activos().length, 'cuenta', 'cuentas')}${Admin.nombre() ? ' · ingresaste como ' + ESC(Admin.nombre()) : ''}` : 'Creá las cuentas de administrador', 'admin-key', null, 'clave contraseña cuenta seguridad usuario'),
         row('nube', NubeUI.ic, 'Nube y sincronización', NubeUI.rowDesc(), 'nube-open', null, 'firebase google nube espacio sincronizar invitacion usuarios roles'),
-        row('sync', ICON.swap, 'Trabajo compartido (Microsoft 365)', syncRowDesc(), 'sync-open', null, 'compartir equipo onedrive sincronizar telefonos'),
+        row('bkauto', ICON.swap, 'Respaldos automáticos', 'Una copia completa por día en este teléfono (los últimos 7)', 'bk-abrir', null, 'respaldo copia automatica backup restaurar recuperar'),
+        row('limpiar', ICON.trash, 'Limpiar historial antiguo', 'Resume conteos, ingresos y retiros anteriores a una fecha y libera espacio (también en la nube); el stock no cambia', 'limp-abrir', null, 'limpiar borrar historial espacio liberar memoria firebase nube antiguo viejo resumir depurar'),
         { id: 'syncst', t: 'Estado del trabajo compartido', d: '', kw: 'sincronizacion', html: () => `<div data-sync-st>${syncEstadoHtml()}</div>` },
         row('pwa', ICON.box, PWA.instalada() ? 'GSA está instalada' : 'Instalar GSA como app', 'Ícono propio, pantalla completa y avisos en el teléfono', 'pwa-install', null, 'instalar icono app'),
         { id: 'stor', t: 'Almacenamiento', d: sc.d, kw: 'memoria espacio datos', html: () => `<button class="stor ${sc.k}" data-act="storage-info"><span class="dot"></span><span><b>${sc.t}</b><small>${sc.d} · tocá para ver detalles</small></span></button>` }] },
@@ -13710,7 +13756,7 @@ const Easy = {
     return null;
   },
   bg() { return '<div class="ezbg" aria-hidden="true"><i></i><i></i><i></i></div>'; },
-  hd(t, o = {}) { return `<header class="hd hd3 ezhd">${o.back ? `<button class="ib hb back" data-act="back" aria-label="Volver">${ICON.back}</button>` : `<span class="hdlogo3">${GSA_SVG}</span>`}<div class="hdtx"><h1>${t}</h1></div><div class="hdacts">${o.right || ''}<button class="ib hb" data-act="go" data-v="avisos" aria-label="Avisos">${ICON.bell}${Avisos.badge() ? `<span class="hbdg">${Avisos.badge() > 9 ? '9+' : Avisos.badge()}</span>` : ''}</button></div></header>`; },
+  hd(t, o = {}) { return `<header class="hd hd3 ezhd">${o.back ? `<button class="ib hb back" data-act="back" aria-label="Volver">${ICON.back}</button>` : `<span class="hdlogo3">${GSA_SVG}</span>`}<div class="hdtx"><h1>${t}</h1></div><div class="hdacts">${o.right || ''}${o.back ? '' : Actualizar.btn()}<button class="ib hb" data-act="go" data-v="avisos" aria-label="Avisos">${ICON.bell}${Avisos.badge() ? `<span class="hbdg">${Avisos.badge() > 9 ? '9+' : Avisos.badge()}</span>` : ''}</button></div></header>`; },
   nav() {
     const adm = Modo.admin(), v = UI.view, on = x => (v === x || (x === 'almacen' && ['group', 'items', 'almacen', 'novedades'].includes(v))) ? 'on' : '';
     const tb = (x, ic, t, b) => `<button data-act="tab" data-v="${x}" class="${on(x)}" aria-label="${t}"><span class="nic">${ic}${b ? `<span class="bdg">${b > 99 ? '99+' : b}</span>` : ''}</span><span class="ntx">${t}</span></button>`;
@@ -14743,10 +14789,11 @@ Object.assign(AlertaIt, {
    ===================================================================== */
 /* ← Configuración web del proyecto Firebase (Consola de Firebase → Configuración del proyecto → Tus apps → SDK). Son datos
    públicos del cliente, no secretos: la seguridad la dan las reglas. Dejala en null si se carga desde config.json o Opciones. */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = { apiKey: "AIzaSyDyiSW5Zvs5j7bO7NbmgeIrEy1Ioc8nd58", authDomain: "gsa-cagnoli.firebaseapp.com", projectId: "gsa-cagnoli", storageBucket: "gsa-cagnoli.firebasestorage.app", messagingSenderId: "1080248062909", appId: "1:1080248062909:web:5f0668e0007efb945778d4" }; /* 3.8.5: conexión incluida (datos públicos del proyecto; la seguridad la dan las reglas) */
 
 const NubeCfg = {
   file: null, own: null, v: null, emu: null, origen: '',
+  incluida() { return NubeCfg.origen === 'la conexión incluida en GSA'; },
   CLAVES: ['apiKey', 'authDomain', 'projectId', 'appId', 'messagingSenderId', 'storageBucket'],
   valida(c) {
     if (!c || typeof c !== 'object') return null; const o = {};
@@ -14754,9 +14801,9 @@ const NubeCfg = {
     return o.apiKey && o.authDomain && o.projectId && o.appId ? o : null;
   },
   async load() {
-    if (/^https?:$/.test(location.protocol)) { try { const r = await fetch('config.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); NubeCfg.file = (j && j.firebase) || null; } } catch (e) { console.warn('config.json', e); } }
+    if (/^https?:$/.test(location.protocol)) { try { const r = await fetch('config.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); NubeCfg.file = (j && j.firebase) || null; NubeCfg.apagada = !!(j && j.firebase === false); } } catch (e) { console.warn('config.json', e); } }
     NubeCfg.own = (await Meta.get('fbCfg')) || null;
-    const c = [[NubeCfg.own, 'este teléfono'], [NubeCfg.file, 'config.json'], [typeof FIREBASE_CONFIG !== 'undefined' ? FIREBASE_CONFIG : null, 'index.html']].find(x => NubeCfg.valida(x[0]));
+    const c = [[NubeCfg.own, 'este teléfono'], [NubeCfg.file, 'config.json'], [typeof FIREBASE_CONFIG !== 'undefined' && !NubeCfg.apagada && !window.__gsaSinNubeIncluida ? FIREBASE_CONFIG : null, 'la conexión incluida en GSA']].find(x => NubeCfg.valida(x[0]));
     NubeCfg.v = c ? NubeCfg.valida(c[0]) : null; NubeCfg.origen = c ? c[1] : '';
     const em = (c && c[0] && c[0].emulador) || (window.__gsaNubeEmu || null); /* solo para probar con los emuladores de Firebase */
     NubeCfg.emu = em && typeof em === 'object' ? em : null;
@@ -15958,7 +16005,6 @@ const NubeUI = {
       } else if (c && NubeAuth.user) body += b('nube-espacios', 'Crear un espacio o sumarme a uno', 'primary', NubeUI.ic);
       if (c) body += b('nube-salir-google', 'Cerrar sesión de Google', 'ghost');
       if (adm) body += b('nube-cfg', 'Configurar la conexión (Firebase)', 'ghost');
-      if (!Nube.vinculado() && (await Meta.get('syncCfgPausa'))) body += b('nube-ms', 'Volver al trabajo compartido de Microsoft 365', 'ghost');
       body += b('layer-close', 'Cerrar', 'ghost') + `</div><p class="hint left">GSA sigue funcionando sin Internet: la nube es para compartir. La cuenta Google y su rol son independientes de las contraseñas de administrador de GSA.</p>`;
     }
     const n = overlay(`<h3>${NubeUI.ic} Nube y sincronización</h3>${body}`); n.classList.add('nbov'); Layer.open(n);
@@ -16212,7 +16258,7 @@ const NubeInv = {
     const inv = NubeInv.leer(location.href);
     try { q.delete('unirse'); q.delete('fb'); const r = q.toString(); history.replaceState(history.state, '', location.pathname + (r ? '?' + r : '') + location.hash); } catch (_) { }
     if (!inv) { toast('El link de invitación está incompleto. Pedile uno nuevo al administrador.', 'bad', 6000); return; }
-    if (inv.cfg && !NubeCfg.ok()) await NubeCfg.guardar(inv.cfg); /* teléfono nuevo: la invitación trae con qué proyecto conectarse */
+    if (inv.cfg && (!NubeCfg.ok() || (NubeCfg.incluida() && !((await Meta.get('nube')) || {}).ws))) { const v = NubeCfg.valida(inv.cfg); if (v && !(NubeCfg.ok() && NubeCfg.v.projectId === v.projectId)) await NubeCfg.guardar(v); } /* teléfono nuevo (o con la conexión incluida): la invitación trae con qué proyecto conectarse */
     await Meta.set('nubeInvPend', { code: inv.code, cfg: inv.cfg, at: U.localISO() });
   },
   async pendiente() { const p = await Meta.get('nubeInvPend'); return p && p.code ? p : null; },
@@ -16221,7 +16267,7 @@ const NubeInv = {
   async usarCfg(cfg) {
     const v = NubeCfg.valida(cfg); if (!v || (NubeCfg.ok() && NubeCfg.v.projectId === v.projectId)) return;
     if (Nube.vinculado()) throw new UserError(`La invitación es de otro proyecto de Firebase («${v.projectId}»). Primero desvinculá este teléfono de «${Nube.v.wsNombre}».`);
-    if (NubeCfg.ok()) { const ok = await confirmDialog({ title: 'Otro proyecto de Firebase', msg: `La invitación es del proyecto <b>${ESC(v.projectId)}</b> y este teléfono usa <b>${ESC(NubeCfg.v.projectId)}</b>. ¿Usar el de la invitación? (abrí solo invitaciones de tu administrador)`, yes: 'Usar el de la invitación' }); if (!ok) throw new UserError('No se cambió nada.'); }
+    if (NubeCfg.ok() && !NubeCfg.incluida()) { const ok = await confirmDialog({ title: 'Otro proyecto de Firebase', msg: `La invitación es del proyecto <b>${ESC(v.projectId)}</b> y este teléfono usa <b>${ESC(NubeCfg.v.projectId)}</b>. ¿Usar el de la invitación? (abrí solo invitaciones de tu administrador)`, yes: 'Usar el de la invitación' }); if (!ok) throw new UserError('No se cambió nada.'); }
     await NubeCfg.guardar(v);
     if (NubeAuth.app) { toast('Cambió el proyecto de la nube: GSA se vuelve a abrir para usarlo.', '', 3500); setTimeout(() => location.reload(), 1500); throw new UserError('Volviendo a abrir GSA…'); }
   }
@@ -16862,6 +16908,868 @@ const Provs = {
   };
   Importer.provs = rec => { try { const v = JSON.parse(Importer.str(rec.get('Proveedores (JSON)')) || 'null'); return Array.isArray(v) ? v.filter(p => p && typeof p.prov === 'string' && p.prov.trim()).slice(0, Provs.MAX).map(p => Object.assign({ prov: V.texto(p.prov, 80) }, p.cod ? { cod: V.texto(p.cod, 40) } : {}, p.desc ? { desc: V.texto(p.desc, 120) } : {})) : undefined; } catch (_) { return undefined; } };
 })();
+
+/* ---------- 3.8.5 · Lectura de remitos más fuerte ----------
+   Foto: se busca la hoja dentro de la foto (la mesa y el fondo se descartan), se endereza la perspectiva y se lleva a un tamaño
+   en el que el texto se lee bien (las fotos chicas, como las de WhatsApp, se agrandan). Si el recorte sale peor, se usa la foto entera.
+   Renglones: se limpian las marcas sueltas de los bordes, la cantidad es la de su columna (o la que cumple cantidad × precio = importe),
+   no un número de la descripción («X 1 KG», «20 MTS»); «SLT» → 5 LT; la fecha del documento no es la de inicio de actividades ni la del CAI. */
+(function () {
+  /* ================= imagen ================= */
+  const otsu = (g) => { const h = new Float64Array(256); for (let i = 0; i < g.length; i++) h[g[i]]++; const n = g.length; let sum = 0; for (let i = 0; i < 256; i++) sum += i * h[i]; let sB = 0, wB = 0, best = 0, th = 128; for (let t = 0; t < 256; t++) { wB += h[t]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += t * h[t]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) * (mB - mF); if (v > best) { best = v; th = t; } } return th; };
+  /* la hoja: zona clara grande que no ocupa toda la foto → 4 esquinas (en píxeles de la imagen original) o null */
+  OCR.hoja = function (img) {
+    const W0 = img.naturalWidth || img.width, H0 = img.naturalHeight || img.height, k = 640 / Math.max(W0, H0), w = Math.max(8, Math.round(W0 * k)), h = Math.max(8, Math.round(H0 * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
+    const p = x.getImageData(0, 0, w, h).data, g = new Uint8Array(w * h); for (let i = 0, j = 0; j < g.length; i += 4, j++) g[j] = (p[i] * 299 + p[i + 1] * 587 + p[i + 2] * 114) / 1000 | 0;
+    /* suavizado 5×5 (las letras no cortan la hoja) */
+    const s = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) { let a = 0, n = 0; for (let dy = -2; dy <= 2; dy++) { const yy = y + dy; if (yy < 0 || yy >= h) continue; for (let dx = -2; dx <= 2; dx++) { const x2 = xx + dx; if (x2 < 0 || x2 >= w) continue; a += g[yy * w + x2]; n++; } } s[y * w + xx] = a / n; }
+    /* umbrales candidatos: 3 clases (fondo · hoja en sombra · hoja) y el de Otsu; vale el primero que da una hoja creíble */
+    const hist = new Float64Array(256); for (let i = 0; i < s.length; i++) hist[s[i]]++;
+    const P0 = new Float64Array(257), M0 = new Float64Array(257); for (let i = 0; i < 256; i++) { P0[i + 1] = P0[i] + hist[i]; M0[i + 1] = M0[i] + i * hist[i]; }
+    const cls = (a, b) => { const n = P0[b] - P0[a]; if (!n) return 0; const mu = (M0[b] - M0[a]) / n; return n * mu * mu; };
+    let b3 = -1, t1 = 0, t2 = 0; for (let a = 8; a < 240; a += 2) for (let b = a + 8; b < 248; b += 2) { const v = cls(0, a) + cls(a, b) + cls(b, 256); if (v > b3) { b3 = v; t1 = a; t2 = b; } }
+    const ths = Array.from(new Set([t1, otsu(s), t2])).filter(v => v > 20 && v < 245);
+    for (const th of ths) { const r = candidato(s, w, h, th, k, W0, H0); if (r) return r; }
+    return null;
+  };
+  function candidato(s, w, h, th, k, W0, H0) {
+    const m = new Uint8Array(w * h); for (let i = 0; i < m.length; i++) m[i] = s[i] > th ? 1 : 0;
+    const lab = new Int32Array(w * h), st = []; let L = 0, best = null;
+    for (let i = 0; i < m.length; i++) { if (!m[i] || lab[i]) continue; L++; let area = 0; st.push(i); lab[i] = L; while (st.length) { const q = st.pop(), qy = (q / w) | 0, qx = q - qy * w; area++; const nb = [qx > 0 ? q - 1 : -1, qx < w - 1 ? q + 1 : -1, q - w, q + w]; for (const r of nb) { if (r < 0 || r >= m.length) continue; if (m[r] && !lab[r]) { lab[r] = L; st.push(r); } } } if (!best || area > best.area) best = { L, area }; }
+    if (!best || best.area < w * h * 0.22 || best.area > w * h * 0.93) return null;
+    let tl = null, tr = null, br = null, bl = null, a1 = Infinity, a2 = -Infinity, a3 = -Infinity, a4 = Infinity;
+    for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) { if (lab[y * w + xx] !== best.L) continue; const sm = xx + y, df = xx - y; if (sm < a1) { a1 = sm; tl = [xx, y]; } if (sm > a2) { a2 = sm; br = [xx, y]; } if (df > a3) { a3 = df; tr = [xx, y]; } if (df < a4) { a4 = df; bl = [xx, y]; } }
+    const qs = [tl, tr, br, bl];
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const sg = [0, 1, 2, 3].map(i => Math.sign(cross(qs[i], qs[(i + 1) % 4], qs[(i + 2) % 4])));
+    if (!sg.every(v => v === sg[0]) || !sg[0]) return null;
+    /* una hoja llena su cuadrilátero (con letras y tablas adentro: se cuenta el contorno, no los píxeles) */
+    const areaQ = Math.abs([0, 1, 2, 3].reduce((a, i) => a + qs[i][0] * qs[(i + 1) % 4][1] - qs[(i + 1) % 4][0] * qs[i][1], 0)) / 2;
+    let filas = 0; for (let y = 0; y < h; y++) { let x0 = -1, x1 = -1; for (let xx = 0; xx < w; xx++) if (lab[y * w + xx] === best.L) { if (x0 < 0) x0 = xx; x1 = xx; } if (x0 >= 0) filas += x1 - x0 + 1; }
+    if (areaQ < w * h * 0.2 || filas / areaQ < 0.88 || filas / areaQ > 1.12) return null;
+    /* una hoja dentro de la foto: no toca 3 bordes ni ocupa casi todo el cuadro (eso es una foto que ya es solo la hoja, con sombra) */
+    const mg = 0.015, toca = [qs.filter(p => p[1] <= h * mg).length >= 2, qs.filter(p => p[0] >= w * (1 - mg)).length >= 2, qs.filter(p => p[1] >= h * (1 - mg)).length >= 2, qs.filter(p => p[0] <= w * mg).length >= 2].filter(Boolean).length;
+    if (toca >= 3 || areaQ > w * h * 0.88) return null;
+    const q = qs.map(([a, b]) => [a / k, b / k]);
+    const len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), wTop = len(q[0], q[1]), wBot = len(q[3], q[2]), hL = len(q[0], q[3]), hR = len(q[1], q[2]);
+    if (Math.min(wTop, wBot, hL, hR) < Math.max(W0, H0) * 0.2 || Math.max(wTop, wBot) / Math.min(wTop, wBot) > 1.6 || Math.max(hL, hR) / Math.min(hL, hR) > 1.6) return null;
+    return { q, w: Math.max(wTop, wBot), h: Math.max(hL, hR), th };
+  }
+  OCR._candidato = candidato;
+  /* homografía (rectángulo destino → cuadrilátero origen) */
+  const homog = (W, H, q) => {
+    const src = [[0, 0], [W, 0], [W, H], [0, H]], A = [], bv = [];
+    for (let i = 0; i < 4; i++) { const [x, y] = src[i], [u, v] = q[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); bv.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); bv.push(v); }
+    for (let c = 0; c < 8; c++) { let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; [bv[c], bv[p]] = [bv[p], bv[c]]; for (let r = 0; r < 8; r++) { if (r === c) continue; const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; bv[r] -= f * bv[c]; } }
+    return bv.map((v, i) => v / A[i][i]);
+  };
+  /* gris de la imagen escalada por k */
+  const gris = (img, k) => { const W = Math.max(1, Math.round((img.naturalWidth || img.width) * k)), H = Math.max(1, Math.round((img.naturalHeight || img.height) * k)), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, W, H); const p = x.getImageData(0, 0, W, H).data, g = new Uint8ClampedArray(W * H); for (let i = 0, j = 0; j < g.length; i += 4, j++) g[j] = (p[i] * 299 + p[i + 1] * 587 + p[i + 2] * 114) / 1000; return { g, W, H }; };
+  OCR.enderezarHoja = function (img, hj) {
+    const LADO = 3000, k = Math.max(0.35, Math.min(2.4, LADO / Math.max(hj.w, hj.h))), { g, W, H } = gris(img, k), q = hj.q.map(([a, b]) => [a * k, b * k]);
+    const ow = Math.round(hj.w * k), oh = Math.round(hj.h * k), Hm = homog(ow, oh, q), out = new Float32Array(ow * oh);
+    for (let y = 0; y < oh; y++) for (let xx = 0; xx < ow; xx++) {
+      const den = Hm[6] * xx + Hm[7] * y + 1, sx = (Hm[0] * xx + Hm[1] * y + Hm[2]) / den, sy = (Hm[3] * xx + Hm[4] * y + Hm[5]) / den, x0 = Math.floor(sx), y0 = Math.floor(sy);
+      if (x0 < 0 || y0 < 0 || x0 >= W - 1 || y0 >= H - 1) { out[y * ow + xx] = 255; continue; }
+      const tx = sx - x0, ty = sy - y0, i = y0 * W + x0; out[y * ow + xx] = (g[i] * (1 - tx) + g[i + 1] * tx) * (1 - ty) + (g[i + W] * (1 - tx) + g[i + W + 1] * tx) * ty;
+    }
+    /* se recortan 1,2 % de cada borde (el canto de la hoja y la sombra del borde) */
+    const mx = Math.round(ow * 0.012), my = Math.round(oh * 0.012), cw = ow - 2 * mx, ch = oh - 2 * my, o = new Float32Array(cw * ch);
+    for (let y = 0; y < ch; y++) o.set(out.subarray((y + my) * ow + mx, (y + my) * ow + mx + cw), y * cw);
+    return { g: o, W: cw, H: ch };
+  };
+  const aLienzo = (g, W, H) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }), d = x.createImageData(W, H), p = d.data; for (let i = 0, j = 0; j < g.length; i += 4, j++) { const v = g[j]; p[i] = p[i + 1] = p[i + 2] = v; p[i + 3] = 255; } x.putImageData(d, 0, 0); return c; };
+  const preparar = (g, W, H) => { OCR.fondo(g, W, H); OCR.estirar(g); const c = aLienzo(g, W, H), ang = OCR.inclinacion(g, W, H), out = Math.abs(ang) >= 1.5 ? OCR.rotar(c, -ang) : c; out._ang = Math.abs(ang) >= 1.5 ? ang : 0; return out; };
+  OCR.imagen = async function (file) {
+    const img = await OCR.cargarImg(file), W0 = img.naturalWidth, H0 = img.naturalHeight; if (!W0 || !H0) throw new UserError('La imagen está vacía.');
+    /* la foto entera, a un tamaño cómodo: las chicas se agrandan (texto más alto = menos letras pegadas) */
+    const lado = Math.max(W0, H0), k = lado > 2800 ? 2800 / lado : lado < 1500 ? Math.min(2.2, 1500 / lado) : 1;
+    const e = gris(img, k), ge = Float32Array.from(e.g), entera = preparar(ge, e.W, e.H);
+    let hj = null; try { hj = OCR.hoja(img); } catch (err) { console.error(err); }
+    if (!hj) return entera;
+    try { const r = OCR.enderezarHoja(img, hj), c = preparar(r.g, r.W, r.H), q = hj.q, ang = Math.atan2((q[1][1] - q[0][1]) + (q[2][1] - q[3][1]), (q[1][0] - q[0][0]) + (q[2][0] - q[3][0])) * 180 / Math.PI; c._alt = entera; c._hoja = true; if (Math.abs(ang) >= 5) c._ang = Math.round(ang * 10) / 10; return c; } catch (err) { console.error(err); return entera; }
+  };
+  /* renglones: los dudosos con letras y números se conservan (marcados por su confianza) */
+  OCR.renglones = function (data) {
+    let ls = Array.isArray(data.lines) ? data.lines : null;
+    if (!ls && Array.isArray(data.blocks)) { ls = []; data.blocks.forEach(b => (b.paragraphs || []).forEach(pp => (pp.lines || []).forEach(l => ls.push(l)))); }
+    const ruido = x => { const t = x.t.replace(/\s/g, ''), al = (t.match(/[A-Za-zÁÉÍÓÚáéíóúÑñ0-9]/g) || []).length, le = (t.match(/[A-Za-zÁÉÍÓÚáéíóúÑñ]/g) || []).length; if (!t.length || al / t.length < 0.5) return true; if (x.c != null && x.c < 40) return !(x.c >= 22 && le >= 6 && /\d/.test(t)); return false; };
+    if (ls && ls.length) return ls.map(l => ({ t: String(l.text || '').replace(/\s+$/, ''), c: typeof l.confidence === 'number' ? Math.round(l.confidence) : null })).filter(x => x.t.trim() && !ruido(x));
+    return String(data.text || '').split(/\r?\n/).filter(l => l.trim()).map(l => ({ t: l.replace(/\s+$/, ''), c: null }));
+  };
+  /* si la hoja recortada se lee peor que la foto entera, se usa la entera */
+  const una0 = OCR.ocr;
+  OCR.ocr = async function (lienzos, prog, base) {
+    const r = await una0.call(this, lienzos, prog, base);
+    if (!lienzos.some(c => c._alt)) return r;
+    let n = 0; try { n = DocParse.doc(r.texto).lineas.length; } catch (_) { }
+    if (n >= 2 && (r.confianza || 0) >= 55) return r;
+    const r2 = await una0.call(this, lienzos.map(c => c._alt || c), prog, base); let n2 = 0; try { n2 = DocParse.doc(r2.texto).lineas.length; } catch (_) { }
+    return n2 * 12 + (r2.confianza || 0) > n * 12 + (r.confianza || 0) ? r2 : r;
+  };
+
+  /* ================= renglones ================= */
+  const P = DocParse, num0 = P.num.bind(P);
+  /* importes con separadores mezclados por el lector: «183.600.00», «1,080.25» → el último separador es el decimal */
+  P.num = function (tok) { const r = num0(tok); if (r) return r; const s = String(tok || '').trim().replace(/^\$/, ''); if (/^\d{1,3}([.,]\d{3})+[.,]\d{2}$/.test(s)) { const v = parseFloat(s.slice(0, -3).replace(/[.,]/g, '') + '.' + s.slice(-2)); if (isFinite(v)) return { v, dec: true, money: true }; } return null; };
+  const num = t => P.num(t), uni = t => P.uni(t);
+  const CONF = { o: '0', O: '0', D: '0', Q: '0', s: '5', S: '5', l: '1', I: '1', i: '1', '|': '1', z: '2', Z: '2', B: '8', b: '6', G: '6', g: '9', q: '9', T: '7' };
+  const aDig = t => /^[0-9oODQsSlIiZzBbGgqT|]{1,4}$/.test(t) && /[0-9]|^(so|s0|S0|SO|lo|l0|IO|I0)$/.test(t) ? t.split('').map(ch => CONF[ch] || ch).join('') : null;
+  const esCod = t => /^[a-z]{0,5}[-.\/]?\d[a-z0-9.\-\/]*$/i.test(t) && /\d/.test(t) && (/[a-z]/i.test(t) || t.length >= 4 || /[-\/]/.test(t));
+  const basura = t => !/\d/.test(t) && !uni(t) && (/^[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+$/.test(t) || (t.length <= 2 && !/^(de|en|la|el|y|c\/)$/i.test(t)));
+  /* quita marcas sueltas de los bordes y separadores; «SLT» → «5 LT», «5[UN» → «5 UN» */
+  P.limpiar = function (raw) {
+    let s = String(raw || '').replace(/[|\[\]{}«»“”"`´]/g, ' ').replace(/(\d)\s*[—–=~_]+\s*(?=\d)/g, '$1   ').replace(/\s[—–=~_]+(?=\s|$)/g, '   ').replace(/^[\s—–=~_.,;:'’*·•°]+/, '');
+    let parts = s.split(/(\s+)/), toks = parts.filter((_, i) => i % 2 === 0);
+    const gaps = parts.filter((_, i) => i % 2 === 1);
+    /* bordes: tokens basura (al final, solo si están separados por un hueco grande o son signos) */
+    while (toks.length > 2 && basura(toks[0]) && !/^\d/.test(toks[0])) { toks.shift(); gaps.shift(); }
+    while (toks.length > 2 && basura(toks[toks.length - 1]) && ((gaps[gaps.length - 1] || '').length >= 3 || /^[^A-Za-z0-9]+$/.test(toks[toks.length - 1]) || toks[toks.length - 1].length === 1)) { toks.pop(); gaps.pop(); }
+    toks = toks.map((t, i) => { if (i > 1) return t; const m = t.match(/^([0-9OoIlS]{1,5}(?:[.,]\d{1,3})?)([a-zA-Z]{1,5}\.?)$/); if (!m || !uni(m[2]) || !(/\d/.test(m[1]) || m[1] === 'S' || (i === 0 && m[1].length === 2))) return t; return m[1].replace(/[Oo]/g, '0').replace(/[Il]/g, '1').replace(/S/g, '5') + ' ' + m[2]; }).join(' ').split(' ');
+    while (gaps.length < toks.length - 1) gaps.splice(1, 0, ' ');
+    toks = toks.map((t, i) => (/^[SOoIl]$/.test(t) && uni(toks[i + 1] || '') && (i === 0 || !/^[a-záéíóúñ]+$/i.test(toks[i - 1]) || /^(x|por)$/i.test(toks[i - 1]) || i >= toks.length - 3)) ? t.replace(/[Oo]/, '0').replace(/[Il]/, '1').replace('S', '5') : t);
+    toks = toks.map((t, i) => (/^0\d{1,2}$/.test(t) && uni(toks[i + 1] || '') && /^(kg|g|l|lt|lts|m|mts|mt|ml|cc)$/i.test(toks[i + 1].replace(/\.$/, ''))) ? '0,' + t.slice(1) : t);
+    let out = ''; toks.forEach((t, i) => { out += t; if (i < toks.length - 1) out += gaps[i] || ' '; });
+    return out.replace(/\s+$/, '');
+  };
+  const orig = P._linea0;
+  P._linea0 = function (raw) {
+    const c = P.limpiar(raw); let r = orig(c);
+    if (!r) {
+      const tk = c.trim().split(/\s+/), last = tk[tk.length - 1], nl = num(last);
+      if (tk.length >= 3 && nl && nl.v > 0 && nl.v < 1e6 && tk.slice(0, -1).filter(x => { const n = num(x); return n && (n.money || n.dec); }).length === 0 && /[a-záéíóúñ]{3}/i.test(tk.slice(0, -1).join(' '))) {
+        const cod = esCod(tk[0]) && tk.length >= 4 ? tk[0] : null, rest = tk.slice(cod ? 1 : 0, -1).join(' ');
+        const r2 = orig(last.replace(/[.,]0+$/, '') + '   ' + rest); if (r2) { r2.raw = String(raw).trim(); if (cod) r2.cod = cod; r2.cant = nl.v; r2.pos = 'fin'; r2.conf = Math.min(r2.conf || 0.6, 0.6); return r2; }
+      }
+      /* «so 1.250,50 62.525,00»: la cantidad leída con letras, justo antes de precio e importe */
+      let f = tk.length; while (f > 0 && (() => { const n = num(tk[f - 1]); return n && (n.money || n.dec); })()) f--;
+      if (tk.length - f >= 2 && f >= 2) { const dg = aDig(tk[f - 1]); if (dg && !num(tk[f - 1])) { const tk2 = tk.slice(); tk2[f - 1] = dg; const r3 = orig(tk2.join(' ')); if (r3) { r3.raw = String(raw).trim(); r3.conf = Math.min(r3.conf || 0.6, 0.7); return P._linea0.ajustar ? r3 : r3; } } }
+      return null;
+    }
+    r.raw = String(raw).trim();
+    const toks = c.trim().split(/\s+/); const N = toks.map(num);
+    const money = i => N[i] && (N[i].money || N[i].dec) && !uni(toks[i + 1] || '');
+    let qi = -1; for (let i = 0; i < toks.length; i++) if (N[i] && N[i].v === r.cant) { qi = i; if (!(r.cod && toks[i] === r.cod)) break; }
+    const pon = (i, val) => { /* reescribe la lectura con la cantidad en el token i */
+      const u = uni(toks[i + 1] || '') ? i + 1 : -1, ci = r.cod ? toks.indexOf(r.cod) : (esCod(toks[0]) && i !== 0 ? 0 : -1);
+      let fin = toks.length; while (fin > 0 && money(fin - 1) && fin - 1 > i) fin--;
+      const desc = toks.filter((_, j) => j !== i && j !== u && j !== ci && j < fin).join(' ').replace(/^[-–:.\s]+|[-–:\s]+$/g, '').trim();
+      if (!/[a-záéíóúñ]{3}/i.test(desc)) return;
+      r.cant = val != null ? val : N[i].v; r.unidad = u >= 0 ? uni(toks[u]) : null; r.uniTxt = u >= 0 ? toks[u] : null; r.desc = desc; if (ci >= 0) r.cod = toks[ci]; r.fix = true;
+    };
+    /* 1) con precio e importe: la cantidad es la que cumple cantidad × precio = importe */
+    if (r.pu != null && r.imp != null && r.imp > 0) {
+      const ok = v => Math.abs(v * r.pu - r.imp) / r.imp < 0.011;
+      if (!ok(r.cant)) {
+        const k = toks.findIndex((t, i) => N[i] && !money(i) && N[i].v > 0 && ok(N[i].v) && !(r.cod && t === r.cod));
+        if (k >= 0) { pon(k); r.conf = Math.max(r.conf || 0, 0.95); }
+        else {
+          /* la cantidad que da el importe, si coincide con lo leído salvo la coma o letras confundidas («25» = 2,5 · «so» = 50) */
+          const q = Math.round(r.imp / r.pu * 1000) / 1000, dq = String(q).replace(/\D/g, ''), cerca = Math.abs(q - Math.round(q * 100) / 100) < 1e-6 && q > 0 && q < 1e6;
+          const fin = (() => { let f = toks.length; while (f > 0 && money(f - 1)) f--; return f; })();
+          const j = [fin - 1, qi].filter(i => i >= 0 && i < toks.length).find(i => { const d = (N[i] ? toks[i] : aDig(toks[i]) || '').replace(/\D/g, ''); return d && d === dq; });
+          if (cerca && j != null) { pon(j, q); r.conf = 0.9; r.fixImporte = true; }
+        }
+      }
+      return r;
+    }
+    if (qi < 0) return r;
+    const pares = []; for (let i = 0; i < toks.length - 1; i++) if (N[i] && !N[i].money && uni(toks[i + 1])) pares.push(i);
+    const prev = (toks[qi - 1] || '').toLowerCase(), presentacion = /^(x|por|de|c\/|cx|×)$/.test(prev);
+    /* par cantidad + unidad al final del renglón */
+    let fin = -1; for (let j = pares.length - 1; j >= 0; j--) { const i = pares[j]; if (toks.slice(i + 2).every((t, k) => money(i + 2 + k) || /^[$%]$/.test(t))) { fin = i; break; } }
+    const lead = N[0] && !N[0].money && !esCod(toks[0]) ? 0 : (esCod(toks[0]) && N[1] && !N[1].money && /[a-záéíóúñ]{3}/i.test(toks[2] || '') ? 1 : -1);
+    if (fin >= 0 && fin > qi) pon(fin);
+    else if (lead >= 0 && qi > lead + 1 && (presentacion || pares.includes(qi))) pon(lead);
+    else if (presentacion && fin < 0) { /* «X 1 KG» tomado como cantidad sin otra mejor: el número suelto más a la derecha */ const k = toks.map((t, i) => i).filter(i => i > qi + 1 && N[i] && !money(i)).pop(); if (k != null) pon(k); }
+    return r;
+  };
+  /* fecha del documento: no la de inicio de actividades ni la de vencimiento del CAI / CAE */
+  const fecha0 = P.fecha;
+  P.fecha = function (txt) {
+    const limpio = String(txt || '').split(/\r?\n/).map(l => l.replace(/(inicio\s+de\s+act\w*|ini\.?\s*act\.?|vto\.?|vencim\w*|c\.?a\.?[ie]\.?\s*n?)[^\n]{0,40}?\d{1,2}\s*[\/.-]\s*\d{1,2}\s*[\/.-]\s*\d{2,4}/ig, ' ')).join('\n');
+    return fecha0(limpio) || fecha0(txt);
+  };
+  /* emisor sin marcas sueltas al principio */
+  const emisor0 = P.emisor;
+  P.emisor = function (lineas) { const e = emisor0((lineas || []).map(l => P.limpiar(l))); return e ? e.replace(/^(\S{1,2}\s+)+(?=\S{3,})/, '').replace(/\s+[-–]?\s*[A-Z]{1,2}$/, '').trim() : e; };
+  /* renglones fuera del cuerpo (encabezado antes de la fila de títulos; pie desde «Bultos», «Transporte», «Recibí conforme», «Total») */
+  const NOITEM = /^(av\.?|avda\.?|avenida|calle|domicilio|direcci[oó]n|localidad|señor(es)?|sr(es)?\.?|cliente|orden de compra|o\.?\s?c\.?\s|ing(\.|resos)?\s*brutos|iva\b|i\.v\.a|condici[oó]n|transporte|bultos|recib[ií]|aclaraci|firma|observaci|c\.?a\.?[ie]\.?\s|lugar de entrega|entregar en)/i;
+  const TEL = /\btel(\.|[eé]fono)?\s*:?\s*\(?\d{2,5}\)?[\s-]*\d{3}/i;
+  const doc0 = P._doc0;
+  P._doc0 = function (texto) {
+    const ls = String(texto || '').split(/\r?\n/), n = ls.map(l => U.norm(P.limpiar(l)));
+    const tit = n.findIndex(l => ((l.match(/\b(cant|cantidad|descrip\w*|detalle|articulo|codigo|cod|u\.?\s?m|unidad|precio|importe|p\.?\s?unit\w*)\b/g) || []).length >= 2));
+    let pie = -1; if (tit >= 0) pie = n.findIndex((l, i) => i > tit && /^(bultos|transporte|recib|firma|aclaraci|son pesos|observaci|(importe )?total\b|sub ?-?total)/.test(l));
+    const fuera = new Set(); ls.forEach((l, i) => { const lt = P.limpiar(l).trim(); if ((tit >= 0 && i < tit) || (pie >= 0 && i >= pie) || NOITEM.test(lt) || TEL.test(lt)) fuera.add(l.replace(/\t/g, '   ')); });
+    if (!fuera.size) return ajustarDoc(doc0(texto));
+    const L = P.linea; P.linea = function (raw) { return fuera.has(raw) ? null : L.apply(this, arguments); };
+    try { return ajustarDoc(doc0(texto)); } finally { P.linea = L; }
+  };
+  /* si ningún renglón tiene precio e importe y la mayoría termina en un número «redondo» (6,00 · 1.00 · 24,00), esa columna es la cantidad */
+  function ajustarDoc(o) {
+    if (!o || !o.lineas || o.lineas.length < 2) return o;
+    const conPrecio = o.lineas.filter(l => l.pu != null && l.imp != null).length, solo = o.lineas.filter(l => l.imp != null && l.pu == null);
+    const redondo = v => Math.abs(v * 4 - Math.round(v * 4)) < 1e-6 && v > 0 && v < 1e5;
+    if (conPrecio || solo.length < Math.max(2, o.lineas.length * 0.6) || !solo.every(l => redondo(l.imp))) return o;
+    o.lineas = o.lineas.map(l => {
+      if (!(l.imp != null && l.pu == null)) return l;
+      const tk = P.limpiar(l.raw).trim().split(/\s+/), last = tk.pop(), cod = esCod(tk[0]) && tk.length >= 3 ? tk.shift() : null, nv = num(last);
+      const r2 = orig(last.replace(/[.,]0+$/, '') + '   ' + tk.join(' ')); if (!r2 || !nv) return l;
+      Object.assign(r2, { raw: l.raw, n: l.n, k: l.k, cod: cod || r2.cod, cant: nv.v, imp: null, pu: null, pos: 'fin', conf: Math.min(0.75, r2.conf || 0.6), colCant: true }); return r2;
+    });
+    return o;
+  }
+  /* parecido de descripciones con palabras pegadas por el lector («CORREAENVA-42» = «CORREA EN V A-42») */
+  const sim0 = Aprende.sim.bind(Aprende);
+  Aprende.sim = function (a, b) {
+    const s = sim0(a, b), sq = x => U.norm(String(x || '')).replace(/[^a-z0-9]/g, ''), A = sq(a), B = sq(b); if (A.length < 6 || B.length < 6) return s;
+    if (A === B) return Math.max(s, 0.97);
+    const bi = x => { const o = new Map(); for (let i = 0; i < x.length - 1; i++) { const g = x.slice(i, i + 2); o.set(g, (o.get(g) || 0) + 1); } return o; }, ba = bi(A), bb = bi(B); let inter = 0; ba.forEach((v, g) => { inter += Math.min(v, bb.get(g) || 0); });
+    const d = 2 * inter / (A.length - 1 + B.length - 1), nA = A.match(/\d+/g) || [], nB = B.match(/\d+/g) || [];
+    const numsOk = !nA.length || !nB.length || nA.every(x => nB.includes(x));
+    return numsOk && d >= 0.8 ? Math.max(s, Math.round(d * 0.95 * 100) / 100) : s;
+  };
+})();
+
+/* ---------- 3.8.5 · Sin Microsoft 365 · «Actualizar» · respaldos automáticos · sincronización más rápida ----------
+   · El trabajo compartido de Microsoft 365 se quitó: varios teléfonos trabajan juntos con la nube de GSA (Firebase). Un teléfono que lo
+     tenía configurado sigue con todos sus datos; se avisa una sola vez.
+   · Botón «Actualizar» arriba: sube lo pendiente, renueva la escucha y compara todo con la nube (como mucho una comparación completa
+     cada 2 minutos; sin nube, vuelve a leer los datos del teléfono).
+   · Respaldos automáticos: una copia por día en este teléfono (los últimos 7), en el mismo formato Excel de la copia manual, para
+     descargarla o restaurarla. */
+(function () {
+  /* ================= Microsoft 365 fuera ================= */
+  Sync.activo = () => false;
+  const syncLoad = Sync.load.bind(Sync);
+  Sync.load = async function () {
+    await syncLoad();
+    try {
+      const pausa = await Meta.get('syncCfgPausa');
+      if (Sync.cfg || pausa) { S.msQuitado = (Sync.cfg && Sync.cfg.nombre) || (pausa && pausa.cfg && pausa.cfg.nombre) || 'la carpeta compartida'; Sync.cfg = null; for (const k of ['syncCfg', 'syncCfgPausa', 'syncEpoca', 'syncSeen', 'syncHash', 'syncDevs', 'syncSt']) await Meta.set(k, null); }
+    } catch (e) { console.error(e); }
+  };
+  NubeEsp.pausarMS = async () => false; NubeEsp.volverMS = async () => false;
+  try { Object.defineProperty(NubeUI, '_msPausa', { get: () => false, set() { }, configurable: true }); } catch (_) { }
+  openSync = function () { NubeUI.abrir(); };
+  A['sync-open'] = () => NubeUI.abrir(); A['sync-now'] = () => Actualizar.ahora(); A['sync-relogin'] = () => NubeUI.abrir();
+  const avisarMS = () => {
+    if (!S.msQuitado || Layer.stack.length) return; const nom = S.msQuitado; S.msQuitado = null;
+    Layer.open(overlay(`<h3>Microsoft 365 ya no se usa</h3><p>Este teléfono compartía el inventario por Microsoft 365 («${ESC(nom)}»). Esa conexión se quitó de GSA: <b>todos tus datos siguen en este teléfono</b>.</p>
+      <p>Para trabajar con varios teléfonos a la vez usá la nube de GSA: <b>Opciones → Nube y sincronización</b> → crear un espacio e invitar con un QR.</p>
+      <div class="btnrow"><button class="btn primary" data-act="nube-abrir">Ir a Nube y sincronización</button><button class="btn ghost" data-act="layer-close">Más tarde</button></div>`, 'center'));
+  };
+  A['nube-abrir'] = () => { Layer.closeTop(); NubeUI.abrir(); };
+
+  /* ================= Actualizar ================= */
+  window.Actualizar = {
+    girando: false, _full: 0,
+    btn() { return `<button class="ib hb hbref${Actualizar.girando ? ' gira' : ''}" data-act="actualizar" aria-label="Actualizar" title="Actualizar">${ICON.refresh || '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3.9L20 16"/><path d="M20 20v-4h-4"/></svg>'}</button>`; },
+    pintar() { document.querySelectorAll('.hbref').forEach(b => b.classList.toggle('gira', Actualizar.girando)); },
+    async ahora() {
+      if (Actualizar.girando) return; Actualizar.girando = true; Actualizar.pintar(); const t0 = Date.now();
+      try {
+        if (Nube.activa() && NubeSync.ok) {
+          if (navigator.onLine === false) { toast('Sin conexión: lo que cargues queda guardado en este teléfono y se sube solo cuando vuelva Internet.', 'warn', 4500); return; }
+          if (!NubeAuth.user) { toast('La sesión de Google está cerrada: entrá de nuevo para sincronizar.', 'warn'); NubeUI.abrir(); return; }
+          NubeSync.cerrar(); await NubeSync.run('conciliar');
+          if (Date.now() - Actualizar._full > 120000 && Nube.v.epoca && Nube.v.epoca.id) {
+            Actualizar._full = Date.now(); const docs = await NubeSync.bajarTodo(Nube.v.epoca.id);
+            NubeSync.encolar(docs.map(d => Object.assign({ existe: true }, d))); await NubeSync.aplicarBuf();
+          }
+          const e = NubeSync.estado;
+          toast(e === 'sincronizado' ? 'Actualizado: este teléfono tiene lo último de todos.' : e === 'pendientes' ? 'Actualizado. Quedan cambios por subir: se reintenta solo.' : 'No se pudo actualizar del todo: ' + (NubeSync.ultErr || 'se reintenta solo.'), e === 'sincronizado' ? 'ok' : 'warn');
+        } else {
+          await Repo.load(); await Analytics.load(); toast(Nube.vinculado() && Nube.local() ? 'Actualizado. Estás trabajando solo en este teléfono (sin la nube).' : 'Actualizado.', 'ok');
+        }
+      } catch (e) { fail(e); }
+      finally { await new Promise(r => setTimeout(r, Math.max(0, 600 - (Date.now() - t0)))); Actualizar.girando = false; render(); }
+    }
+  };
+  A.actualizar = () => Actualizar.ahora();
+
+  /* ================= más «en vivo» ================= */
+  NubeSync.touch = function () { if (!Nube.activa() || NubeSync.aplicando) return; NubeSync.pintar(); NubeSync.later(700); };
+  const enc = NubeSync.encolar.bind(NubeSync);
+  NubeSync.encolar = function (l) { enc(l); clearTimeout(NubeSync.bufT); NubeSync.bufT = setTimeout(() => NubeSync.aplicarBuf().catch(e => console.error(e)), 200); };
+  /* al volver a la app o recuperar Internet: se renueva la escucha (los celulares la cortan en segundo plano) */
+  let oculto = 0;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') oculto = Date.now(); else if (oculto && Date.now() - oculto > 60000 && Nube.activa() && NubeSync.ok) { NubeSync.cerrar(); NubeSync.later(300); } });
+  setInterval(() => { if (Nube.activa() && NubeSync.ok && document.visibilityState === 'visible' && (NubeOps.cuenta.pendiente || !NubeSync.subs.length)) NubeSync.run('periodica').catch(e => console.error(e)); }, 30000);
+
+  /* ================= respaldos automáticos ================= */
+  window.Respaldo = {
+    MAX: 7,
+    async lista() { const l = await Meta.get('bkList'); return Array.isArray(l) ? l : []; },
+    async crear(motivo) {
+      const d = await Exporter.collect(), at = U.localISO(), dia = at.slice(0, 10), { sheets } = Exporter.buildSheets(d, 'AUTO-' + dia, at), buf = await Xlsx.build(sheets);
+      const blob = buf instanceof Blob ? buf : new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      await Meta.set('bk:' + dia, blob);
+      let l = (await Respaldo.lista()).filter(x => x.dia !== dia); l.unshift({ dia, at, bytes: blob.size, items: (d.items || []).length, motivo: motivo || 'automático' });
+      const fuera = l.slice(Respaldo.MAX); l = l.slice(0, Respaldo.MAX); for (const x of fuera) await Meta.set('bk:' + x.dia, null);
+      await Meta.set('bkList', l); return l[0];
+    },
+    async hoy() {
+      try { if (!S.dbOk || S.busy || UI.importing || !S.items.length) return; const l = await Respaldo.lista(); if (l[0] && l[0].dia === U.dateKey()) return; await Respaldo.crear(); }
+      catch (e) { console.error('respaldo', e); }
+    },
+    async archivo(dia) { const b = await Meta.get('bk:' + dia); if (!b) throw new UserError('Ese respaldo ya no está en este teléfono.'); return new File([b], `GSA_respaldo_${dia}.xlsx`, { type: b.type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); },
+    async abrir() {
+      const l = await Respaldo.lista(), adm = Modo.admin();
+      const filas = l.map(x => `<div class="bk3"><div><b>${U.fmtDate(x.dia)}</b><small>${U.fmtDateTime(x.at).slice(-5)} · ${x.items} ${U.plural(x.items, 'ítem', 'ítems')} · ${Math.max(1, Math.round(x.bytes / 1024))} KB</small></div>
+        <button class="btn ghost sm" data-act="bk-bajar" data-v="${x.dia}">Descargar</button>${adm ? `<button class="btn outline sm" data-act="bk-restaurar" data-v="${x.dia}">Restaurar</button>` : ''}</div>`).join('');
+      Layer.open(overlay(`<h3>Respaldos automáticos</h3><p class="fn">Cada día este teléfono guarda solo una copia completa del inventario (los últimos ${Respaldo.MAX} días), en el mismo Excel de la copia de seguridad. ${Nube.vinculado() ? 'Además, los datos están en la nube y en cada teléfono del espacio.' : ''}</p>
+        ${filas || '<p class="fn">Todavía no hay respaldos: el primero se hace hoy, unos segundos después de abrir la app.</p>'}
+        <div class="btnrow"><button class="btn primary" data-act="bk-ahora">Hacer uno ahora</button><button class="btn ghost" data-act="layer-close">Cerrar</button></div>`, 'center'));
+    }
+  };
+  A['bk-abrir'] = () => Respaldo.abrir().catch(fail);
+  A['bk-ahora'] = async () => { try { showBusy('Guardando el respaldo…'); await Respaldo.crear('a mano'); hideBusy(); Layer.closeTop(); toast('Respaldo guardado en este teléfono.', 'ok'); await Respaldo.abrir(); } catch (e) { hideBusy(); fail(e); } };
+  A['bk-bajar'] = async el => { try { const f = await Respaldo.archivo(el.dataset.v), u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); } catch (e) { fail(e); } };
+  A['bk-restaurar'] = async el => { try { const f = await Respaldo.archivo(el.dataset.v); Layer.closeAllThen ? Layer.closeAllThen(() => analyzeImport(f).catch(fail)) : await analyzeImport(f); } catch (e) { fail(e); } };
+
+  /* arranque: respaldo del día y aviso de Microsoft 365 */
+  const des = NubeArranque.despues.bind(NubeArranque);
+  NubeArranque.despues = async function () { const r = await des(); setTimeout(avisarMS, 900); setTimeout(() => Respaldo.hoy(), 15000); return r; };
+  setInterval(() => { if (document.visibilityState === 'visible') Respaldo.hoy(); }, 30 * 60e3);
+})();
+
+/* ---------- «Tus espacios»: primero el último que se usó en este teléfono, después el más reciente ---------- */
+(function () {
+  const des = NubeEsp.desvincular.bind(NubeEsp), mis = NubeEsp.misEspacios.bind(NubeEsp);
+  NubeEsp.desvincular = async function () {
+    try { if (Nube.vinculado() && Nube.v && Nube.v.ws) await Meta.set('nubeUltWs', Nube.v.ws); } catch (e) { console.warn(e); }
+    return des();
+  };
+  NubeEsp.misEspacios = async function () {
+    const l = await mis(); let ult = null; try { ult = await Meta.get('nubeUltWs'); } catch (e) {}
+    return l.map((x, i) => ({ x, i })).sort((a, b) => (b.x.ws === ult) - (a.x.ws === ult) || a.i - b.i).map(o => o.x);
+  };
+})();
+
+/* =====================================================================
+   GSA 3.8.6 · TIEMPOS DE ENTREGA POR PROVEEDOR
+   Cada proveedor tiene sus indicadores, calculados con sus pedidos (desde «Pedido realizado» hasta la primera entrega):
+     · Puntualidad: % de pedidos que llegaron dentro del plazo (el máximo cargado por el administrador o, si no hay,
+       la mediana medida + 25 % con un mínimo de 3 días).
+     · Atraso promedio: cuántos días pasaron del plazo los que llegaron tarde.
+     · Previsibilidad: cuánto varían los plazos (rango entre cuartiles ÷ mediana; con menos de 4 pedidos, máximo − mínimo).
+     · Tendencia: la mediana de los últimos 3 pedidos contra la de los anteriores (mejora, empeora o se mantiene).
+     · En camino: pedidos abiertos, cuántos pasaron su máximo y cuándo es la próxima llegada probable.
+   Tiempos cargados por el administrador (mínimo, mediana y máximo): se guardan con el aprendizaje (Meta 'aprende', lista
+   «plz»), viajan con la nube y con el Excel (hoja APRENDIZAJE REGLAS, tipo «plazo») y pasan a ser los del proveedor:
+     · la ventana de llegada de los pedidos en camino usa esos tiempos;
+     · el P.P. inteligente los toma como plazo del proveedor (punto de partida de cada artículo, que se sigue
+       corrigiendo con los pedidos propios del artículo, igual que antes con lo medido).
+   «Volver a lo medido» los quita y todo vuelve a usar lo que midió la app.
+   ===================================================================== */
+if (!Aprende.TIPOS.includes('plz')) Aprende.TIPOS.push('plz');
+(function () { const ld = Aprende.load.bind(Aprende); Aprende.load = async function () { await ld(); if (!Array.isArray(Aprende.d.plz)) Aprende.d.plz = []; }; })();
+if (!Array.isArray(Aprende.d.plz)) Aprende.d.plz = [];
+
+const ProvPlz = {
+  lista() { return (Array.isArray(Aprende.d.plz) ? Aprende.d.plz : []).filter(x => x && x.estado === 'activa'); },
+  de(k) { if (!k) return null; const l = ProvPlz.lista().filter(x => Prov.key(x.prov) === k).sort((a, b) => String(b.mod).localeCompare(String(a.mod))); return l[0] || null; },
+  /* números enteros de días, mínimo ≤ mediana ≤ máximo, entre 1 y 365 */
+  validar(o) {
+    const n = (v, t) => { const s = String(v == null ? '' : v).trim(); if (!/^\d{1,3}$/.test(s)) throw new UserError(`${t}: escribí una cantidad entera de días.`); const x = +s; if (x < 1 || x > 365) throw new UserError(`${t}: tiene que estar entre 1 y 365 días.`); return x; };
+    const min = n(o.min, 'Mínimo'), med = n(o.med, 'Mediana'), max = n(o.max, 'Máximo');
+    if (min > med) throw new UserError('El mínimo no puede ser mayor que la mediana.');
+    if (med > max) throw new UserError('La mediana no puede ser mayor que el máximo.');
+    return { min, med, max };
+  },
+  inval() { Prov.inval(); Prov._iplM = null; if (typeof ProvRel !== 'undefined') ProvRel._c.clear(); if (typeof Modelo !== 'undefined') { Modelo._c.clear(); if (Modelo._cp) Modelo._cp.clear(); if (Modelo._pl) Modelo._pl.clear(); } },
+  async guardar(nombre, o) {
+    const v = ProvPlz.validar(o), k = Prov.key(nombre), now = U.localISO();
+    if (!k) throw new UserError('El proveedor no tiene nombre.');
+    ProvPlz.lista().filter(x => Prov.key(x.prov) === k).forEach(x => { x.estado = 'corregida'; x.mod = now; });
+    const a = { id: U.uid('PZ'), prov: String(nombre).trim().slice(0, 80), min: v.min, med: v.med, max: v.max, creado: now, mod: now, estado: 'activa', por: Aprende.quien() };
+    Aprende.d.plz.push(a); Aprende.log('plazo', 'proveedor', a.id, `${a.prov}: mínimo ${v.min} · mediana ${v.med} · máximo ${v.max} días`);
+    await Aprende.save(); ProvPlz.inval(); return a;
+  },
+  async quitar(k) {
+    const now = U.localISO(); let n = 0;
+    ProvPlz.lista().filter(x => Prov.key(x.prov) === k).forEach(x => { x.estado = 'eliminada'; x.mod = now; n++; Aprende.log('plazo', 'proveedor', x.id, `${x.prov}: vuelve a lo medido`); });
+    if (n) { await Aprende.save(); ProvPlz.inval(); } return n;
+  },
+  /* plazo del proveedor como lo usa el modelo: promedio y desvío de una distribución mínimo–mediana–máximo (PERT) */
+  modelo(o) { return { L: (o.min + 4 * o.med + o.max) / 6, s: Math.max((o.max - o.min) / 6, 0.1 * o.med) }; }
+};
+
+/* ---------- el proveedor con tiempos cargados: punto de partida de cada artículo y ventana de llegada ---------- */
+(function () {
+  const prior = Prov.prior.bind(Prov), llegada = Prov.llegada.bind(Prov);
+  Prov.prior = function (it) {
+    const o = it && it.proveedor ? ProvPlz.de(Prov.key(it.proveedor)) : null;
+    if (!o) return prior(it);
+    const p = Prov.mapa().get(Prov.key(it.proveedor)), m = ProvPlz.modelo(o);
+    return { L: m.L, s: m.s, n: 3, med: o.med, min: o.min, max: o.max, nombre: p ? p.nombre : it.proveedor, manual: true, at: o.mod };
+  };
+  Prov.llegada = function (it) {
+    const r = llegada(it); if (!r || !it) return r;
+    const o = ProvPlz.de(Prov.key(it.proveedor)); if (!o) return r;
+    const ref = Modelo.refPedido(it), D = 864e5, t = Date.now(); if (!isFinite(ref)) return r;
+    return Object.assign({}, r, { desde: ref + o.min * D, hasta: ref + o.max * D, prob: ref + o.med * D, med: o.med, mn: o.min, mx: o.max, hoy: Math.abs(ref + o.med * D - t) < D, manual: true });
+  };
+  /* 3.7.0: el P.P. usa el plazo en escala logarítmica: mediana = la cargada; mínimo y máximo ≈ percentiles 5 y 95; pesa como 3 pedidos */
+  if (typeof Prov.priorLog === 'function') {
+    const pl0 = Prov.priorLog.bind(Prov);
+    Prov.priorLog = function (it) {
+      const o = it && it.proveedor ? ProvPlz.de(Prov.key(it.proveedor)) : null; if (!o) return pl0(it);
+      const p = Prov.mapa().get(Prov.key(it.proveedor)), sd = Math.max(0.05, (Math.log(o.max) - Math.log(o.min)) / (2 * 1.645));
+      return { th: Math.log(o.med), v: sd * sd, n: 3, nombre: p ? p.nombre : it.proveedor, manual: true };
+    };
+  }
+  /* el texto de dónde sale el plazo dice que son los tiempos cargados (no «pedidos de otros artículos») */
+  const fx = r => { if (r && typeof r.fuente === 'string') r.fuente = r.fuente.replace(/(\d+) (pedido|pedidos) de otros artículos de «([^»]*)»/, (m, n, w, nom) => ProvPlz.de(Prov.key(nom)) ? `los tiempos cargados para «${nom}»` : m).replace(/proveedor «([^»]*)» \((\d+) (pedido|pedidos) de otros artículos\)/, (m, nom) => ProvPlz.de(Prov.key(nom)) ? `tiempos cargados para «${nom}»` : m); return r; };
+  const mp = Modelo.plazo.bind(Modelo); Modelo.plazo = function (it) { return fx(mp(it)); };
+})();
+
+/* ---------- indicadores ---------- */
+const ProvInd = {
+  med(a) { const s = a.slice().sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; },
+  q(a, p) { const s = a.slice().sort((x, y) => x - y); if (!s.length) return null; const i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); },
+  r1(x) { return x == null || !isFinite(x) ? null : Math.round(x * 10) / 10; },
+  of(k, now = Date.now()) {
+    const p = Prov.mapa().get(k); if (!p) return null;
+    const man = ProvPlz.de(k), occ = p.occ.filter(o => o.dias > 0), ds = occ.map(o => o.dias), st = p.st;
+    const usa = man ? { min: man.min, med: man.med, max: man.max, fuente: 'admin', at: man.mod, por: man.por } : st ? { min: st.min, med: st.med, max: st.max, fuente: 'medido', n: st.n } : null;
+    const lim = man ? man.max : st ? Math.max(st.med * 1.25, st.med + 3) : null;
+    const tarde = lim == null ? [] : ds.filter(d => d > lim), aTiempo = lim == null ? null : ds.length - tarde.length;
+    const punt = lim == null || !ds.length ? null : Math.round(100 * aTiempo / ds.length);
+    const atraso = tarde.length ? ProvInd.r1(tarde.reduce((s, d) => s + d - lim, 0) / tarde.length) : 0;
+    let prev = null; if (ds.length >= 2) { const m = ProvInd.med(ds), disp = ds.length >= 4 ? ProvInd.q(ds, 0.75) - ProvInd.q(ds, 0.25) : Math.max(...ds) - Math.min(...ds), cv = m > 0 ? disp / m : 0;
+      prev = { cv: ProvInd.r1(cv), nivel: cv <= 0.25 ? 'ok' : cv <= 0.6 ? 'warn' : 'bad', t: cv <= 0.25 ? 'Previsible' : cv <= 0.6 ? 'Variable' : 'Impredecible' }; }
+    /* p.occ está de más reciente a más antiguo */
+    let tend = null; if (ds.length >= 4) { const ult = ProvInd.med(ds.slice(0, 3)), ant = ProvInd.med(ds.slice(3)), dif = ult - ant, rel = ant > 0 ? dif / ant : 0;
+      tend = Math.abs(dif) >= 2 && Math.abs(rel) >= 0.15 ? (dif < 0 ? { k: 'mejora', t: 'Mejora', d: `los últimos 3 pedidos tardaron ${Q.f(ProvInd.r1(ult))} d (antes ${Q.f(ProvInd.r1(ant))} d)`, cls: 'ok' } : { k: 'empeora', t: 'Empeora', d: `los últimos 3 pedidos tardaron ${Q.f(ProvInd.r1(ult))} d (antes ${Q.f(ProvInd.r1(ant))} d)`, cls: 'bad' })
+        : { k: 'estable', t: 'Estable', d: `últimos 3: ${Q.f(ProvInd.r1(ult))} d · antes: ${Q.f(ProvInd.r1(ant))} d`, cls: 'neutral' }; }
+    const camino = p.items.filter(i => Repo.group(i.grupoId) && i.pedidoEn && i.pedidoFaltan > 0).map(it => ({ it, l: Prov.llegada(it) })).filter(x => x.l);
+    const atr = camino.filter(x => now > x.l.hasta).map(x => Object.assign(x, { atraso: Math.floor((now - x.l.hasta) / 864e5) }));
+    const prox = camino.filter(x => !(now > x.l.hasta)).sort((a, b) => a.l.prob - b.l.prob)[0] || null;
+    return { p, man, st, usa, lim: lim == null ? null : ProvInd.r1(lim), n: ds.length, aTiempo, tarde: tarde.length, punt, atraso, prev, tend, camino, atr, prox };
+  },
+  nivel(v) { return v == null ? 'neutral' : v >= 85 ? 'ok' : v >= 65 ? 'warn' : 'bad'; },
+  /* bloque para la ficha del proveedor */
+  html(k) {
+    const x = ProvInd.of(k); if (!x) return ''; const adm = Modo.admin(), d = v => v == null ? '—' : Q.f(v) + ' d';
+    const fuente = !x.usa ? 'Sin pedidos medidos todavía: la app usa el plazo de cada artículo.' : x.usa.fuente === 'admin' ? `Cargados por el administrador${x.usa.por ? ' (' + ESC(x.usa.por) + ')' : ''} el ${U.fmtDate(x.usa.at)}. Se usan para la fecha de llegada y como plazo del proveedor en el P.P.` : `Medidos con ${x.usa.n} ${U.plural(x.usa.n, 'pedido', 'pedidos')}.`;
+    const medido = x.man && x.st ? `<p class="fn">Medido por la app: mínimo ${d(x.st.min)} · mediana ${d(x.st.med)} · máximo ${d(x.st.max)} (${x.st.n} ${U.plural(x.st.n, 'pedido', 'pedidos')}).</p>` : '';
+    const card = (t, v, cls, sub) => `<div class="pi3 ${cls}"><small>${t}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+    const cards = [
+      card('Puntualidad', x.punt == null ? '—' : x.punt + ' %', ProvInd.nivel(x.punt), x.punt == null ? 'sin pedidos medidos' : `${x.aTiempo} de ${x.n} dentro de ${d(x.lim)}`),
+      card('Atraso promedio', x.punt == null ? '—' : x.tarde ? '+' + d(x.atraso) : 'Sin atrasos', x.tarde ? (x.atraso > 7 ? 'bad' : 'warn') : x.punt == null ? 'neutral' : 'ok', x.tarde ? `${x.tarde} ${U.plural(x.tarde, 'pedido llegó tarde', 'pedidos llegaron tarde')}` : ''),
+      card('Previsibilidad', x.prev ? x.prev.t : '—', x.prev ? x.prev.nivel : 'neutral', x.prev ? `variación ${Math.round(x.prev.cv * 100)} % de la mediana` : 'hacen falta 2 pedidos'),
+      card('Tendencia', x.tend ? x.tend.t : '—', x.tend ? x.tend.cls : 'neutral', x.tend ? x.tend.d : 'hacen falta 4 pedidos'),
+      card('En camino', String(x.camino.length), x.atr.length ? 'bad' : 'neutral', x.atr.length ? `${x.atr.length} ${U.plural(x.atr.length, 'pasó', 'pasaron')} el máximo` : x.prox ? `próxima ~${U.fmtDate(U.localISO(new Date(x.prox.l.prob)))}` : 'ningún pedido abierto')
+    ].join('');
+    const atr = x.atr.length ? `<ul class="rsl">${x.atr.map(a => `<li><b>${ESC(a.it.descripcion)}</b> · pedido el ${U.fmtDate(a.it.pedidoEn)} · ${a.atraso} ${U.plural(a.atraso, 'día', 'días')} después del máximo</li>`).join('')}</ul>` : '';
+    return `<section class="pi3w" data-pi3="${ESC(k)}"><h4 class="h43">Tiempos de entrega${x.man ? ' <span class="chip info">cargados</span>' : ''}</h4>
+      <div class="pvcg big"><div><small>Mínimo</small><b>${d(x.usa && x.usa.min)}</b></div><div><small>Mediana</small><b>${d(x.usa && x.usa.med)}</b></div><div><small>Máximo</small><b>${d(x.usa && x.usa.max)}</b></div><div><small>Pedidos</small><b>${x.n}</b></div></div>
+      <p class="fn">${fuente}</p>${medido}
+      <div class="pi3g">${cards}</div>${atr}
+      ${adm ? `<div class="btnrow left"><button class="btn outline sm" data-act="pz-edit" data-v="${ESC(k)}">${ICON.edit || '✎'} Editar tiempos</button>${x.man ? `<button class="btn ghost sm" data-act="pz-quitar" data-v="${ESC(k)}">Volver a lo medido</button>` : ''}</div>` : ''}</section>`;
+  },
+  chips(k) {
+    const x = ProvInd.of(k); if (!x) return '';
+    const c = [];
+    if (x.punt != null) c.push(`<span class="chip ${ProvInd.nivel(x.punt)}">A tiempo ${x.punt} %</span>`);
+    if (x.tend && x.tend.k !== 'estable') c.push(`<span class="chip ${x.tend.cls}">${x.tend.k === 'mejora' ? '↓' : '↑'} ${x.tend.t}</span>`);
+    if (x.atr.length) c.push(`<span class="chip bad">${x.atr.length} ${U.plural(x.atr.length, 'atrasado', 'atrasados')}</span>`);
+    if (x.man) c.push('<span class="chip info">Tiempos cargados</span>');
+    return c.join('');
+  }
+};
+
+/* lista de proveedores: mínimo, mediana y máximo que usa la app (los cargados si los hay) e indicadores en chips */
+provListHtml = (f => function () {
+  let html = f();
+  return html.replace(/<button class="pvc"([^>]*) data-act="prov-open" data-v="([^"]*)">([\s\S]*?)<\/button>/g, (m, pre, kv, body) => {
+    const k = kv.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    const x = ProvInd.of(k); if (!x) return m;
+    let b = body;
+    if (x.man) b = b.replace(/<div class="pvcg">[\s\S]*?<\/div><\/div>/, `<div class="pvcg"><div><small>Mediana</small><b>${x.man.med} d</b></div><div><small>Mínimo</small><b>${x.man.min} d</b></div><div><small>Máximo</small><b>${x.man.max} d</b></div><div><small>Pedidos</small><b>${x.n}</b></div></div>`);
+    const ch = ProvInd.chips(k);
+    b = /<div class="chips">/.test(b) ? b.replace('<div class="chips">', `<div class="chips">${ch}`) : b + `<div class="chips">${ch}</div>`;
+    return `<button class="pvc"${pre} data-act="prov-open" data-v="${kv}">${b}</button>`;
+  });
+})(provListHtml);
+
+/* ficha del proveedor: el bloque de tiempos e indicadores va arriba */
+openProvDetail = (f => function (k) {
+  f(k);
+  try {
+    const top = Layer.stack.length ? Layer.stack[Layer.stack.length - 1] : null, n = top && (top.el || top.n || top.node) || document.querySelector('#layer .sheet:last-of-type') || document.querySelector('#layer .sheet');
+    const root = n && n.querySelector ? n : document.querySelector('#layer .sheet');
+    if (!root || root.querySelector('[data-pi3]')) return;
+    const h = ProvInd.html(k); if (!h) return;
+    const ref = root.querySelector('.rl3w');
+    if (ref) ref.insertAdjacentHTML('afterend', h); else { const h3 = root.querySelector('h3'); if (h3) h3.insertAdjacentHTML('afterend', h); }
+  } catch (e) { console.error(e); }
+})(openProvDetail);
+
+Object.assign(A, {
+  async 'pz-edit'(el) {
+    if (!(await Admin.pedir('Cargar los tiempos de entrega de un proveedor es una tarea del administrador.'))) return;
+    const k = el.dataset.v, p = Prov.mapa().get(k); if (!p) return;
+    const x = ProvInd.of(k), v = x.man || (x.st ? { min: x.st.min, med: x.st.med, max: x.st.max } : { min: '', med: '', max: '' });
+    const n = overlay(`<h3>Tiempos de entrega</h3><p class="fn"><b>${ESC(p.nombre)}</b>: cuántos días tarda desde que se hace el pedido hasta que llega. ${x.st ? `Lo que midió la app: mínimo ${x.st.min} · mediana ${x.st.med} · máximo ${x.st.max} días (${x.st.n} ${U.plural(x.st.n, 'pedido', 'pedidos')}).` : 'Todavía no hay pedidos medidos de este proveedor.'}</p>
+      <form autocomplete="off" class="pz3f"><div class="pz3r"><label class="fld">Mínimo<input name="min" inputmode="numeric" maxlength="3" value="${ESC(String(v.min))}" required></label><label class="fld">Mediana<input name="med" inputmode="numeric" maxlength="3" value="${ESC(String(v.med))}" required></label><label class="fld">Máximo<input name="max" inputmode="numeric" maxlength="3" value="${ESC(String(v.max))}" required></label></div>
+      <p class="fn">La mediana es lo más habitual; el máximo es hasta cuándo se lo considera a tiempo. Con estos tiempos la app calcula cuándo llega cada pedido y los usa como plazo del proveedor en el P.P. (cada artículo lo sigue corrigiendo con sus propios pedidos).</p>
+      <p class="fn pz3err" hidden style="color:var(--bad)"></p>
+      <div class="btnrow"><button class="btn primary" type="submit">${ICON.check} Guardar</button><button class="btn ghost" type="button" data-act="layer-close">Cancelar</button></div></form>`, 'center'); Layer.open(n);
+    n.querySelector('form').addEventListener('submit', async ev => { ev.preventDefault(); const f = ev.target, er = n.querySelector('.pz3err');
+      try { await ProvPlz.guardar(p.nombre, { min: f.min.value, med: f.med.value, max: f.max.value }); Layer.close(n._h); Layer.closeAllThen(() => { render(); openProvDetail(k); }); toast('Guardado: la app usa estos tiempos para este proveedor'); }
+      catch (e) { if (e instanceof UserError) { er.textContent = e.message; er.hidden = false; } else fail(e); } });
+  },
+  async 'pz-quitar'(el) {
+    if (!(await Admin.pedir('Cambiar los tiempos de entrega de un proveedor es una tarea del administrador.'))) return;
+    const k = el.dataset.v; if (!(await confirmDialog({ title: 'Volver a lo medido', msg: 'Se quitan los tiempos cargados y la app vuelve a usar los que midió con los pedidos.', yes: 'Volver a lo medido' }))) return;
+    await ProvPlz.quitar(k); Layer.closeAllThen(() => { render(); openProvDetail(k); }); toast('Listo: vuelve a usar los tiempos medidos');
+  }
+});
+
+/* =====================================================================
+   GSA 3.8.6 · LIMPIAR EL HISTORIAL ANTIGUO (con resumen, sin cambiar el estado del inventario)
+   El administrador elige una fecha (como mínimo 30 días atrás) y la autoriza con su contraseña. Lo anterior a esa fecha
+   se resume ítem por ítem:
+     · Conteos: queda el primero, el último de cada mes (o de cada semana) y el último antes de la fecha (el estado del
+       ítem a ese día). Los conteos marcados como consumo excepcional quedan siempre. Lo posterior a la fecha queda completo.
+     · Ingresos y retiros: los de cada tramo entre dos conteos que quedan se juntan en uno solo con la suma (origen
+       «resumen»). Quedan sueltos los ingresos con lote, el primero de cada pedido (mide el plazo del proveedor) y los
+       retiros excepcionales. Lo del último tramo (el que cruza la fecha) queda completo.
+   Antes de cambiar nada, cada ítem se calcula dos veces (con todo y resumido): stock registrado, lotes, plazos de los
+   pedidos, P.P., cantidad a pedir y frecuencia de conteo tienen que dar exactamente igual, y el consumo y el stock
+   estimado, con menos de 1 % de diferencia. Si el resumen por mes no lo cumple se prueba por semana; si tampoco, se dejan
+   todos los conteos y solo se juntan los movimientos; si aun así cambia algo, ese ítem queda con su historial completo.
+   No se borran ítems, grupos, proveedores ni configuración; los pedidos y el historial del P.P. quedan como están.
+   Con la nube: se sincroniza todo primero; el resultado sube como inventario nuevo del espacio (época «limpieza»); cada
+   teléfono lo adopta conservando todo lo suyo posterior a la fecha; después se borran de Firebase las versiones
+   anteriores del inventario y las operaciones de auditoría anteriores a la fecha (en tandas; si se corta o se llega al
+   límite diario de Firebase, sigue sola la próxima vez). Antes de empezar queda un respaldo completo en este teléfono.
+   ===================================================================== */
+const Limpieza = {
+  MIN: 30, _limp: null,
+  esRes(x) { return !!x && typeof x.id === 'string' && x.id.startsWith('RS-'); },
+  maxDia() { return U.addDays(U.dateKey(), -Limpieza.MIN); },
+  sugerida() { return U.addDays(U.dateKey(), -365); },
+  corte(dia) { return String(dia).slice(0, 10) + 'T00:00:00.000'; },
+  semana(iso) { const [y, m, d] = iso.slice(0, 10).split('-').map(Number), x = new Date(y, m - 1, d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return U.dateKey(x); },
+  num(n) { return Number(n || 0).toLocaleString('es-AR'); },
+  kb(b) { return b >= 1048576 ? (Math.round(b / 104857.6) / 10).toLocaleString('es-AR') + ' MB' : Math.max(1, Math.round(b / 1024)).toLocaleString('es-AR') + ' KB'; },
+  cc() { try { Flow._cc.clear(); Modelo._c.clear(); Modelo._ca.clear(); if (Modelo._cp) Modelo._cp.clear(); if (Modelo._r) Modelo._r.clear(); if (Modelo._u) Modelo._u.clear(); Lotes._c.clear(); } catch (e) { console.warn(e); } },
+  toH(recs) { return recs.slice().sort((a, b) => a.controlAt.localeCompare(b.controlAt) || a.id.localeCompare(b.id)).map(h => ({ t: h.controlAt, real: h.real, e: h.esperada, x: h.exc || null, hid: h.id })); },
+  /* lo que tiene que quedar igual (con el historial H del ítem) */
+  medir(it, H, now) {
+    const id = it.id, had = Analytics.H.has(id), prev = Analytics.H.get(id);
+    Analytics.H.set(id, H); Limpieza.cc();
+    try {
+      const d = Analytics.disponible(it), s = Analytics.stats(it, now);
+      let pp = null; try { const r = Modelo.calc(it, { now }); pp = r ? [r.s, r.sBase, r.q, !!r.pedir].join('|') : ''; } catch (e) { pp = 'error'; }
+      let fq = null; try { const f = FreqRec.calc(it); fq = f ? String(f.f == null ? f.falta || '' : f.f) : ''; } catch (e) { fq = 'error'; }
+      const lots = (Lotes.calc(it) || []).map(l => [l.num, l.vence || '', Q.r(l.cant), l.borrado ? 1 : 0].join('|')).join(';');
+      const occ = Prov.occ(it).map(o => o.en + '>' + o.at + '=' + o.dias).join(';');
+      return { d: d ? d.total : null, est: s.est, rate: s.rate, pp, fq, lots, occ };
+    } finally { if (had) Analytics.H.set(id, prev); else Analytics.H.delete(id); Limpieza.cc(); }
+  },
+  igual(a, b) {
+    const cerca = (x, y, rel, abs) => (x == null && y == null) || (x != null && y != null && isFinite(x) && isFinite(y) && Math.abs(x - y) <= Math.max(abs, rel * Math.abs(x))) || (x === Infinity && y === Infinity);
+    const dif = [];
+    if (!cerca(a.d, b.d, 0, 1e-6)) dif.push('stock registrado');
+    if (a.lots !== b.lots) dif.push('lotes');
+    if (a.occ !== b.occ) dif.push('plazos de los pedidos');
+    if (a.pp !== b.pp) dif.push('P.P. o cantidad a pedir');
+    if (a.fq !== b.fq) dif.push('frecuencia de conteo');
+    if (!cerca(a.rate, b.rate, 0.01, 1e-9)) dif.push('consumo');
+    if (!cerca(a.est, b.est, 0.01, 0.05)) dif.push('stock estimado');
+    return dif;
+  },
+  /* un ítem resumido a un nivel: 'mes' | 'semana' | 'tramo' (todos los conteos; solo se juntan los movimientos) */
+  /* Ch: hasta dónde se resumen los conteos (≤ C); los movimientos se juntan hasta C */
+  compactar(it, recs, C, nivel, Ch) {
+    Ch = Ch && Ch < C ? Ch : C;
+    const so = recs.slice().sort((a, b) => a.controlAt.localeCompare(b.controlAt) || a.id.localeCompare(b.id));
+    const old = so.filter(r => r.controlAt < C), nuevo = so.filter(r => r.controlAt >= C), vh = old.filter(r => r.controlAt < Ch);
+    let keep = old;
+    if (nivel !== 'tramo' && vh.length > 2) {
+      const key = r => nivel === 'mes' ? r.controlAt.slice(0, 7) : Limpieza.semana(r.controlAt), last = new Map();
+      vh.forEach(r => last.set(key(r), r));
+      const ks = new Set([vh[0].id, vh[vh.length - 1].id]); last.forEach(r => ks.add(r.id)); vh.forEach(r => { if (r.exc) ks.add(r.id); });
+      keep = old.filter(r => r.controlAt >= Ch || ks.has(r.id));
+    }
+    const kept = new Set(keep.map(r => r.id)), quitaH = old.filter(r => !kept.has(r.id));
+    const kts = keep.map(r => r.controlAt), base = kts.length ? kts[kts.length - 1] : null;
+    const tramo = t => { let lo = 0, hi = kts.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (t <= kts[m]) hi = m; else lo = m + 1; } return lo; };
+    const val = x => x && typeof x.at === 'string' && Q.ok(x.cant) && x.cant > 0;
+    /* hora con la que la app ubica cada ingreso (corrige los cargados justo después de contar) */
+    const corr = new Map(); Limpieza.cc(); Flow.list(it).forEach(x => corr.set(x.id, x.at)); Limpieza.cc();
+    const prim = new Map(); (Array.isArray(it.ingresos) ? it.ingresos : []).forEach(x => { if (!x || !x.pedidoEn || typeof x.at !== 'string') return; const p = prim.get(x.pedidoEn); if (!p || x.at < p.at) prim.set(x.pedidoEn, x); });
+    const primIds = new Set(Array.from(prim.values()).map(x => x.id));
+    const juntar = (lista, esIng) => {
+      const quedan = [], grupos = new Map();
+      (Array.isArray(lista) ? lista : []).forEach(x => {
+        if (!val(x)) { quedan.push(x); return; }
+        const tc = esIng ? (corr.get(x.id) || x.at) : x.at;
+        const suelto = base == null || x.at >= C || tc > base || Limpieza.esRes(x) || (esIng ? (x.lote || primIds.has(x.id)) : (x.exc || x.lote));
+        if (suelto) { quedan.push(x); return; }
+        const j = tramo(tc); let g = grupos.get(j); if (!g) grupos.set(j, g = []); g.push({ x, tc });
+      });
+      let nq = 0;
+      grupos.forEach(g => {
+        if (g.length === 1) { quedan.push(g[0].x); return; }
+        const at = g.reduce((m, y) => y.tc > m ? y.tc : m, ''), cant = Q.r(g.reduce((s, y) => s + y.x.cant, 0)), desde = g.reduce((m, y) => !m || y.x.at < m ? y.x.at : m, ''), hasta = g.reduce((m, y) => y.x.at > m ? y.x.at : m, '');
+        nq += g.length;
+        quedan.push(esIng ? { id: U.uid('RS'), at, cant, origen: 'resumen', pedidoEn: null, saldo: null, res: { n: g.length, desde, hasta } }
+          : { id: U.uid('RS'), at, cant, nota: `Resumen de ${g.length} retiros (${U.fmtDate(desde)} al ${U.fmtDate(hasta)})`, res: { n: g.length, desde, hasta } });
+      });
+      quedan.sort((a, b) => String(a && a.at).localeCompare(String(b && b.at)) || String(a && a.id).localeCompare(String(b && b.id)));
+      return { l: quedan, quitados: nq, nuevos: Array.from(grupos.values()).filter(g => g.length > 1).length };
+    };
+    const I = juntar(it.ingresos, true), Sx = juntar(it.salidas, false);
+    const it2 = Object.assign({}, it, { ingresos: I.l, salidas: Sx.l });
+    return { nivel, Ch, it2, recs2: keep.concat(nuevo), quitaH: quitaH.map(r => r.id), bytesH: quitaH.reduce((s, r) => s + JSON.stringify(r).length, 0),
+      nI: I.quitados, aI: I.nuevos, nS: Sx.quitados, aS: Sx.nuevos, cambia: quitaH.length > 0 || I.quitados > 0 || Sx.quitados > 0 };
+  },
+  /* qué se haría (no cambia nada) */
+  async analizar(dia) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dia || ''))) throw new UserError('Elegí la fecha.');
+    if (dia > Limpieza.maxDia()) throw new UserError(`La fecha tiene que ser de hace ${Limpieza.MIN} días o más (hasta el ${U.fmtDate(Limpieza.maxDia())}).`);
+    const C = Limpieza.corte(dia), now = Date.now(), all = await DB.getAll('historial'), por = new Map();
+    all.forEach(h => { let a = por.get(h.itemId); if (!a) por.set(h.itemId, a = []); a.push(h); });
+    const plan = [], noSe = [], niv = { mes: 0, semana: 0, tramo: 0 };
+    const tot = { h0: all.length, h1: all.length, i0: 0, i1: 0, s0: 0, s1: 0, bytes: 0 };
+    let n = 0;
+    for (const it of S.items) {
+      const recs = por.get(it.id) || [], ni = (it.ingresos || []).length, ns = (it.salidas || []).length; tot.i0 += ni; tot.s0 += ns; tot.i1 += ni; tot.s1 += ns;
+      const hayViejo = recs.some(r => r.controlAt < C) || (it.ingresos || []).some(x => x && x.at < C) || (it.salidas || []).some(x => x && x.at < C);
+      if (!hayViejo) continue;
+      const antes = Limpieza.medir(it, Limpieza.toH(recs), now); let ok = null, ult = null;
+      const prueba = (nivel, Ch) => { const c = Limpieza.compactar(it, recs, C, nivel, Ch); if (!c.cambia) return { c, sin: true }; const dif = Limpieza.igual(antes, Limpieza.medir(c.it2, Limpieza.toH(c.recs2), now)); return { c, dif }; };
+      /* conteos: el corte más reciente (de mes en mes, hasta la fecha elegida) con el que todo da igual */
+      const vie = recs.filter(r => r.controlAt < C).map(r => r.controlAt).sort();
+      if (vie.length > 2) {
+        const cands = []; let m = U.addMonth(vie[0].slice(0, 7) + '-01'); while (Limpieza.corte(m) < C) { cands.push(Limpieza.corte(m)); m = U.addMonth(m); } cands.push(C);
+        for (const nivel of ['mes', 'semana']) {
+          let lo = 0, hi = cands.length - 1, mejor = null;
+          while (lo <= hi) { const mid = (lo + hi) >> 1, r = prueba(nivel, cands[mid]); if (!r.sin && !r.dif.length && r.c.quitaH.length) { mejor = r.c; lo = mid + 1; } else { if (r.dif && r.dif.length) ult = { dif: r.dif }; hi = mid - 1; } }
+          if (mejor && (!ok || mejor.quitaH.length > ok.quitaH.length)) ok = mejor;
+          if (ok && ok.Ch === C) break;
+        }
+        if (ok && !(Limpieza.igual(antes, Limpieza.medir(ok.it2, Limpieza.toH(ok.recs2), now)).length === 0)) ok = null;
+      }
+      /* si no se puede resumir ningún conteo: solo se juntan los movimientos */
+      if (!ok) { const r = prueba('tramo', C); if (!r.sin) { if (!r.dif.length) ok = r.c; else ult = { dif: r.dif }; } }
+      if (ok && ok.nivel !== 'tramo' && !ok.quitaH.length) ok.nivel = 'tramo';
+      if (n++ % 5 === 4) await new Promise(r => setTimeout(r, 0));
+      if (ok) {
+        plan.push({ id: it.id, nombre: it.descripcion, nivel: ok.nivel, Ch: ok.Ch, quitaH: ok.quitaH, ingresos: ok.it2.ingresos, salidas: ok.it2.salidas, nH: ok.quitaH.length, nI: ok.nI, aI: ok.aI, nS: ok.nS, aS: ok.aS });
+        niv[ok.nivel]++; tot.h1 -= ok.quitaH.length; tot.i1 += ok.aI - ok.nI; tot.s1 += ok.aS - ok.nS;
+        tot.bytes += ok.bytesH + Math.max(0, JSON.stringify(it.ingresos || []).length + JSON.stringify(it.salidas || []).length - JSON.stringify(ok.it2.ingresos).length - JSON.stringify(ok.it2.salidas).length);
+      } else if (ult && ult.dif) noSe.push({ id: it.id, nombre: it.descripcion, dif: ult.dif });
+    }
+    return { dia, C, now, plan, noSe, niv, tot, items: plan.length };
+  },
+  /* contraseña SIEMPRE (aunque ya se haya entrado como administrador) */
+  clave(motivo) {
+    if (!Admins.hay()) return Admin.pedir(motivo);
+    return new Promise(res => {
+      let r = false;
+      const n = overlay(`<h3>Autorizar con la contraseña</h3><p>${motivo}</p><form autocomplete="off"><label class="fld">Contraseña de administrador<input name="pw" type="password" autocomplete="off"></label>
+        <p class="fn admerr" hidden style="color:var(--bad)">Contraseña incorrecta.</p>
+        <div class="btnrow"><button class="btn primary" type="submit">Autorizar</button><button class="btn ghost" type="button" data-act="layer-close">Cancelar</button></div></form>`, 'center');
+      Layer.open(n, () => res(r));
+      const f = n.querySelector('form'), b = f.querySelector('[type=submit]'); setTimeout(() => { try { f.pw.focus(); } catch (_) { } }, 50);
+      f.addEventListener('submit', async ev => { ev.preventDefault(); if (b.disabled) return; b.disabled = true; let a = null;
+        try { a = await Admins.identificar(f.pw.value); } catch (e) { console.error(e); } b.disabled = false;
+        if (!a) { n.querySelector('.admerr').hidden = false; f.pw.select(); return; }
+        Admin.ok = true; Admin.cuenta = a; r = true; Layer.close(n._h); });
+    });
+  },
+  /* con la nube: conexión, administrador del espacio, nada sin subir y lo último de todos los teléfonos */
+  async prepararNube() {
+    if (!Nube.vinculado()) return null;
+    if (Nube.local()) throw new UserError('Estás trabajando solo en este teléfono. Volvé a la nube para limpiar el historial: la limpieza se hace en todos los teléfonos del espacio.');
+    if (!Nube.esAdmin()) throw new UserError(`Con la nube, limpiar el historial cambia todos los teléfonos del espacio: lo hace un administrador del espacio. Tu rol es ${Nube.rolTxt()}.`);
+    if (navigator.onLine === false || !NubeAuth.user) throw new UserError('Para limpiar el historial con la nube hace falta conexión y la sesión de Google abierta.');
+    NubeSync.cerrar(); await NubeSync.run('antes de limpiar');
+    const docs = await NubeSync.bajarTodo(Nube.v.epoca.id); NubeSync.encolar(docs.map(d => Object.assign({ existe: true }, d))); await NubeSync.aplicarBuf();
+    await NubeSync.run('antes de limpiar');
+    const pend = NubeOps.cuenta ? (NubeOps.cuenta.pendiente || 0) : 0;
+    if (pend > 0 || NubeSync.estado === 'pendientes') throw new UserError('Quedan cambios de este teléfono sin subir a la nube. Esperá a que diga «sincronizado» y volvé a intentar.');
+    return true;
+  },
+  /* teléfonos del espacio que no se conectan desde antes de la fecha */
+  async dormidos(C) {
+    try { const l = await NubeFS.todos(`workspaces/${Nube.v.ws}/devices`, 200), lim = Date.parse(C);
+      return l.filter(d => d.existe && d.d && d.d.estado === 'activo' && d.id !== Nube.dev && NubeFS.ms(d.d.ultimo) && NubeFS.ms(d.d.ultimo) < lim).map(d => ({ nombre: d.d.nombre || d.d.email || 'teléfono', ultimo: NubeFS.ms(d.d.ultimo) })); }
+    catch (e) { console.warn(e); return []; }
+  },
+  async aplicar(an) {
+    if (!an || !an.plan.length) throw new UserError('No hay nada para resumir antes de esa fecha.');
+    const nube = Nube.vinculado();
+    if (nube) await Limpieza.prepararNube();
+    /* la base pudo cambiar desde el análisis: se rehace con lo de ahora */
+    const a2 = await Limpieza.analizar(an.dia); if (!a2.plan.length) throw new UserError('No hay nada para resumir antes de esa fecha.');
+    await Lock.run('Limpiando el historial', async () => {
+      try { await Respaldo.crear('antes de limpiar el historial'); } catch (e) { console.error(e); throw new UserError('No se pudo guardar el respaldo de antes de limpiar, así que no se cambió nada. Probá de nuevo.'); }
+      await Importer.snapshotTemp('limpieza del historial hasta el ' + U.fmtDate(a2.dia));
+      const quitar = []; a2.plan.forEach(p => p.quitaH.forEach(id => quitar.push(id)));
+      if (nube) NubeSync.aplicando++;
+      try {
+        await Stamp.quiet(() => DB.tx(['items', 'historial'], 'readwrite', t => {
+          const hs = t.objectStore('historial'), is = t.objectStore('items');
+          quitar.forEach(id => hs.delete(id));
+          a2.plan.forEach(p => { is.get(p.id).onsuccess = t.g(e => { const it = e.target.result; if (!it) return; it.ingresos = p.ingresos; it.salidas = p.salidas; is.put(it); }); });
+        }));
+      } finally { if (nube) NubeSync.aplicando--; }
+      const reg = { at: U.localISO(), hasta: a2.dia, por: Aprende.quien(), items: a2.plan.length, conteos: a2.tot.h0 - a2.tot.h1, ingresos: a2.tot.i0 - a2.tot.i1, retiros: a2.tot.s0 - a2.tot.s1, sin: a2.noSe.length, nube: !!nube };
+      const l = (await Meta.get('limpiezas')) || []; l.unshift(reg); await Meta.set('limpiezas', l.slice(0, 20));
+      await Repo.load(); await Analytics.load(); Limpieza.cc(); Prov.inval();
+    });
+    let nubeRes = null;
+    if (nube) {
+      const w = await NubeFS.get(`workspaces/${Nube.v.ws}`), viejas = (((w.d && w.d.epocas) || []).map(x => x && x.id).concat([Nube.v.epoca.id])).filter(Boolean);
+      Nube.v.epocaPend = { id: 'E' + NubeU.azar(14), at: U.localISO(), motivo: 'limpieza del historial hasta el ' + U.fmtDate(a2.dia), por: NubeAuth.email(), dev: Nube.dev, limp: a2.C }; await Nube.save();
+      showBusy('Subiendo el inventario resumido a la nube…');
+      try { await NubeEsp.publicarEpoca(); } finally { hideBusy(); }
+      await Meta.set('limpNube', { ws: Nube.v.ws, eps: Array.from(new Set(viejas)).filter(e => e !== Nube.v.epoca.id), hasta: a2.C, estado: 'borrando', borrados: 0, ops: 0, at: U.localISO() });
+      nubeRes = await LimpNube.seguir(true);
+    }
+    return { an: a2, nube: nubeRes };
+  }
+};
+
+/* ---------- Flow.corr: los ingresos resumidos ya están en su tramo (no se corren) ---------- */
+(function () {
+  const corr0 = Flow.corr.bind(Flow);
+  Flow.corr = function (it, l, h) {
+    if (!l.length || h.length < 2 || !l.some(Limpieza.esRes)) return corr0(it, l, h);
+    const key = 'R' + l.length + '|' + l[l.length - 1].at + '|' + l[0].at + '|' + h.length + '|' + h[h.length - 1].t + '|' + h[h.length - 1].real;
+    const c0 = Flow._cc.get(it.id); if (c0 && c0.k === key) return c0.v;
+    const out = l.map(x => x), D = 864e5;
+    for (let j = 0; j < out.length; j++) {
+      const x = out[j]; if (Limpieza.esRes(x)) continue; const tx = Date.parse(x.at); let i = -1;
+      for (let k = h.length - 1; k >= 1; k--) if (h[k].t < x.at) { i = k; break; }
+      if (i < 1 || tx - Date.parse(h[i].t) > D) continue;
+      const a = h[i - 1], b = h[i], I = Flow.sum(out, a.t, b.t), exc = b.real - (a.real + I);
+      if (exc > 0 && exc >= 0.5 * x.cant) out[j] = Object.assign({}, x, { at: U.localISO(new Date(Date.parse(b.t) - 1)), atReg: x.at, corrido: true });
+    }
+    out.sort((a, b) => a.at.localeCompare(b.at) || String(a.id).localeCompare(String(b.id)));
+    Flow._cc.set(it.id, { k: key, v: out }); return out;
+  };
+})();
+
+/* ---------- Firestore: borrar en tandas ---------- */
+NubeFS.lote = async function (l) {
+  NubeFS.vivo(); const F = NubeFS.F(), b = F.writeBatch(NubeAuth.db);
+  l.forEach(w => { const r = NubeFS.ref(w.p); if (w.op === 'delete') b.delete(r); else if (w.op === 'update') b.update(r, w.d); else if (w.merge) b.set(r, w.d, { merge: true }); else b.set(r, w.d); });
+  await b.commit();
+};
+const LimpNube = {
+  _run: null,
+  async estado() { const j = await Meta.get('limpNube'); return j && j.ws && Nube.v && j.ws === Nube.v.ws ? j : null; },
+  seguir(avisar) {
+    if (LimpNube._run) return LimpNube._run;
+    LimpNube._run = LimpNube._seguir(avisar).finally(() => { LimpNube._run = null; });
+    return LimpNube._run;
+  },
+  async _seguir(avisar) {
+    let j = await LimpNube.estado(); if (!j || j.estado === 'listo') return j;
+    if (!Nube.activa() || !Nube.esAdmin() || navigator.onLine === false || !NubeAuth.user || !NubeAuth.db) return j;
+    const ws = j.ws, cur = Nube.v.epoca && Nube.v.epoca.id, guardar = () => Meta.set('limpNube', j);
+    try {
+      for (const e of j.eps.slice()) {
+        if (e === cur) { j.eps = j.eps.filter(x => x !== e); continue; }
+        for (let vuelta = 0; vuelta < 1000; vuelta++) {
+          const l = await NubeFS.todos(`workspaces/${ws}/ep/${e}/rec`, 400); if (!l.length) break;
+          await NubeFS.lote(l.map(d => ({ op: 'delete', p: `workspaces/${ws}/ep/${e}/rec/${d.id}` }))); j.borrados += l.length; await guardar();
+        }
+        j.eps = j.eps.filter(x => x !== e); await guardar();
+      }
+      for (let vuelta = 0; vuelta < 1000; vuelta++) {
+        const l = (await NubeFS.donde(`workspaces/${ws}/ops`, 'at', '<', j.hasta, 400)).filter(d => d.existe && d.d && d.d.e !== cur); if (!l.length) break;
+        await NubeFS.lote(l.map(d => ({ op: 'delete', p: `workspaces/${ws}/ops/${d.id}` }))); j.ops += l.length; await guardar();
+      }
+      j.estado = 'listo'; j.fin = U.localISO(); j.err = null; await guardar();
+      if (avisar !== true) toast(`Listo: se liberó el espacio en la nube (${Limpieza.num(j.borrados + j.ops)} registros viejos borrados).`, 'ok', 6000);
+    } catch (e) {
+      const c = String(e && (e.code || e.message) || '');
+      j.estado = /permission/i.test(c) ? 'reglas' : /resource-exhausted|quota/i.test(c) ? 'cuota' : 'pausa'; j.err = c.slice(0, 160); await guardar(); console.warn('limpieza en la nube', e);
+    }
+    return j;
+  },
+  texto(j) {
+    if (!j) return '';
+    if (j.estado === 'listo') return `En la nube se borraron ${Limpieza.num(j.borrados)} registros de versiones anteriores y ${Limpieza.num(j.ops)} operaciones de auditoría anteriores al ${U.fmtDate(j.hasta)}.`;
+    if (j.estado === 'reglas') return 'Falta liberar el espacio en Firebase: las reglas de seguridad del proyecto todavía no permiten borrar lo viejo. Publicá las reglas de la versión 3.8.6 (paso a paso, punto «Reglas») y tocá «Seguir liberando».';
+    if (j.estado === 'cuota') return 'Firebase llegó al límite de borrados del día (plan gratis). Sigue sola mañana, al abrir la app.';
+    return `Quedó a medias el borrado de lo viejo en la nube (${Limpieza.num(j.borrados + j.ops)} borrados hasta ahora). Sigue solo con conexión, o tocá «Seguir liberando».`;
+  }
+};
+
+/* ---------- al adoptar una limpieza, cada teléfono conserva todo lo suyo posterior a la fecha ---------- */
+(function () {
+  const ad = NubeEsp.adoptarEpoca.bind(NubeEsp), sa = Sync.adoptar.bind(Sync);
+  NubeEsp.adoptarEpoca = async function (ep) { Limpieza._limp = ep && ep.limp ? ep.limp : null; try { return await ad(ep); } finally { Limpieza._limp = null; } };
+  Sync.adoptar = function (m, ep) { if (Limpieza._limp && ep && Limpieza._limp < String(ep.at || '')) ep = Object.assign({}, ep, { at: Limpieza._limp }); return sa(m, ep); };
+  const des = NubeArranque.despues.bind(NubeArranque);
+  NubeArranque.despues = async function () { const r = await des(); setTimeout(() => { LimpNube.seguir().catch(e => console.warn(e)); }, 20000); return r; };
+})();
+
+/* ---------- pantalla ---------- */
+const LimpUI = {
+  an: null,
+  async resumenHoy() {
+    const h = await DB.count('historial'); let i = 0, s = 0, b = 0; S.items.forEach(it => { i += (it.ingresos || []).length; s += (it.salidas || []).length; });
+    return { h, i, s };
+  },
+  async abrir() {
+    if (!Modo.admin() && !(await Admin.pedir('Limpiar el historial es una tarea del administrador.'))) return;
+    const r = await LimpUI.resumenHoy(), l = (await Meta.get('limpiezas')) || [], j = Nube.vinculado() ? await LimpNube.estado() : null, max = Limpieza.maxDia();
+    const ult = l[0] ? `<p class="fn">Última limpieza: el ${U.fmtDate(l[0].at)}, hasta el ${U.fmtDate(l[0].hasta)} (${Limpieza.num(l[0].conteos)} conteos, ${Limpieza.num(l[0].ingresos)} ingresos y ${Limpieza.num(l[0].retiros)} retiros menos), por ${ESC(l[0].por || '')}.</p>` : '';
+    const jn = j && j.estado !== 'listo' ? `<p class="fn lmp3w">${LimpNube.texto(j)}</p><div class="btnrow left"><button class="btn outline sm" data-act="limp-seguir">Seguir liberando</button></div>` : '';
+    const n = overlay(`<h3>${ICON.trash} Limpiar historial antiguo</h3>
+      <p class="fn">Resume los <b>conteos, ingresos y retiros</b> anteriores a la fecha que elijas para liberar espacio${Nube.vinculado() ? ' en este teléfono, en los demás y en la nube' : ''}. <b>El estado del inventario no cambia:</b> stock, pedidos, P.P., lotes y plazos de los proveedores se comprueban ítem por ítem antes de tocar nada. No se borran ítems, grupos, proveedores ni la configuración.</p>
+      <p class="fn">Hoy hay ${Limpieza.num(r.h)} conteos, ${Limpieza.num(r.i)} ingresos y ${Limpieza.num(r.s)} retiros.</p>${ult}${jn}
+      <form autocomplete="off" class="lmp3f"><label class="fld">Resumir lo anterior al<input name="dia" type="date" max="${max}" value="${Limpieza.sugerida() <= max ? Limpieza.sugerida() : max}" required></label>
+        <p class="fn">Lo de esa fecha en adelante queda completo. Como mínimo, ${Limpieza.MIN} días atrás.</p>
+        <div class="btnrow"><button class="btn primary" type="submit">Ver qué se resume</button><button class="btn ghost" type="button" data-act="layer-close">Cerrar</button></div></form>
+      <div class="lmp3r" hidden></div>`, 'center'); n.classList.add('lmp3'); Layer.open(n);
+    n.querySelector('form').addEventListener('submit', async ev => { ev.preventDefault(); const dia = ev.target.dia.value, out = n.querySelector('.lmp3r');
+      try { showBusy('Revisando ítem por ítem…'); const an = await Limpieza.analizar(dia); LimpUI.an = an; let dormidos = [];
+        if (Nube.vinculado() && Nube.activa() && navigator.onLine !== false && NubeAuth.user) dormidos = await Limpieza.dormidos(an.C);
+        hideBusy(); out.innerHTML = LimpUI.resultado(an, dormidos); out.hidden = false; out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      catch (e) { hideBusy(); fail(e); } });
+  },
+  resultado(an, dormidos) {
+    const t = an.tot, f = Limpieza.num;
+    if (!an.plan.length) return `<section class="card3 lmp3c"><p><b>No hay nada para resumir antes del ${U.fmtDate(an.dia)}.</b> ${an.noSe.length ? `${an.noSe.length} ${U.plural(an.noSe.length, 'ítem tiene', 'ítems tienen')} historial anterior, pero resumirlo cambiaría algún cálculo, así que queda completo.` : 'Elegí una fecha más reciente.'}</p></section>`;
+    const nv = [an.niv.mes ? `${f(an.niv.mes)} por mes` : '', an.niv.semana ? `${f(an.niv.semana)} por semana` : '', an.niv.tramo ? `${f(an.niv.tramo)} solo sus movimientos (se dejan todos sus conteos)` : ''].filter(Boolean).join(' · ');
+    return `<section class="card3 lmp3c"><h4 class="h43">Antes del ${U.fmtDate(an.dia)}</h4>
+      <div class="pvcg"><div><small>Conteos</small><b>${f(t.h0)} → ${f(t.h1)}</b></div><div><small>Ingresos</small><b>${f(t.i0)} → ${f(t.i1)}</b></div><div><small>Retiros</small><b>${f(t.s0)} → ${f(t.s1)}</b></div><div><small>Se libera</small><b>~${Limpieza.kb(t.bytes)}</b></div></div>
+      <p class="fn">✔ Comprobado en ${f(an.plan.length)} ${U.plural(an.plan.length, 'ítem', 'ítems')}: el stock, los lotes, los pedidos, el P.P., la cantidad a pedir y la frecuencia de conteo dan igual; el consumo y el stock estimado, con menos de 1 % de diferencia. Resumidos: ${nv}.</p>
+      ${an.noSe.length ? `<p class="fn">${f(an.noSe.length)} ${U.plural(an.noSe.length, 'ítem queda', 'ítems quedan')} con su historial completo porque resumirlo cambiaba ${ESC(Array.from(new Set(an.noSe.flatMap(x => x.dif))).slice(0, 3).join(', '))}.</p>` : ''}
+      ${Nube.vinculado() ? `<p class="fn">En la nube: el inventario resumido sube como versión nueva del espacio, cada teléfono la toma solo (conserva lo suyo posterior a la fecha) y después se borran de Firebase las versiones anteriores del inventario y las operaciones de auditoría anteriores a la fecha.</p>` : ''}
+      ${dormidos.length ? `<p class="fn lmp3w">⚠ ${dormidos.map(d => `«${ESC(d.nombre)}» no se conecta desde el ${U.fmtDate(U.localISO(new Date(d.ultimo)))}`).join(' · ')}: lo que tenga sin subir de antes del ${U.fmtDate(an.dia)} no se va a recuperar.</p>` : ''}
+      <p class="fn">Antes de limpiar queda un respaldo completo en este teléfono (Opciones → Respaldos automáticos) y se puede deshacer enseguida. Si querés, bajá también la copia en Excel.</p>
+      <div class="btnrow"><button class="btn danger" data-act="limp-ok">${ICON.trash} Limpiar</button><button class="btn outline" data-act="export">Descargar copia (Excel)</button></div></section>`;
+  }
+};
+Object.assign(A, {
+  'limp-abrir'() { LimpUI.abrir().catch(fail); },
+  async 'limp-ok'() {
+    const an = LimpUI.an; if (!an) return;
+    if (!(await Limpieza.clave(`Limpiar el historial anterior al ${U.fmtDate(an.dia)} lo autoriza un administrador.`))) return;
+    if (!(await confirmDialog({ title: 'Limpiar el historial', msg: `Se resumen ${Limpieza.num(an.tot.h0 - an.tot.h1)} conteos, ${Limpieza.num(an.tot.i0 - an.tot.i1)} ingresos y ${Limpieza.num(an.tot.s0 - an.tot.s1)} retiros anteriores al <b>${U.fmtDate(an.dia)}</b>${Nube.vinculado() ? ' en todos los teléfonos del espacio' : ''}. El stock y los pedidos no cambian.`, yes: 'Limpiar', danger: true }))) return;
+    try {
+      showBusy('Limpiando el historial…'); const r = await Limpieza.aplicar(an); hideBusy(); LimpUI.an = null;
+      const t = r.an.tot;
+      Layer.closeAllThen(() => { render(); Layer.open(overlay(`<h3>Historial limpio</h3><p>Quedaron ${Limpieza.num(t.h1)} conteos (antes ${Limpieza.num(t.h0)}), ${Limpieza.num(t.i1)} ingresos (antes ${Limpieza.num(t.i0)}) y ${Limpieza.num(t.s1)} retiros (antes ${Limpieza.num(t.s0)}). El stock y los pedidos quedaron iguales.</p>${r.nube ? `<p class="fn">${LimpNube.texto(r.nube)}</p>` : ''}<p class="fn">Si algo no quedó bien: Opciones → «Deshacer la última operación», o restaurá el respaldo de hoy.</p><div class="btnrow"><button class="btn primary" data-act="layer-close">Listo</button></div>`, 'center')); });
+    } catch (e) { hideBusy(); fail(e); }
+  },
+  async 'limp-seguir'() { try { showBusy('Liberando espacio en la nube…'); const j = await LimpNube.seguir(true); hideBusy(); toast(LimpNube.texto(j), j && j.estado === 'listo' ? 'ok' : 'warn', 8000); Layer.closeAllThen(() => LimpUI.abrir().catch(fail)); } catch (e) { hideBusy(); fail(e); } }
+});
 
 NubeUI.splash('Inicializando GSA');
 boot().then(() => { if (S.dbOk) return NubeArranque.correr(); }).catch(e => console.error(e)).finally(() => { Splash.hide(); NubeArranque.despues().catch(console.error).finally(() => Inicio.despues().catch(console.error)); });
