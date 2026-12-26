@@ -1,0 +1,218 @@
+﻿GSA · Gestión de Stock Asistida · versión 3.9.0
+PASO A PASO: DE INSTALAR LA APP A TENER TU PROPIA BASE DE DATOS Y TU ESPACIO COMPARTIDO
+========================================================================================
+
+Hay dos caminos. Elegí uno:
+
+  CAMINO A · Rápido (5 minutos): usar la conexión que ya viene incluida en GSA.
+             No hay que configurar nada. Sirve para empezar ya.
+  CAMINO B · Base de datos propia (unos 20 minutos, una sola vez): tu propio proyecto de Firebase.
+             Los datos quedan en un proyecto tuyo (o de tu empresa) y nadie más comparte su capacidad.
+
+En los dos caminos, los demás se suman igual: escaneando el QR que les mostrás.
+
+----------------------------------------------------------------------------------------
+1. INSTALAR LA APP (en cada teléfono)
+----------------------------------------------------------------------------------------
+1.1  Abrí Google Chrome en el teléfono y entrá a la dirección de GSA (la página publicada en GitHub).
+1.2  Tocá el menú de Chrome (los tres puntos ⋮ arriba a la derecha) → «Agregar a la pantalla principal»
+     o «Instalar app». Si te dieron la APK de GSA, también sirve: instalala como cualquier aplicación.
+1.3  Abrí GSA desde el ícono. La primera vez tarda unos segundos (prepara la base del teléfono).
+1.4  Para leer remitos con la cámara, abrí la app una vez con Internet: el lector queda guardado y
+     después funciona sin conexión.
+
+----------------------------------------------------------------------------------------
+2. CAMINO A · USAR LA CONEXIÓN INCLUIDA (sin configurar nada)
+----------------------------------------------------------------------------------------
+2.1  La primera vez que abrís GSA aparece «Trabajá con tu equipo en la nube».
+     Tocá «Entrar con mi mail» → «Crear mi cuenta»: tu nombre, tu mail y una contraseña (dos veces)
+     → «Crear cuenta». Con ese mail y esa contraseña entrás desde ahora, en cualquier teléfono.
+     (Si elegiste «Usar GSA solo en este teléfono», entrá después por Opciones → Nube y sincronización.)
+     Antes, el dueño del proyecto tiene que haber activado el ingreso con mail (punto 3.3).
+2.2  Tocá «Crear un espacio».
+2.3  El nombre ya viene puesto («Almacén principal»): cambialo si querés.
+2.4  Elegí con qué empieza el espacio:
+       · «El de este teléfono» (lo más común),
+       · «Una copia en Excel» (una memoria/copia de seguridad de GSA), o
+       · «Empezar vacío».
+2.5  Tocá «Crear espacio». La app muestra el avance paso a paso hasta «ya está en la nube».
+2.6  Al terminar, tocá «Invitar a alguien ahora» y seguí con el punto 4.
+
+----------------------------------------------------------------------------------------
+3. CAMINO B · TU PROPIA BASE DE DATOS (Firebase, una sola vez)
+----------------------------------------------------------------------------------------
+Conviene hacerlo desde una computadora, con una cuenta de Google de la empresa.
+No hace falta tarjeta de crédito: alcanza el plan gratuito («Spark»).
+
+3.1  CREAR EL PROYECTO
+     Entrá a https://console.firebase.google.com
+     → «Crear un proyecto de Firebase nuevo» → escribí un nombre (por ejemplo «GSA Almacén») → seguir.
+     Google Analytics no hace falta (podés desactivarlo) → «Crear proyecto» → esperá → «Continuar».
+
+3.2  REGISTRAR LA APP WEB Y COPIAR LA CONFIGURACIÓN
+     En la pantalla del proyecto, tocá «+ Agregar app» y elegí el ícono web  </>
+     → apodo «GSA» → NO marques Firebase Hosting → «Registrar app».
+     Aparece un bloque que empieza con   const firebaseConfig = {   … y termina con   };
+     Copialo completo y guardalo (por ejemplo, mandátelo por mail). Son datos públicos del proyecto,
+     no contraseñas: la seguridad la dan las reglas del paso 3.6.
+     Si lo perdés: ⚙ (al lado de «Descripción general») → «Configuración del proyecto» → pestaña
+     «General» → abajo, «Tus apps» → «Configuración del SDK» → opción «Config».
+
+3.3  ACTIVAR EL INGRESO CON MAIL Y CONTRASEÑA (desde la 3.9.0)
+     Menú de la izquierda → «Seguridad» → «Authentication» → botón «Comenzar» (si aparece).
+     Pestaña «Método de acceso» → «Agregar proveedor nuevo» → «Correo electrónico/contraseña».
+     → Activá el primer interruptor «Habilitar» (el de «Vínculo de correo electrónico» dejalo apagado).
+     → «Guardar». Tiene que quedar «Correo electrónico/contraseña · Habilitada».
+     Recomendado, para que quien entraba con Google pueda pasar a su contraseña: dejá también Google.
+     Si todavía no está: «Agregar proveedor nuevo» → «Google».
+     → Activá el interruptor «Habilitar».
+     → «Nombre público del proyecto»: poné el nombre de tu almacén (es lo que ve la gente al entrar).
+     → «Correo electrónico de asistencia del proyecto»: elegí tu correo.
+     → «Guardar». Tiene que quedar «Google · Habilitada».
+     Opcional: pestaña «Plantillas» → «Restablecimiento de contraseña» → poné el nombre del almacén como
+     remitente (es el mail que reciben con «Olvidé mi contraseña»).
+
+3.4  AUTORIZAR LA DIRECCIÓN DE LA APP
+     En Authentication, pestaña «Configuración» → «Dominios autorizados» → «Agregar un dominio».
+     Escribí solo el dominio donde está publicada GSA, sin «https://» ni carpetas.
+     Para la versión publicada en GitHub es:   bordofedericoot-alt.github.io
+     → «Agregar». (Si publicás GSA en otro lado, agregá también ese dominio.)
+
+3.5  CREAR LA BASE DE DATOS
+     Menú de la izquierda → «Bases de datos y almacenamiento» → «Firestore» → «Crear base de datos».
+     → «Edición Standard» → «Siguiente».
+     → «Ubicación»: elegí  southamerica-east1 (São Paulo)  (la más cercana; NO se puede cambiar después)
+       → «Siguiente».
+     → «Iniciar en modo de producción» → «Siguiente».
+     → «Copias de seguridad programadas»: dejalo sin marcar (requiere el plan pago) → «Crear».
+
+3.6  PUBLICAR LAS REGLAS DE SEGURIDAD
+     Dentro de Firestore, pestaña «Reglas».
+     Borrá todo lo que hay en el editor y pegá el contenido completo del archivo
+        firebase/firestore.rules   (está dentro de GSA_3.8.6_Firebase.zip)
+     → «Publicar». Tiene que aparecer una versión nueva con la hora, sin errores.
+     Las reglas hacen que solo los miembros de cada espacio vean y modifiquen su inventario, que cada
+     rol (administrador, supervisor, usuario de almacén) haga solo lo suyo, que alguien suspendido o
+     eliminado no entre más y que una invitación no se use de más.
+
+3.7  CARGAR TU BASE EN GSA (solo en TU teléfono)
+     Si es la primera vez que abrís GSA: en la primera pantalla elegí «Usar GSA solo en este teléfono» y
+     creá la contraseña de administrador (la app la pide en la bienvenida).
+     En GSA: Opciones → Nube y sincronización → «Configurar la conexión».
+     Te pide la contraseña de administrador de GSA (la que usás para el modo administrador).
+     Pegá el bloque firebaseConfig del paso 3.2 → «Guardar» → cerrá y volvé a abrir GSA.
+     En la misma pantalla tiene que decir: En uso: proyecto «…tu proyecto…» (desde este teléfono).
+     Los demás teléfonos NO tienen que hacer esto: la invitación (QR o link) lleva tu configuración.
+     Aunque ya estén usando la conexión incluida en GSA, al abrir tu invitación pasan solos a tu base.
+
+3.8  CREAR TU ESPACIO
+     Igual que en el Camino A: «Entrar con mi mail» → «Crear mi cuenta» → «Crear un espacio» → elegí con qué empieza →
+     «Crear espacio». Al terminar, «Invitar a alguien ahora».
+
+----------------------------------------------------------------------------------------
+4. INVITAR A LA GENTE (QR)
+----------------------------------------------------------------------------------------
+4.1  En tu teléfono: Opciones → Nube y sincronización → «Invitar a alguien (QR)».
+     (También desde Opciones → Usuarios → «Agregar usuario (invitación)».)
+4.2  Elegí qué va a hacer la persona:
+       · Usuario de almacén: cuenta, recibe, retira y ve sus metas. No ve montos ni precios.
+       · Supervisor: además, todo lo del modo administrador (montos, precios, plazos, indicadores,
+         proveedores, pedidos), menos Usuarios, Espacios y lo que borra el inventario completo.
+       · Administrador: todo, incluso los usuarios y los espacios.
+     Elegí para cuántas personas sirve («1 persona» o «Hasta 10 personas») y por cuánto tiempo (1, 7 o 30 días) → «Crear invitación».
+4.3  Aparece un QR. La otra persona:
+       · lo escanea con la cámara de su teléfono (o con el escáner de GSA), o
+       · abre el link que le mandás con «Mandar el link» (WhatsApp, mail…), o
+       · escribe el código que figura debajo del QR (Nube y sincronización → «Unirme con una invitación»).
+     Si usás tu propia base (Camino B), mandá el QR o el link: el código escrito a mano no lleva tu configuración.
+4.4  Se abre GSA con «Te invitaron a un espacio» → «Entrar con mi mail» → «Crear mi cuenta» (su nombre,
+     su mail y su contraseña) → «Sumarme».
+     Si ese teléfono ya lo usa otra persona del espacio (teléfono compartido): en la pantalla de
+     contraseña, «Tengo una invitación».
+     Si su teléfono estaba vacío, entra directo. Si tenía artículos, pregunta una sola cosa:
+     usar lo del espacio (recomendado) o sumar lo suyo.
+4.5  Listo: todos ven y trabajan el mismo almacén al mismo tiempo.
+
+----------------------------------------------------------------------------------------
+5. USUARIOS, CONTRASEÑAS Y ROLES (desde la 3.9.0)
+----------------------------------------------------------------------------------------
+· Al abrir GSA aparece la pantalla de contraseña: cada uno escribe la suya y la app sabe quién es.
+  Vuelve a pedirla si la app quedó sin usar más de 30 minutos (Opciones → «Cerrar la sesión sola»).
+  Para salir o cambiar tu contraseña: tocá tu inicial, arriba a la derecha.
+· Todo lo que se registra (conteos, ingresos, retiros, pedidos, cambios de artículos y de P.P.) queda
+  con el nombre y el mail de quien lo hizo; en el Excel, columna «Registrado por».
+· Opciones → Usuarios (solo administrador): cambiar el rol, «Suspender» / «Habilitar», «Reiniciar
+  contraseña» (le llega un mail para crear una nueva y tiene que entrar otra vez) y «Eliminar» (deja
+  de entrar; para volver necesita una invitación nueva). No podés suspenderte ni eliminarte a vos.
+  Los cambios llegan a su teléfono en segundos, también si tenía la app abierta.
+· Teléfono compartido: varias personas pueden usar el mismo teléfono; cada una entra con su
+  contraseña. Por eso cada persona tiene que tener una contraseña distinta.
+· «Olvidé mi contraseña» (pantalla de entrada) manda un mail para crear otra. Si no llega, que revise
+  correo no deseado.
+· Sin Internet se puede entrar igual, con la última contraseña que se usó en ese teléfono.
+· Quien entraba con Google: la primera vez, en la pantalla de entrada, «¿Entrabas con Google?» →
+  entra con Google y después crea su contraseña (una sola vez). Sigue en su espacio, con su rol.
+· El indicador de la nube ahora es solo un ícono (✓ = sincronizado). Tocalo para ver el detalle.
+
+----------------------------------------------------------------------------------------
+6. USO DIARIO CON VARIOS TELÉFONOS
+----------------------------------------------------------------------------------------
+· Casi en vivo: lo que carga uno aparece en los demás en uno o dos segundos.
+· Arriba, el botón «Actualizar» (flechas en círculo) fuerza la sincronización y compara todo con la
+  nube. Usalo si dudás de que un teléfono tenga lo último.
+· Sin Internet se sigue trabajando normal: todo queda guardado en el teléfono y se sube solo al
+  volver la conexión, sin pisar lo que hicieron los demás.
+· Si dos personas cambian el mismo dato a la vez (por ejemplo, el nombre de un artículo), queda el
+  último en todos los teléfonos. Los conteos, ingresos y retiros nunca se pisan: se suman todos.
+· Respaldos: cada teléfono guarda solo una copia por día (los últimos 7 días).
+  Opciones → «Respaldos automáticos» → «Descargar» o «Restaurar».
+  La copia de seguridad en Excel (Opciones) sigue funcionando igual y conviene mandarla seguido.
+· Excel a la nube: Nube y sincronización → «Cargar un Excel al espacio» → «Sumar al espacio».
+· Liberar espacio (administrador): Opciones → «Limpiar historial antiguo» → elegí la fecha →
+  «Ver qué se resume» → «Limpiar» → contraseña de administrador. Resume lo anterior a esa fecha sin
+  cambiar el stock, los pedidos ni el P.P. (la app lo comprueba ítem por ítem). Los demás teléfonos se
+  actualizan solos y después se borra lo viejo de Firebase. Para eso el proyecto tiene que tener las
+  reglas de la versión 3.9.0 (ver «Actualizar a la 3.9.0»).
+
+----------------------------------------------------------------------------------------
+ACTUALIZAR A LA 3.9.0: DOS COSAS EN FIREBASE (una vez, en la computadora, ANTES de publicar la app)
+----------------------------------------------------------------------------------------
+Lo hace el dueño del proyecto de Firebase: el de la conexión incluida o el de tu base propia.
+1) Activar «Correo electrónico/contraseña» (punto 3.3). Sin esto, nadie puede crear su contraseña.
+2) Firebase → tu proyecto → Firestore → pestaña «Reglas» → borrá todo y pegá el contenido completo de
+   firebase/firestore.rules (de GSA_3.9.0_Firebase.zip) → «Publicar».
+· Qué cambia con las reglas 3.9.0: el administrador puede suspender, reiniciar y eliminar usuarios, y
+  el supervisor puede cargar un Excel al espacio. Siguen las de la 3.8.6: un administrador puede borrar
+  las versiones ANTERIORES del inventario y su auditoría vieja (lo que hace «Limpiar historial
+  antiguo»); el inventario vigente no lo puede borrar nadie.
+· Después, cada persona abre la app actualizada: entra con Google una última vez («¿Entrabas con
+  Google?») y crea su contraseña.
+· Sin las reglas nuevas, la limpieza igual funciona en los teléfonos, pero avisa que falta liberar el
+  espacio en la nube. Después de publicarlas: Opciones → «Limpiar historial antiguo» → «Seguir liberando».
+
+----------------------------------------------------------------------------------------
+7. SI ALGO NO FUNCIONA
+----------------------------------------------------------------------------------------
+· «Falta habilitar el ingreso con Correo electrónico/contraseña» → falta el punto 3.3.
+· «Esa contraseña ya la usa otro usuario» → cada uno necesita una contraseña distinta.
+· «Tu usuario está suspendido» → lo habilita un administrador en Opciones → Usuarios.
+· «Este dominio no está autorizado» al entrar con Google → falta el paso 3.4 (o el dominio está mal
+  escrito).
+· «Permiso denegado» al crear el espacio → falta publicar las reglas (paso 3.6) o se pegaron incompletas.
+· La cámara del teléfono no abre el link del QR → usá «Mandar el link» o escribí el código.
+· El link dice que falta la configuración → en tu teléfono, revisá el paso 3.7 y generá una invitación
+  nueva.
+· Un teléfono quedó atrás → tocá «Actualizar». Si dice «sesión cerrada», entrá de nuevo con tu contraseña.
+· «Limpiar historial» dice que faltan las reglas → publicá las de la 3.9.0 y tocá «Seguir liberando».
+· Suspender, reiniciar o cambiar un rol da «permiso denegado» → faltan las reglas de la 3.9.0.
+· Microsoft 365: desde la 3.8.5 GSA ya no usa la carpeta compartida de Microsoft. Si un teléfono la
+  usaba, conserva todos sus datos; para compartir, creá un espacio como en este instructivo.
+· Para usar GSA solo en el teléfono, sin nube: en la primera pantalla elegí «Usar GSA solo en este teléfono». Si un sitio
+  propio no debe ofrecer la nube, en su config.json poné  "firebase": false
+
+Límites del plan gratuito de Firebase (a esta fecha; verificá en firebase.google.com/pricing):
+1 GB guardado, unas 50.000 lecturas, 20.000 escrituras y 20.000 borrados por día, para todos los espacios
+del proyecto.
+Un almacén con algunos teléfonos usa unos pocos miles por día. Si se llega al límite, GSA lo avisa
+y los cambios quedan en los teléfonos hasta el día siguiente. Si una limpieza grande llega al límite de
+borrados, sigue sola al día siguiente.

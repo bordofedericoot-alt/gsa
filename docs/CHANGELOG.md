@@ -1,5 +1,70 @@
 # GSA · Registro de cambios
 
+## 3.9.0 — 24/12/2026
+
+### Usuarios, roles y contraseña para todos
+- **Todos entran con su contraseña** y la contraseña identifica a la persona (no hace falta elegir el nombre). Al abrir la app aparece la pantalla de contraseña; vuelve a pedirla si la app quedó en segundo plano más de 30 minutos (Opciones → «Cerrar la sesión sola»: 5, 15, 30 o 60 minutos, o solo al abrir). Cinco intentos fallidos seguidos bloquean 30 segundos.
+- **Cada cuenta tiene un mail** (único) y un rol: **Usuario de almacén**, **Supervisor** o **Administrador**.
+  - Usuario de almacén: lo mismo que el modo usuario de siempre (contar, recibir, retirar, metas, buscar, avisos). No ve montos ni precios.
+  - Supervisor: todo lo del usuario de almacén más el modo administrador (montos, precios, plazos, indicadores, proveedores, pedidos, informes, exportar el Excel). No gestiona Usuarios ni Espacios, ni lo que borra o reemplaza el inventario completo (restablecer de fábrica, borrar datos, poner el stock en cero, limpiar historial, deshacer, reemplazar con un Excel).
+  - Administrador: todo, más **Opciones → Usuarios** y los Espacios de la nube.
+- **Opciones → Usuarios** (administrador): agregar (nombre, mail, rol y contraseña provisoria que la persona cambia al entrar), editar, cambiar el rol, suspender / habilitar, reiniciar la contraseña y eliminar. Nadie puede suspenderse, eliminarse ni cambiarse el rol a sí mismo, y siempre queda al menos un administrador.
+- Botón con la inicial del usuario arriba a la derecha: quién está, «Cerrar sesión», «Cambiar mi contraseña». El encabezado muestra nombre y rol.
+- Si a alguien le falta permiso para algo, un supervisor o administrador puede autorizar esa acción sola escribiendo su contraseña en ese teléfono.
+- **Quién hizo cada registro:** conteos, ingresos, retiros, pedidos, creación y cambios de artículos y grupos y cambios de P.P. guardan el nombre y el mail. En el Excel, la columna «Registrado por» queda «Nombre <mail>»; PEDIDOS y HISTORIAL PP tienen «Hecho por»; la hoja ADMINISTRADORES suma Rol, Mail, Estado y «Debe cambiar la contraseña»; ITEMS, «Creado por» y «Modificado por», y GRUPOS, «Creado por» (las copias anteriores se siguen importando).
+- Primera vez: la bienvenida pide nombre, **mail** y contraseña del administrador.
+
+### Con la nube: cuentas con mail y contraseña (Firebase)
+- Cada persona crea su cuenta con su **mail y su contraseña** (Firebase Authentication, «Correo electrónico/contraseña»). Se quitó la dependencia de una cuenta de Google; quien entraba con Google entra una última vez («¿Entrabas con Google?») y crea su contraseña, conservando su espacio y su rol.
+- «Olvidé mi contraseña» manda un mail para crear una nueva.
+- **Teléfono compartido:** varias personas pueden usar el mismo teléfono, cada una con su contraseña; los registros quedan a nombre de cada una. Sin Internet se entra con la última contraseña usada en ese teléfono (queda solo una huella PBKDF2).
+- El administrador, en Usuarios: cambia roles, suspende, reinicia (Firebase manda el mail para crear una contraseña nueva y la persona tiene que volver a entrar) y elimina. Los teléfonos de esa persona lo aplican en segundos.
+- **Reglas nuevas** (`GSA_3.9.0_Firebase.zip`): estados activo / revocado / eliminado, marca de reinicio, volver a sumarse con una invitación nueva después de eliminado, y el supervisor puede cargar un Excel al espacio. **Hay que activar «Correo electrónico/contraseña» en Firebase y publicar las reglas antes de actualizar la app** (paso a paso, «Actualizar a la 3.9.0»).
+
+### Indicador de la nube
+- El cartel «Sincronizado recién» dejó de parpadear: ahora es solo un ícono (✓ sincronizado, ↻ sincronizando con giro lento, ⬆ pendientes, ⚠ problema, ◐ local). Los cambios de menos de 1,5 segundos no se muestran. Al tocarlo muestra el estado, el espacio, el usuario, la última sincronización, los pendientes, «Actualizar ahora» y «Nube y sincronización».
+
+## 3.8.6 — 23/12/2026
+
+### Limpiar historial antiguo (Opciones → Limpiar historial antiguo)
+- El administrador elige una fecha (como mínimo 30 días atrás), ve antes cuánto se resume y lo autoriza con su contraseña (se pide siempre, aunque ya haya entrado como administrador).
+- **Lo anterior a esa fecha se resume ítem por ítem:** los ingresos y retiros de cada tramo entre dos conteos se juntan en uno con la suma. Quedan sueltos los ingresos con lote, el primero de cada pedido (mide el plazo del proveedor) y los retiros excepcionales. Los conteos se resumen al último de cada mes donde el P.P. inteligente ya no los usa (en general, los de hace más de unos dos años). Lo de la fecha en adelante queda completo.
+- **El estado del inventario no cambia:** antes de tocar nada, cada ítem se calcula con todo y resumido. Tienen que dar exactamente igual el stock, los lotes, los plazos de los pedidos, el P.P., la cantidad a pedir y la frecuencia de conteo. El consumo y el stock estimado pueden diferir menos de 1 %. Si algo cambiaría, ese ítem queda con su historial completo. No se borran ítems, grupos, proveedores, pedidos ni configuración.
+- Antes de limpiar queda un respaldo completo en el teléfono y se puede deshacer enseguida. Queda registrado quién limpió, hasta qué fecha y cuánto.
+- **Con la nube:** primero se sincroniza todo. El resultado sube como versión nueva del inventario del espacio y cada teléfono la toma solo, conservando lo suyo posterior a la fecha (también uno que estaba sin conexión). Después se borran de Firebase las versiones anteriores del inventario y las operaciones de auditoría anteriores a la fecha, en tandas. Si se corta o se llega al límite diario del plan gratis, sigue sola. Avisa qué teléfonos no se conectan desde antes de la fecha.
+- **Reglas de Firebase nuevas** (`firestore.rules` 3.8.6): permiten que un administrador borre solo versiones anteriores del inventario y sus operaciones, nunca el inventario vigente. Hay que publicarlas para liberar espacio en la nube; sin ellas la limpieza funciona igual en los teléfonos y avisa qué falta.
+- Además, como GSA guarda como mucho los últimos 500 retiros y 300 ingresos por artículo, resumir lo viejo hace que ese tope tarde mucho más en llegar.
+- **Prueba** (datos inventados: 6 artículos con 3 años de movimientos, fecha hace 1 año): de 3.148 conteos, 2.192 retiros y 677 ingresos quedaron 2.295, 1.630 y 564, con el inventario idéntico ítem por ítem. Con la nube (tres teléfonos, uno sin conexión) se borraron de Firebase los 2.327 registros de la versión anterior y la auditoría vieja, y los tres teléfonos quedaron iguales sin perder el conteo hecho sin conexión.
+
+### Tiempos de entrega por proveedor
+- En la ficha de cada proveedor, **«Tiempos de entrega»**: mínimo, mediana y máximo, con 5 indicadores: puntualidad (% de pedidos dentro del plazo), atraso promedio, previsibilidad, tendencia (últimos 3 pedidos contra los anteriores) y pedidos en camino con los atrasados. En la lista de proveedores, chips con la puntualidad, la tendencia y los atrasados.
+- **El administrador puede cargar el mínimo, la mediana y el máximo** de cada proveedor («Editar tiempos»). Con eso la app calcula la fecha de llegada de los pedidos en camino, mide la puntualidad contra el máximo cargado y los usa como plazo del proveedor en el P.P. inteligente. Cada artículo lo sigue corrigiendo con sus propios pedidos. «Volver a lo medido» los quita.
+- Los tiempos cargados viajan con la nube y con el Excel (hoja APRENDIZAJE REGLAS, tipo «plazo»). Las versiones anteriores ignoran esos renglones.
+
+### Inicio
+- Las olas del fondo están difuminadas, un poco más oscuras y con un movimiento leve y continuo. No tapan el ícono.
+
+## 3.8.5 — 23/12/2026
+
+### Lectura de remitos reforzada
+- **Fotos:** la app busca la hoja dentro de la foto y descarta la mesa y el fondo (también con sombras), endereza la perspectiva y agranda las fotos chicas (WhatsApp) antes de leer. Si el recorte saliera peor, usa la foto entera.
+- **Renglones:** se limpian las marcas sueltas de los bordes («E», «|», «—»…). La cantidad es la de su columna, la que va con su unidad al final o la que cumple cantidad × precio = importe, y no un número de la descripción («GRASA … X 1 KG    24 UN», «10 CINTA … 20 MTS»). Se corrigen las confusiones típicas del lector («SLT» = 5 LT, «so» = 50, «05 LT» = 0,5 LT, «2,5» leído como «25» cuando el importe lo confirma, importes como «183.600.00»). Cuando el remito tiene una sola columna numérica al final («6,00»), esa columna es la cantidad.
+- **Encabezado y pie:** no se toman como artículos el domicilio, el teléfono, el transporte, los bultos ni el «Recibí conforme». La fecha del remito no se confunde con la de inicio de actividades ni con el vencimiento del CAI.
+- **Asociación:** las palabras pegadas por el lector («CORREAENVA-42») se comparan sin espacios.
+- **Pruebas:** con 23 remitos de prueba (datos inventados: 8 formatos, escaneados, fotografiados con inclinación, perspectiva, sombra, desenfoque y compresión de WhatsApp, y un PDF), se lee bien el 98–99 % de los renglones (antes, 71 %) y la cantidad exacta en el 95–98 %; con un inventario de nombres distintos a los del proveedor, el 98 % de los renglones queda asociado al artículo correcto o como primera sugerencia, sin asociaciones automáticas equivocadas.
+
+### Nube para cualquiera, sin Microsoft 365
+- **Conexión incluida:** GSA ya trae la conexión a la nube. Cualquiera entra con Google, crea su espacio y comparte el QR. Quien quiera su propia base de datos la configura con el paso a paso (`GSA_Paso_a_paso_nube.txt`) y la invitación la lleva a los demás. Un sitio que no deba ofrecer la nube pone `"firebase": false` en su config.json.
+- **Microsoft 365 se quitó:** el trabajo compartido por OneDrive/SharePoint ya no está en Opciones. Un teléfono que lo usaba conserva todos sus datos y ve un aviso una sola vez.
+- **Casi en vivo:** los cambios propios se suben a los 0,7 s (antes 2,5 s). Lo que llega de otros se aplica en 0,2 s. Al volver a la app o recuperar Internet se renueva la escucha. Prueba: un conteo aparece en otro teléfono en 1,5 s.
+- **Botón «Actualizar»** arriba en las pantallas principales: sube lo pendiente, renueva la escucha y compara todo con la nube. Sin nube, vuelve a leer los datos.
+- **Respaldos automáticos:** una copia completa por día en cada teléfono (los últimos 7), en el mismo Excel de la copia de seguridad. Opciones → Respaldos automáticos → Descargar o Restaurar (con su resumen y confirmación).
+- **«Tus espacios»** muestra primero el último espacio que se usó en ese teléfono.
+- **Robustez probada:** tres teléfonos cargando a la vez conteos, ingresos y retiros del mismo artículo, cambios al mismo campo y un teléfono sin conexión terminan con el mismo inventario y sin perder ninguna operación. Un Excel exportado se carga en una base nueva y quien se suma con el QR recibe exactamente lo mismo.
+
+### Inicio
+- El fondo del logo tiene olas suaves que se mecen y un brillo que respira detrás del ícono, sin taparlo. Con «reducir movimiento» del teléfono quedan quietas.
+
 ## 3.8.4 — 23/12/2026
 
 ### Novedades, dentro de Almacén
