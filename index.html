@@ -1603,6 +1603,14 @@ html[data-easy="1"] .dc4artt b{font-size:1.12rem}html[data-easy="1"] .dc4num{fon
 .nbst3.warn>i{background:rgba(217,154,30,.16);color:var(--warn,#d99a1e)}.nbst3.bad>i{background:rgba(208,70,59,.14);color:var(--bad,#d0463b)}.nbst3.local>i{background:rgba(90,140,220,.16);color:#5a8cdc}
 .nbst3 p{margin:.1rem 0}
 
+/* 3.9.1 · frecuencia inteligente o fija */
+.fm391{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.6rem}
+.fm391 label{display:flex;gap:.5rem;align-items:flex-start;padding:.6rem .7rem;border-radius:14px;background:var(--surf);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+.fm391 input{margin-top:.2rem;width:1.1rem;height:1.1rem;flex:none;accent-color:var(--brand)}
+.fm391 b{display:block;font-size:.92rem}.fm391 small{display:block;font-size:.74rem;color:var(--mut);line-height:1.3}
+.fm391 label:has(input:checked){box-shadow:inset 0 0 0 2px var(--brand);background:var(--brand-soft)}
+[data-fq-fija][hidden],[data-fq-auto][hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -1615,7 +1623,7 @@ html[data-easy="1"] .dc4artt b{font-size:1.12rem}html[data-easy="1"] .dc4num{fon
 <text class="spl-tx" x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></g></svg>
     <div class="spl-name">GSA</div>
     <div class="spl-sub">Gestión de Stock Asistida</div>
-    <div class="spl-ver">Almacén · versión 3.9.0</div>
+    <div class="spl-ver">Almacén · versión 3.9.1</div>
     <div class="spl-bar"><i></i></div>
     <div class="spl-msg" id="splmsg" aria-live="polite">Inicializando GSA</div>
   </div>
@@ -3457,7 +3465,7 @@ Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/L
 /* =====================================================================
    CONTROL DE STOCK — módulo núcleo
    ===================================================================== */
-const APP_VERSION = '3.9.0'; /* 3.9.0: usuarios con mail y contraseña para los tres roles, permisos por rol, autor en todos los registros, indicador de sincronización · 3.8.6: limpieza del historial con resumen, tiempos de entrega por proveedor, olas difuminadas · 3.8.5: lectura de remitos reforzada, sin Microsoft 365, conexión incluida, Actualizar, respaldos automáticos · 3.8.4: ordenar el almacén y varios proveedores por artículo · 3.8.3: pestaña Novedades del administrador · 3.8.2: metas por ingreso (2 días después de la fecha estimada y el día siguiente a un ingreso atrasado) · 3.8.1: nube más fácil (invitación con QR y link, crear en una pantalla, Excel a la nube) · 3.8.0: nube con Firebase (cuenta Google, espacios, invitaciones, roles, sincronización por registro con operaciones pendientes) · 3.7.2: tope de notificaciones en el teléfono (como mucho 3 seguidas y 1 h de pausa; la campana guarda todas) · 3.7.1: revisión del remito en tarjetas (artículo en la app, cómo lo llama el proveedor, cantidad a ingresar; todo editable en la tarjeta) · 3.7.0: revisión de fórmulas: un solo modelo de riesgo (binomial negativa y retiros de tamaño aleatorio, plazo log-normal, pedido demorado según la probabilidad de llegar, stock estimado con la parte registrada, P.P. de hoy con los días sin contar, objetivo = P.P. + ciclo sin reserva, detector único de golpes, consumo esporádico) · 3.6.0: modo Easy 3.0, opciones agrupadas con buscador, gráficos 3D y movimiento, indicador de remito conocido por artículo, confiabilidad de entregas y ficha del proveedor, lectura de remitos más fuerte y aprendizaje de las correcciones · 3.5.0: diseño para pantallas grandes, ayuda con recorridos guiados, asistente y panel completo · 3.4.0: lectura de remitos y facturas (OCR), aprendizaje de proveedores, artículos y unidades, recepción precargada, cantidades decimales · 3.3.1: el Excel guarda también las cuentas de administrador (huellas), todas las preferencias y el historial del dólar · 3.3.0: lotes y vencimientos, una alerta por artículo, centro de notificaciones y calendario de conteos · 3.2.0: analítica (predicción, anomalías, confiabilidad, fecha de quiebre, estacionalidad), presupuesto y gastos por grupo con gráficos circulares, panel ejecutivo, objetivos, simulador de abastecimiento, «Podrías adelantar compras». 3.1.0: varios administradores (contraseña con PBKDF2), cobertura propia por ítem, «No pedir» que vuelve solo, compras anticipadas, stock negativo sin recortes, alta rotación, auditoría matemática. 3.0.2: ícono de los grupos con todos los emojis (más de 1.900, en categorías, con buscador en español; muestra solo los que el teléfono puede dibujar). 3.0.1: interfaz nueva con modo usuario y modo administrador (pantalla de inicio que pregunta quién usa la app, cambio de modo en Opciones); navegación por secciones con botón central de escaneo; lector QR con la cámara en vivo (la foto queda como respaldo); ítems en tarjetas o en lista tipo tabla con edición de varios ítems a la vez; confirmaciones que muestran el impacto de cada opción; asistentes guiados (conteo, recepción, retiro, pedidos, presupuesto, parametrización); precios en dólares con equivalente en pesos (valor del dólar en Opciones) e informes en las dos monedas; prioridad 1-2-3 (imprescindible, importante, secundario); plazos de entrega por proveedor y por artículo (mediana, mínimo y máximo de cada ocasión); consumo de golpe y consumo no lineal (excepcional / sigue en aumento); pedidos por proveedor (copiar, editar, juntar pedidos sin riesgo de quiebre), revocados por presupuesto; avisos cada 1 h 30 de 7 a 14 h de lunes a sábado según el modo; PDF de valorización del almacén; «pañol» pasa a llamarse «almacén»; sigue leyendo las copias de la 2.6.4. 2.6.4: «Consumos inteligentes» (Más → P.P. inteligente): consumo de cada ítem autorregulado o fijo, con AUMENTAR/DISMINUIR/MANTENER/REVISAR; P.P. fijo; con P.P. y consumo fijos la app calcula todo con esos valores; Indicadores: riesgo de quiebre en 2 semanas con el consumo medido por la app; Pedidos: hasta cuándo alcanza el stock. 2.6.3: metas extra (5, con puntos extra) cuando hay menos de 5 metas, elegidas por el índice de importancia de control (1-100: riesgo de quiebre según consumo, stock y demora del proveedor, más días sin contar), que se muestra en cada ítem; «Desactivar»/«Activar» ítems de temporada (fuera del control, sin consumo en ese tiempo, fondo amarillo); en «Realizar pedidos» mantener presionado abre el menú del ítem; historial de pedidos con «Marcar varios» y «Marcar todo»; consumo: un ingreso cargado después de un conteo que ya lo incluía ya no se cuenta dos veces. 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la contraseña de administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
+const APP_VERSION = '3.9.1'; /* 3.9.1: frecuencia de conteo inteligente o fija por artículo, calendario que proyecta el punto de pedido y los cambios de consumo, metas autorreguladas, indicador de nube solo sin sincronizar · 3.9.0: usuarios con mail y contraseña para los tres roles, permisos por rol, autor en todos los registros, indicador de sincronización · 3.8.6: limpieza del historial con resumen, tiempos de entrega por proveedor, olas difuminadas · 3.8.5: lectura de remitos reforzada, sin Microsoft 365, conexión incluida, Actualizar, respaldos automáticos · 3.8.4: ordenar el almacén y varios proveedores por artículo · 3.8.3: pestaña Novedades del administrador · 3.8.2: metas por ingreso (2 días después de la fecha estimada y el día siguiente a un ingreso atrasado) · 3.8.1: nube más fácil (invitación con QR y link, crear en una pantalla, Excel a la nube) · 3.8.0: nube con Firebase (cuenta Google, espacios, invitaciones, roles, sincronización por registro con operaciones pendientes) · 3.7.2: tope de notificaciones en el teléfono (como mucho 3 seguidas y 1 h de pausa; la campana guarda todas) · 3.7.1: revisión del remito en tarjetas (artículo en la app, cómo lo llama el proveedor, cantidad a ingresar; todo editable en la tarjeta) · 3.7.0: revisión de fórmulas: un solo modelo de riesgo (binomial negativa y retiros de tamaño aleatorio, plazo log-normal, pedido demorado según la probabilidad de llegar, stock estimado con la parte registrada, P.P. de hoy con los días sin contar, objetivo = P.P. + ciclo sin reserva, detector único de golpes, consumo esporádico) · 3.6.0: modo Easy 3.0, opciones agrupadas con buscador, gráficos 3D y movimiento, indicador de remito conocido por artículo, confiabilidad de entregas y ficha del proveedor, lectura de remitos más fuerte y aprendizaje de las correcciones · 3.5.0: diseño para pantallas grandes, ayuda con recorridos guiados, asistente y panel completo · 3.4.0: lectura de remitos y facturas (OCR), aprendizaje de proveedores, artículos y unidades, recepción precargada, cantidades decimales · 3.3.1: el Excel guarda también las cuentas de administrador (huellas), todas las preferencias y el historial del dólar · 3.3.0: lotes y vencimientos, una alerta por artículo, centro de notificaciones y calendario de conteos · 3.2.0: analítica (predicción, anomalías, confiabilidad, fecha de quiebre, estacionalidad), presupuesto y gastos por grupo con gráficos circulares, panel ejecutivo, objetivos, simulador de abastecimiento, «Podrías adelantar compras». 3.1.0: varios administradores (contraseña con PBKDF2), cobertura propia por ítem, «No pedir» que vuelve solo, compras anticipadas, stock negativo sin recortes, alta rotación, auditoría matemática. 3.0.2: ícono de los grupos con todos los emojis (más de 1.900, en categorías, con buscador en español; muestra solo los que el teléfono puede dibujar). 3.0.1: interfaz nueva con modo usuario y modo administrador (pantalla de inicio que pregunta quién usa la app, cambio de modo en Opciones); navegación por secciones con botón central de escaneo; lector QR con la cámara en vivo (la foto queda como respaldo); ítems en tarjetas o en lista tipo tabla con edición de varios ítems a la vez; confirmaciones que muestran el impacto de cada opción; asistentes guiados (conteo, recepción, retiro, pedidos, presupuesto, parametrización); precios en dólares con equivalente en pesos (valor del dólar en Opciones) e informes en las dos monedas; prioridad 1-2-3 (imprescindible, importante, secundario); plazos de entrega por proveedor y por artículo (mediana, mínimo y máximo de cada ocasión); consumo de golpe y consumo no lineal (excepcional / sigue en aumento); pedidos por proveedor (copiar, editar, juntar pedidos sin riesgo de quiebre), revocados por presupuesto; avisos cada 1 h 30 de 7 a 14 h de lunes a sábado según el modo; PDF de valorización del almacén; «pañol» pasa a llamarse «almacén»; sigue leyendo las copias de la 2.6.4. 2.6.4: «Consumos inteligentes» (Más → P.P. inteligente): consumo de cada ítem autorregulado o fijo, con AUMENTAR/DISMINUIR/MANTENER/REVISAR; P.P. fijo; con P.P. y consumo fijos la app calcula todo con esos valores; Indicadores: riesgo de quiebre en 2 semanas con el consumo medido por la app; Pedidos: hasta cuándo alcanza el stock. 2.6.3: metas extra (5, con puntos extra) cuando hay menos de 5 metas, elegidas por el índice de importancia de control (1-100: riesgo de quiebre según consumo, stock y demora del proveedor, más días sin contar), que se muestra en cada ítem; «Desactivar»/«Activar» ítems de temporada (fuera del control, sin consumo en ese tiempo, fondo amarillo); en «Realizar pedidos» mantener presionado abre el menú del ítem; historial de pedidos con «Marcar varios» y «Marcar todo»; consumo: un ingreso cargado después de un conteo que ya lo incluía ya no se cuenta dos veces. 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la contraseña de administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
 const APP_NAME = 'GSA · Gestión de Stock Asistida';
 const GSA_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/><rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/><rect x="100" y="226" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><rect x="100" y="392" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><text x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></svg>';
 const BACKUP_FORMAT = 14; /* 14 (3.6.0) = hoja APRENDIZAJE REGLAS; renglones de documentos con lo recibido contra lo que decía el remito */ const _BF13 = 13; /* 13 (3.4.0) = unidad interna y decimales (ITEMS), documento de origen (INGRESOS), hojas PROVEEDORES ALIAS, ARTICULOS ALIAS, EQUIVALENCIAS, DOCUMENTOS y APRENDIZAJE HISTORIAL; cuit_empresa. 12 (3.3.1) = hojas ADMINISTRADORES e HISTORIAL DÓLAR; preferencias_json, alertas_enviadas_json, adelantar_ignorados_json y recordatorio en CONFIGURACIÓN. 11 (3.3.0) = lote de cada ingreso (INGRESOS), «Controla lotes y vencimientos» y correcciones de lotes (ITEMS), hojas LOTES (informativa), CALENDARIO y NOTIFICACIONES. 10 (3.2.0) = GRUPOS: presupuesto mensual; PEDIDOS: precio y grupo del momento del pedido; hoja OBJETIVOS. 9 (3.1.0) = en ITEMS: cobertura propia, decisión «No pedir», detalle del pedido (compra anticipada), alta rotación y stock registrado (puede ser negativo); en PEDIDOS: administrador que lo hizo; en CONFIGURACIÓN: alta rotación; sin huellas de contraseñas. Los formatos 1 a 8 siguen importándose. 8 (3.0.1) = en ITEMS: valor de la unidad en US$, precio cargado con su moneda y tipo de cambio, prioridad 1-2-3; en HISTORIAL COMPLETO: consumo del tramo excepcional o en aumento; en CONFIGURACIÓN: valor del dólar. Los formatos 1 a 7 siguen importándose.
@@ -4162,7 +4170,7 @@ const Repo = {
       proveedor: V.texto(proveedor, 80),
       esperada: esp0,
       ppInicial: esp0, ppInicialOrigen: 'creacion', ppHist: [], creadoPor: (typeof Quien !== 'undefined' ? Quien.nombre() : null), plazoRep: null, diasSeg: null, plazosObs: [], /* P.P. inteligente: el P.P. inicial no se vuelve a tocar */
-      frecuenciaDias: V.frecuencia(frecuencia == null ? FREQ_DEFAULT : frecuencia),
+      frecuenciaDias: V.frecuencia(frecuencia == null ? FREQ_NUEVO : frecuencia),
       consumoBase: cm == null ? null : { mes: cm, at: now }, /* consumo mensual aproximado que dio el usuario (punto de partida; ver Consumo) */
       critico: pr === 1, prioridad: pr, loteMin: V.enteroOpt(loteMin, 'El lote mínimo de compra', 1, 999999), multiplo: V.enteroOpt(multiplo, 'El múltiplo de compra', 1, 999999), /* modelo de reposición (2.4) */
       ...(pz ? { precio: pz } : valorUnit != null && valorUnit !== '' ? { precio: { v: V.valor(valorUnit), mon: 'ARS', tc: Money.dolar > 0 ? Money.dolar : null, at: now } } : {}), /* 3.0.1: precio con su moneda (US$ de referencia) · 3.1.0: el valor en pesos de la 2.6 pasa directo a precio */
@@ -6663,9 +6671,9 @@ const Exporter = {
       header: ['ID ítem', 'ID grupo', 'Grupo', 'Descripción', 'Código', 'Posición', 'Proveedor', 'Punto de pedido (PP)', 'Frecuencia de control (días)', 'Cantidad real vigente', 'Último control', 'Próximo vencimiento', 'Estado', 'Orden', 'Fecha de creación (ISO)', 'Último control (ISO)', 'Próximo vencimiento (ISO)', 'Pedir cantidad faltante', 'Pedir desde (ISO)', 'Pedido realizado el (ISO)', 'Pedido saldo pendiente', 'Consumo mensual (calculado)', 'Cantidad esperada hoy (calculado)', 'Duración estimada en días (calculado)', 'Ingresos detectados (calculado)', 'P.P. inicial', 'Origen del P.P. inicial', 'Última modificación del P.P.', 'Última modificación del P.P. (ISO)', 'Plazo de reposición (días)', 'Días de seguridad', 'Plazos de reposición observados (días)', 'P.P. recomendado (calculado)', 'Estado P.P. inteligente (calculado)', 'qrId', 'qrData', 'Pedido cantidad total', 'Última entrega parcial (ISO)', 'Cantidad a pedir sugerida', 'Cantidad a pedir modificada', 'Frecuencia automática', 'Modificado (ISO)',
         'Consumo mensual aproximado (cargado)', 'Consumo aproximado cargado el (ISO)', 'Frecuencia recomendada (calculado)', 'Frecuencia recomendada descartada', 'Descartada el (ISO)',
         'Ítem crítico', 'Lote mínimo de compra', 'Múltiplo de compra', 'Último pedido agregado (ISO)', 'Punto de pedido hoy (calculado)', 'Stock objetivo (calculado)', 'Consumo diario actual (calculado)', 'Tendencia mensual del consumo (calculado)', 'Cantidad a pedir hoy (calculado)', 'Pedido aplazado hasta (ISO)', 'Consumo cargado: peso (días)', 'Frecuencia cargada a mano (días)', 'Frecuencia cargada a mano el (ISO)', 'Plazos observados antes del plazo cargado (días)', 'Marcas de cambio (JSON)', 'Valor de la unidad (AR$)', '«No pedir» hasta otro control (control ISO)', 'Sugerencia descartada (control ISO)', 'Desactivado desde (ISO)', 'Períodos desactivado (JSON)', 'P.P. fijo (la app no lo ajusta)', 'Consumo fijo (la app no lo ajusta)', 'Valor de la unidad (US$)', 'Precio cargado', 'Moneda del precio cargado', 'Tipo de cambio al cargar el precio', 'Prioridad (1 imprescindible, 2 importante, 3 secundario)',
-        'Cobertura propia (días)', 'Cobertura usada (días) (calculado)', 'Origen de la cobertura (calculado)', '«No pedir»: decisión (JSON)', 'Pedir: detalle (JSON)', 'Alta rotación (calculado)', 'Días que dura el stock promedio (calculado)', 'Stock registrado (puede ser negativo) (calculado)', 'Precio cargado el (ISO)', 'Controla lotes y vencimientos', 'Lotes: correcciones (JSON)', 'Unidad interna', 'Admite decimales', 'Proveedores (JSON)', 'Modificado por', 'Creado por'],
-      types: ['txt', 'txt', 's', 's', 'txt', 's', 's', 'n', 'n', 'n', 'dt', 'd', 's', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'n', 'n', 'n', 'n', 'n', 'n', 's', 'dt', 'txt', 'n', 'n', 'txt', 'n', 's', 'txt', 'txt', 'n', 'txt', 'n', 's', 's', 'txt', 'n', 'txt', 'n', 'n', 'txt', 's', 'n', 'n', 'txt', 'n', 'n', 'n', 'n', 'n', 'txt', 'n', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'txt', 'txt', 's', 's', 'n', 'n', 's', 'n', 'n', 'n', 'n', 's', 'txt', 'txt', 's', 'n', 'n', 'txt', 's', 'txt', 'txt', 's', 'txt', 's', 's'],
-      widths: [26, 26, 22, 38, 16, 26, 22, 12, 12, 12, 20, 14, 12, 8, 26, 26, 14, 12, 26, 26, 12, 12, 12, 12, 12, 12, 22, 20, 26, 12, 12, 22, 14, 14, 30, 64, 12, 26, 12, 12, 12, 26, 14, 26, 14, 14, 26, 10, 12, 12, 26, 14, 14, 14, 14, 14, 26, 12, 12, 26, 22, 30, 16, 26, 26, 22, 30, 14, 14, 14, 14, 10, 14, 14, 12, 12, 16, 40, 40, 10, 12, 14, 26, 10, 30, 10, 9, 40, 26, 26],
+        'Cobertura propia (días)', 'Cobertura usada (días) (calculado)', 'Origen de la cobertura (calculado)', '«No pedir»: decisión (JSON)', 'Pedir: detalle (JSON)', 'Alta rotación (calculado)', 'Días que dura el stock promedio (calculado)', 'Stock registrado (puede ser negativo) (calculado)', 'Precio cargado el (ISO)', 'Controla lotes y vencimientos', 'Lotes: correcciones (JSON)', 'Unidad interna', 'Admite decimales', 'Proveedores (JSON)', 'Modificado por', 'Creado por', 'Frecuencia (modo)'],
+      types: ['txt', 'txt', 's', 's', 'txt', 's', 's', 'n', 'n', 'n', 'dt', 'd', 's', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'n', 'n', 'n', 'n', 'n', 'n', 's', 'dt', 'txt', 'n', 'n', 'txt', 'n', 's', 'txt', 'txt', 'n', 'txt', 'n', 's', 's', 'txt', 'n', 'txt', 'n', 'n', 'txt', 's', 'n', 'n', 'txt', 'n', 'n', 'n', 'n', 'n', 'txt', 'n', 'n', 'txt', 'txt', 'txt', 'n', 'txt', 'txt', 'txt', 'txt', 's', 's', 'n', 'n', 's', 'n', 'n', 'n', 'n', 's', 'txt', 'txt', 's', 'n', 'n', 'txt', 's', 'txt', 'txt', 's', 'txt', 's', 's', 's'],
+      widths: [26, 26, 22, 38, 16, 26, 22, 12, 12, 12, 20, 14, 12, 8, 26, 26, 14, 12, 26, 26, 12, 12, 12, 12, 12, 12, 22, 20, 26, 12, 12, 22, 14, 14, 30, 64, 12, 26, 12, 12, 12, 26, 14, 26, 14, 14, 26, 10, 12, 12, 26, 14, 14, 14, 14, 14, 26, 12, 12, 26, 22, 30, 16, 26, 26, 22, 30, 14, 14, 14, 14, 10, 14, 14, 12, 12, 16, 40, 40, 10, 12, 14, 26, 10, 30, 10, 9, 40, 26, 26, 14],
       rows: items.map(i => [i.id, i.grupoId, (gById.get(i.grupoId) || {}).nombre || '', i.descripcion, i.codigo || '', i.posicion || '', i.proveedor || '',
         i.esperada, freqOf(i), i.real, i.ultimoControl, i.venceEl, Status.label[Status.of(i, today)], i.orden || 0, i.creadoEn, i.ultimoControl, i.venceEl].concat(Analytics.cols(i), Smart.cols(i), [i.qrId || null, i.qrData || null,
           i.pedidoTotal > 0 ? i.pedidoTotal : null, i.pedidoParcialEn || null, i.pedir && i.pedir.sugerido != null ? i.pedir.sugerido : null, i.pedir && (i.pedir.manual || i.pedir.fijo) ? 'Sí' : null, i.freqAuto ? 'Sí' : null, i.modificadoEn || null].concat((() => {
@@ -6679,7 +6687,7 @@ const Exporter = {
             Array.isArray(i.plazosObsAnt) && i.plazosObsAnt.length ? i.plazosObsAnt.join(', ') : null, i._ts && Object.keys(i._ts).length ? JSON.stringify(i._ts) : null, Money.arsR(i), i.pedNo || null, i.sugNo || null, i.inactivo || null, Array.isArray(i.inactivos) && i.inactivos.length ? JSON.stringify(i.inactivos) : null, i.ppAuto === false ? 'Sí' : null, i.consAuto === false ? 'Sí' : null, Money.usdR(i), Money.precio(i) ? Money.precio(i).v : null, Money.precio(i) ? Money.precio(i).mon : null, Money.precio(i) && Money.precio(i).tc > 0 ? Money.precio(i).tc : null, Prio.of(i)].concat((() => { /* 3.1.0 */
             const c = PPCfg.cob(i), rr = Rot.calc(i), d = Analytics.disponible(i), px = i.pedir ? Object.fromEntries(['anticipada', 'vuelta', 'fijo', 'manual', 'sugerido', 'estimado'].filter(k => i.pedir[k] != null).map(k => [k, i.pedir[k]])) : null;
             return [Number.isInteger(i.cobertura) ? i.cobertura : null, c.cobertura, c.origen === 'item' ? 'Propia del ítem' : c.origen === 'grupo' ? 'Del grupo' : 'Por defecto', i.noComp ? JSON.stringify(i.noComp) : null, px && Object.keys(px).length ? JSON.stringify(px) : null,
-              rr && rr.ok ? (rr.alta ? 'Sí' : 'No') : null, rr && rr.ok && isFinite(rr.d) ? Math.round(rr.d * 10) / 10 : null, d ? Math.round(d.total * 1000) / 1000 : null, Money.precio(i) && Money.precio(i).at ? Money.precio(i).at : null, i.usaLotes ? 'Sí' : null, i.loteEd && i.loteEd.length ? JSON.stringify(i.loteEd) : null, Q.uni(i), i.dec ? 'Sí' : 'No', Array.isArray(i.provs) && i.provs.length ? JSON.stringify(i.provs) : null, i.modificadoPor || null, i.creadoPor || null];
+              rr && rr.ok ? (rr.alta ? 'Sí' : 'No') : null, rr && rr.ok && isFinite(rr.d) ? Math.round(rr.d * 10) / 10 : null, d ? Math.round(d.total * 1000) / 1000 : null, Money.precio(i) && Money.precio(i).at ? Money.precio(i).at : null, i.usaLotes ? 'Sí' : null, i.loteEd && i.loteEd.length ? JSON.stringify(i.loteEd) : null, Q.uni(i), i.dec ? 'Sí' : 'No', Array.isArray(i.provs) && i.provs.length ? JSON.stringify(i.provs) : null, i.modificadoPor || null, i.creadoPor || null, i.freqModo === 'fija' ? 'fija' : i.freqModo === 'auto' ? 'inteligente' : null];
           })());
         })())))
     };
@@ -7043,7 +7051,7 @@ const Importer = {
         noComp: (() => { try { const t = Importer.str(rec.get('«No pedir»: decisión (JSON)')), o = t ? JSON.parse(t) : null; return o && typeof o === 'object' && ['activo', 'reincorporado', 'cerrado'].includes(o.estado) && typeof o.at === 'string' ? { estado: o.estado, at: o.at, stock: Number.isFinite(o.stock) ? o.stock : null, faltan: Number.isFinite(o.faltan) ? o.faltan : null, control: typeof o.control === 'string' ? o.control : null, fin: typeof o.fin === 'string' ? o.fin : undefined, motivo: typeof o.motivo === 'string' ? o.motivo : undefined, det: typeof o.det === 'string' ? V.texto(o.det, 300) : undefined } : undefined; } catch (_) { return undefined; } })(),
         usaLotes: U.norm(Importer.str(rec.get('Controla lotes y vencimientos'))) === 'si' ? true : undefined, /* 3.3.0 */
         unidad: (() => { const u = Importer.str(rec.get('Unidad interna')); const k = Q.U[u] ? u : Object.keys(Q.U).find(x => U.norm(Q.U[x][1]) === U.norm(u) || U.norm(Q.U[x][0]) === U.norm(u)); return k && k !== 'u' ? k : undefined; })(), /* 3.4.0 */
-        dec: U.norm(Importer.str(rec.get('Admite decimales'))) === 'si' ? true : undefined, provs: Importer.provs(rec), modificadoPor: V.texto(Importer.str(rec.get('Modificado por')), 140) || undefined, creadoPor: V.texto(Importer.str(rec.get('Creado por')), 140) || undefined,
+        dec: U.norm(Importer.str(rec.get('Admite decimales'))) === 'si' ? true : undefined, provs: Importer.provs(rec), modificadoPor: V.texto(Importer.str(rec.get('Modificado por')), 140) || undefined, creadoPor: V.texto(Importer.str(rec.get('Creado por')), 140) || undefined, freqModo: (m => m === 'fija' ? 'fija' : m === 'inteligente' ? 'auto' : undefined)(U.norm(Importer.str(rec.get('Frecuencia (modo)')))),
         loteEd: (() => { try { const v = JSON.parse(Importer.str(rec.get('Lotes: correcciones (JSON)')) || 'null'); return Array.isArray(v) ? v.filter(x => x && x.id && x.lid && x.at).slice(-200) : undefined; } catch (_) { return undefined; } })(),
         _px: (() => { try { const t = Importer.str(rec.get('Pedir: detalle (JSON)')), o = t ? JSON.parse(t) : null; return o && typeof o === 'object' ? o : null; } catch (_) { return null; } })(),
         inactivos: (() => { try { const t = Importer.str(rec.get('Períodos desactivado (JSON)')), a = t ? JSON.parse(t) : null; return Array.isArray(a) ? a.filter(x => x && typeof x.desde === 'string' && typeof x.hasta === 'string').map(x => ({ desde: x.desde, hasta: x.hasta })) : undefined; } catch (_) { return undefined; } })()
@@ -8393,7 +8401,7 @@ function histKpi(it) {
 /* Frecuencia de control: la actual y la recomendada según los registros (con su explicación) */
 function freqKpi(it) {
   const r = FreqRec.calc(it), cur = freqOf(it), p = FreqRec.pendiente(it);
-  const head = `<b>Control cada ${cur} ${U.plural(cur, 'día', 'días')}</b>${it.freqAuto && S.prefs.freqAuto ? ' (aplicada sola)' : ''}`;
+  const head = `<b>Control cada ${cur} ${U.plural(cur, 'día', 'días')}</b>${FreqModo.auto(it) ? ' · inteligente' : ' · fija'}`;
   if (!r || r.f == null) return `<div class="recf ok"><div class="rh"><span>${head}</span></div><small>${ESC(FreqRec.explicar(r || { falta: '' }, it))}</small></div>`;
   if (r.f === cur) return `<div class="recf ok"><div class="rh"><span>${head} · coincide con la recomendada</span></div><small>${ESC(FreqRec.explicar(r, it))}</small></div>`;
   return `<div class="recf"><div class="rh"><span>${head} · recomendada: <b>cada ${r.f} días</b></span>${p ? `<button type="button" class="btn sm outline" data-act="freq-rec" data-id="${it.id}">Revisar</button>` : `<button type="button" class="btn sm ghost" data-act="freq-rec" data-id="${it.id}">Aplicar</button>`}</div><small>${ESC(FreqRec.explicar(r, it))}</small></div>`;
@@ -9050,7 +9058,7 @@ const AddXl = {
       seen.add(kk);
       const e = exist.get(kk) || (x.codigo ? cods.get(gref + '|' + U.hkey(x.codigo)) : null);
       const pp = x.pp.ok ? x.pp.n : 0; if (!x.pp.ok) ppBlank++;
-      const fq = x.fq.ok && freqOk(x.fq.n) ? x.fq.n : FREQ_DEFAULT; if (!x.fq.blank && !(x.fq.ok && freqOk(x.fq.n))) fqBad++;
+      const fq = x.fq.ok && freqOk(x.fq.n) ? x.fq.n : FREQ_NUEVO; if (!x.fq.blank && !(x.fq.ok && freqOk(x.fq.n))) fqBad++;
       const cant = x.cant.ok ? x.cant.n : null; if (x.cant.bad) cantBad++;
       const cm = x.cm && x.cm.ok ? x.cm.n : null; if (x.cm && x.cm.bad) cmBad++;
       const o = Object.assign({}, x, { gref, pp, fq, cant, cm, ppOk: x.pp.ok, fqOk: x.fq.ok && freqOk(x.fq.n) });
@@ -9107,7 +9115,7 @@ const AddXl = {
      2.5.0: cada dato de un ítem o grupo gana por su propia marca de cambio (_ts), así no se pisan cambios distintos hechos en
      distintos teléfonos; lo borrado no vuelve (lápidas); los registros automáticos repetidos (el mismo cambio del P.P. del modelo
      o el mismo pase a pedir por estimación, calculados en dos teléfonos) se cuentan una sola vez. */
-  DATOS: ['descripcion', 'codigo', 'posicion', 'proveedor', 'provs', 'esperada', 'frecuenciaDias', 'freqAuto', 'plazoRep', 'diasSeg', 'plazosObs', 'plazosObsAnt', 'consumoBase', 'freqNo', 'freqUser', 'critico', 'loteMin', 'multiplo', 'valorUnit', 'alerta', 'precio', 'prioridad',
+  DATOS: ['descripcion', 'codigo', 'posicion', 'proveedor', 'provs', 'freqModo', 'esperada', 'frecuenciaDias', 'freqAuto', 'plazoRep', 'diasSeg', 'plazosObs', 'plazosObsAnt', 'consumoBase', 'freqNo', 'freqUser', 'critico', 'loteMin', 'multiplo', 'valorUnit', 'alerta', 'precio', 'prioridad',
     'ppInicial', 'ppInicialOrigen', 'orden', 'freqRecAt', 'inactivo', 'inactivos', 'ppAuto', 'consAuto', 'cobertura', 'usaLotes', 'unidad', 'dec'], /* 3.1.0: cobertura propia del ítem · 3.3.0: controla lotes (los lotes se calculan de los registros) */ /* 2.6.4: P.P. y consumo fijos; 2.6.3: desactivado; 2.6.0: también el P.P. inicial, el orden y la fecha de la frecuencia recomendada */
   PEDIDO: ['pedir', 'pedidoEn', 'pedidoFaltan', 'pedidoTotal', 'pedidoParcialEn', 'pedidoUltEn', 'sugNo', 'pedNo', 'aplazadoHasta', 'noComp'], /* 3.1.0: decisión «No pedir» */
   CONTEO: ['real', 'ultimoControl', 'venceEl'],
@@ -12441,11 +12449,11 @@ function viewPlan() {
       <ul>${y.mot.slice(0, 4).map(t => `<li>${ESC(t)}</li>`).join('')}</ul></button>${y.fijo ? '<span class="chip pl3f">Fijado</span>' : ''}${y.xt ? '<span class="chip">Extra</span>' : ''}
       ${adm && !y.hecho ? `<button class="lnk" data-act="plan-mover" data-id="${y.it.id}">${y.fijo ? 'Cambiar fecha' : 'Mover'}</button>` : ''}</div>`).join('');
   return `${header({ title: 'Calendario de conteos', back: true, search: false })}<main class="main">
-    <section class="card3"><p class="fn">Próximos ${Plan.HZ} días hábiles (el sábado es opcional). Capacidad: <b>${cap}</b> ${U.plural(cap, 'conteo', 'conteos')} por día (la cantidad de metas diarias). Se prioriza por riesgo de quiebre, imprescindibles, alta rotación, confiabilidad baja, diferencias y tiempo sin contar.</p></section>
+    <section class="card3"><p class="fn">Próximos ${Plan.HZ} días hábiles (el sábado es opcional). Capacidad: <b>${cap}</b> ${U.plural(cap, 'conteo', 'conteos')} por día (la cantidad de metas diarias). ${MetasAuto.txt()} Se prioriza por riesgo de quiebre, imprescindibles, alta rotación, confiabilidad baja, diferencias y tiempo sin contar.</p></section>
     ${strip}${C3.sec(`${c.hoy ? 'Hoy' : U.fmtDate(c.d)}${c.sab ? ' (opcional)' : ''} · ${c.it.length} ${U.plural(c.it.length, 'conteo', 'conteos')}`)}
     ${c.it.length ? `<div class="pl3l">${rows}</div>` : C3.empty(ICON.check, 'Sin conteos para este día', 'No hay ítems a los que les toque el control este día.')}
     ${adm ? `<button class="btn outline block" data-act="plan-fijar">${ICON.target} Programar un ítem para una fecha</button>` : ''}
-    ${resto ? `<p class="hint3">${resto} ${U.plural(resto, 'ítem más necesita', 'ítems más necesitan')} control en estos días y no entra${resto > 1 ? 'n' : ''} con ${cap} por día: subí la cantidad de metas diarias para ponerte al día.</p>` : ''}</main>`;
+    ${resto ? `<p class="hint3">${resto} ${U.plural(resto, 'ítem más necesita', 'ítems más necesitan')} control en estos días y no entra${resto > 1 ? 'n' : ''} con ${cap} por día: ${S.prefs.metasAuto ? 'la cantidad de metas sube sola de a poco mientras se cumplan, y lo urgente siempre entra.' : 'subí la cantidad de metas diarias o activá las metas automáticas para ponerte al día.'}</p>` : ''}</main>`;
 }
 
 /* =====================================================================
@@ -14407,7 +14415,7 @@ function go_(v, p) { if (['home', 'almacen', 'pedidos', 'metas', 'options'].incl
 
 /* ---------- Formulario del ítem (con precio en US$ o AR$ y prioridad) ---------- */
 function openItemForm(gid, it) {
-  const f0 = freqOf(it), s = it ? Analytics.stats(it) : null, c0 = consumoShown(s), p0 = Money.precio(it), mon0 = p0 ? p0.mon : (S.prefs.moneda === 'ARS' && Money.dolar ? 'ARS' : 'USD'), pr0 = it ? Prio.of(it) : 2;
+  const f0 = it ? freqOf(it) : FREQ_NUEVO, s = it ? Analytics.stats(it) : null, c0 = consumoShown(s), p0 = Money.precio(it), mon0 = p0 ? p0.mon : (S.prefs.moneda === 'ARS' && Money.dolar ? 'ARS' : 'USD'), pr0 = it ? Prio.of(it) : 2;
   const r = it ? FreqRec.calc(it) : null;
   const recBox = !it ? '' : r && r.f != null ? (r.f === f0 ? `<div class="recf ok"><div class="rh"><span>✓ Coincide con la frecuencia recomendada.</span></div></div>` : `<div class="recf"><div class="rh"><span>💡 Recomendado: <b>cada ${r.f} días</b></span><button type="button" class="btn sm outline" data-act="freq-quick" data-v="${r.f}">Usar ${r.f}</button></div><small>${ESC(FreqRec.explicar(r, it))}</small></div>`) : '';
   const cHint = !it ? 'Unidades por mes, más o menos. La app lo toma como punto de partida y lo corrige con cada conteo.' : s.mes != null ? `Hoy la app calcula ~${Analytics.fmt(s.mes)} por mes (${ESC(Consumo.origen(s))}).` : 'Todavía no hay consumo medido: si das una idea, la app arranca con ese valor.';
@@ -14424,7 +14432,7 @@ function openItemForm(gid, it) {
       <div class="frw"><input name="precio" inputmode="decimal" maxlength="18" value="${p0 ? String(p0.v).replace('.', ',') : ''}" placeholder="Ej.: 12,50" aria-label="Precio"><div class="seg mon3">${['USD', 'ARS'].map(m => `<button type="button" data-mon="${m}" class="${mon0 === m ? 'on' : ''}">${m === 'USD' ? 'US$' : 'AR$'}</button>`).join('')}</div></div><input type="hidden" name="mon" value="${mon0}">
       <p class="hint3 left" data-eqp></p></fieldset>
     <fieldset><legend>Reposición</legend>
-      <label class="fld">Punto de pedido (P.P.)<input name="esperada" inputmode="numeric" pattern="[0-9]*" data-digits required value="${it ? it.esperada : ''}" placeholder="0"><span class="fn">Con 0 se pide recién cuando se usa la última unidad.</span></label>
+      <label class="fld">Punto de pedido (P.P.)<input name="esperada" inputmode="numeric" pattern="[0-9]*" data-digits${it ? ' required' : ''} value="${it ? it.esperada : ''}" placeholder="${it ? '0' : 'Vacío: lo propone la app'}"><span class="fn">Con 0 se pide recién cuando se usa la última unidad.${it ? '' : ' Si lo dejás vacío, la app propone uno con el consumo que cargues o con los artículos del mismo grupo.'}</span></label>
       <p class="hint3 left">${ppHint(it)}</p>
       <label class="chk"><input type="checkbox" name="ppFijo"${it && it.ppAuto === false ? ' checked' : ''}> P.P. fijo: la app no lo cambia sola</label>
       <div class="frw2"><label class="fld">Lote mínimo <span class="opt">(opc.)</span><input name="loteMin" inputmode="numeric" data-digits maxlength="6" value="${it && it.loteMin ? it.loteMin : ''}" placeholder="—"></label><label class="fld">Se compra de a <span class="opt">(opc.)</span><input name="multiplo" inputmode="numeric" data-digits maxlength="6" value="${it && it.multiplo ? it.multiplo : ''}" placeholder="1"></label></div>
@@ -14433,20 +14441,20 @@ function openItemForm(gid, it) {
       <label class="chk"><input type="checkbox" name="usaLotes"${it && it.usaLotes ? ' checked' : ''}> Controla lotes y vencimientos (al recibir se pide lote y vencimiento)</label>
       ${(() => { const gC = PPCfg.grupo(it ? it.grupoId : gid).cobertura, own = it && Number.isInteger(it.cobertura) ? it.cobertura : null;
         return `<label class="fld">Días que debe durar el stock <span class="opt">(cobertura)</span><span class="frw"><input name="cobertura" inputmode="numeric" data-digits maxlength="3" value="${own != null ? own : ''}" placeholder="${gC} (del grupo)"><span class="cob3 ${own != null ? 'own' : ''}" data-cobo>${own != null ? 'Propia del ítem' : 'Del grupo'}</span></span><span class="fn">Vacío = usa la del grupo (${gC} días). Si cambia la cobertura del grupo, todos sus ítems pasan a usar la nueva.</span></label>`; })()}</fieldset>
-    <fieldset><legend>Control</legend>
-      <label class="fld">Contarlo cada (días)<span class="frw"><input name="frecuencia" inputmode="numeric" pattern="[0-9]*" data-digits maxlength="3" required value="${f0}">${FREQS.map(d => `<button type="button" class="fqb${d === f0 ? ' on' : ''}" data-act="freq-quick" data-v="${d}">${d}</button>`).join('')}</span></label>${recBox}</fieldset>
+    ${FreqUI.html(it, f0, recBox)}
     <div class="btnrow"><button class="btn primary big" type="submit">${ICON.check} Guardar</button><button class="btn ghost" type="button" data-act="layer-close">Cancelar</button></div></form>`);
   Layer.open(n);
   const fm = n.querySelector('form'), eq = n.querySelector('[data-eqp]');
   const upEq = () => { try { const v = V.valor(fm.precio.value), m = fm.mon.value; eq.textContent = v == null ? '' : !Money.dolar ? (m === 'ARS' ? 'Cargá el valor del dólar para guardar precios en pesos.' : 'Cargá el valor del dólar para ver el equivalente en pesos.') : m === 'USD' ? `≈ ${Money.fA(v * Money.dolar)} con el dólar de hoy` : `≈ ${Money.fU(v / Money.dolar)} (queda fijo en dólares con el dólar de hoy)`; } catch (_) { eq.textContent = ''; } };
   fm.precio.addEventListener('input', upEq); n.querySelectorAll('[data-mon]').forEach(b => b.addEventListener('click', () => { fm.mon.value = b.dataset.mon; n.querySelectorAll('[data-mon]').forEach(x => x.classList.toggle('on', x === b)); upEq(); })); upEq();
+  FreqUI.enlazar(n, f0);
   fm.frecuencia.addEventListener('input', e => { const v = String(e.target.value).trim(); n.querySelectorAll('.fqb').forEach(b => b.classList.toggle('on', b.dataset.v === v)); });
   { const co = n.querySelector('[data-cobo]'), gC = PPCfg.grupo(it ? it.grupoId : gid).cobertura; fm.cobertura.addEventListener('input', () => { const v = parseInt(fm.cobertura.value, 10), own = v > 0 && v !== gC; co.textContent = own ? 'Propia del ítem' : 'Del grupo'; co.classList.toggle('own', own); }); }
   fm.addEventListener('submit', async ev => {
     ev.preventDefault(); const f = ev.target, b = f.querySelector('[type=submit]'); if (b.disabled) return; b.disabled = true;
     try {
       const pr = +((f.querySelector('[name=prioridad]:checked') || {}).value || 2);
-      const d = { descripcion: f.descripcion.value, codigo: f.codigo.value, posicion: f.posicion.value, proveedor: f.proveedor.value, esperada: f.esperada.value, frecuencia: f.frecuencia.value,
+      const d = { descripcion: f.descripcion.value, codigo: f.codigo.value, posicion: f.posicion.value, proveedor: f.proveedor.value, esperada: f.esperada.value, frecuencia: FreqUI.frec(f, it), freqModo: FreqUI.modo(f),
         prioridad: pr, loteMin: f.loteMin.value, multiplo: f.multiplo.value, ppFijo: f.ppFijo.checked, consFijo: f.consFijo.checked, cobertura: f.cobertura.value, usaLotes: f.usaLotes.checked, unidad: f.unidad.value, dec: f.dec.checked };
       const pv = String(f.precio.value).trim(), pChanged = !p0 ? pv !== '' : (pv !== String(p0.v).replace('.', ',') && pv !== String(p0.v)) || f.mon.value !== p0.mon;
       if (!it || pChanged) d.precio = pv === '' ? null : { v: pv, mon: f.mon.value };
@@ -14456,7 +14464,7 @@ function openItemForm(gid, it) {
         if (ch !== 'fijos' && ch !== 'auto') { b.disabled = false; return; } if (ch === 'fijos') d.ppFijo = d.consFijo = true;
       }
       const gu = it ? await Repo.updateItem(it.id, d) : (await Repo.createItem(gid, d), null);
-      Layer.close(n._h); render(); Sfx.ok(); toast(gu && gu.msg ? gu.msg : it ? 'Ítem actualizado' : 'Ítem creado');
+      Layer.close(n._h); render(); Sfx.ok(); toast(gu && gu.msg ? gu.msg : it ? 'Ítem actualizado' : FreqUI.msgCreado());
     } catch (e) { fail(e); b.disabled = false; }
   });
 }
@@ -16713,10 +16721,12 @@ const NubeFS = {
   vivo() { if (navigator.onLine === false) throw new NubeOffline(); if (!NubeAuth.db) throw new Error('La nube no está iniciada.'); },
   async get(p, servidor = true) { NubeFS.vivo(); const F = NubeFS.F(); return NubeFS.snap(await (servidor && F.getDocFromServer ? F.getDocFromServer(NubeFS.ref(p)) : F.getDoc(NubeFS.ref(p)))); },
   /* una página de una colección ordenada por la marca de servidor «u» */
-  async pagina(colP, desdeMs, n, campo = 'u') {
+  /* 3.9.1: con «tras» (el último documento de la página anterior) sigue exactamente después de él, aunque muchos documentos
+     tengan la misma marca (los que se suben juntos la comparten): antes se seguía desde «marca > última» y se salteaban */
+  async pagina(colP, desdeMs, n, campo = 'u', tras = null) {
     NubeFS.vivo(); const F = NubeFS.F(), c = [F.orderBy(campo), F.limit(n)];
-    if (desdeMs != null) c.unshift(F.where(campo, '>', NubeFS.tsDe(desdeMs)));
-    const r = await F.getDocs(F.query(NubeFS.col(colP), ...c)); return r.docs.map(NubeFS.snap);
+    if (tras) c.splice(1, 0, F.startAfter(tras)); else if (desdeMs != null) c.unshift(F.where(campo, '>', NubeFS.tsDe(desdeMs)));
+    const r = await F.getDocs(F.query(NubeFS.col(colP), ...c)); return r.docs.map(s => Object.defineProperty(NubeFS.snap(s), '_raw', { value: s, enumerable: false }));
   },
   async donde(colP, campo, op, val, n = 300) { NubeFS.vivo(); const F = NubeFS.F(); const r = await F.getDocs(F.query(NubeFS.col(colP), F.where(campo, op, val), F.limit(n))); return r.docs.map(NubeFS.snap); },
   async todos(colP, n = 500) { NubeFS.vivo(); const F = NubeFS.F(); const r = await F.getDocs(F.query(NubeFS.col(colP), F.limit(n))); return r.docs.map(NubeFS.snap); },
@@ -16978,7 +16988,7 @@ const NubeOps = {
    ===================================================================== */
 const NubeSync = {
   estado: 'off', err: null, aplicando: 0, corriendo: null, pend: false, timer: null, iv: null, intento: 0,
-  subs: [], buf: new Map(), bufT: null, escrito: {}, revocado: null, desconectado: false, ultErr: null, _hb: 0, _cv: null, _reab: 0,
+  subs: [], buf: new Map(), bufT: null, _esp: {}, escrito: {}, revocado: null, desconectado: false, ultErr: null, _hb: 0, _cv: null, _reab: 0,
   ok: false, /* recién después de elegir trabajar con la nube (o «recordar») empieza a sincronizar */
   ESTADO: ['real', 'ultimoControl', 'venceEl', 'pedir', 'pedidoEn', 'pedidoFaltan', 'pedidoTotal', 'pedidoParcialEn', 'pedidoUltEn', 'sugNo', 'pedNo', 'aplazadoHasta', 'noComp', 'ingresos', 'salidas', 'pedLog', 'loteEd'],
   base() { return `workspaces/${Nube.v.ws}/ep/${Nube.v.epoca.id}/rec/`; },
@@ -17107,11 +17117,11 @@ const NubeSync = {
     let mx = Nube.v.cursor || 0; const nuevos = [];
     docs.forEach(d => { const u = NubeFS.ms(d.d && d.d.u); if (u > mx) mx = u; if (d.d && NubeSync.escrito[d.id] && NubeSync.escrito[d.id] === d.d.h) return; nuevos.push(d); });
     const m = { grupos: [], items: [], historial: [], metas: { dias: {} }, borrados: {} }, cfgs = [], itI = new Map(), itS = new Map(), tocados = [], remV = {};
-    let hayMetas = false;
+    let hayMetas = false; const hDocs = [], sDocs = new Map(), espera = [];
     for (const d of nuevos) {
       const k = d.d.k, v = NubeSync.parse(d.d); if (v == null) continue; tocados.push(d.id); if (k !== 'i' && k !== 's') remV[d.id] = v;
-      if (k === 'g') m.grupos.push(v); else if (k === 'i') itI.set(d.d.id, v); else if (k === 's') itS.set(d.d.id, v);
-      else if (k === 'h') m.historial.push(v); else if (k === 'x') m.borrados[v.id || d.d.id] = v.at || U.localISO();
+      if (k === 'g') m.grupos.push(v); else if (k === 'i') itI.set(d.d.id, v); else if (k === 's') { itS.set(d.d.id, v); sDocs.set(d.d.id, d); }
+      else if (k === 'h') { m.historial.push(v); hDocs.push([d, v]); } else if (k === 'x') m.borrados[v.id || d.d.id] = v.at || U.localISO();
       else if (k === 'm') { m.metas.dias[d.d.id] = v; hayMetas = true; } else if (k === 'c') m.custom = v;
       else if ((k === 'fa' || k === 'fc' || k === 'priv') && d.d.dev !== Nube.dev) cfgs.push(v);
     }
@@ -17121,12 +17131,22 @@ const NubeSync = {
       if (!Repo.item(id)) {
         if (!itI.has(id)) { try { const x = await NubeFS.get(NubeSync.base() + 'i_' + id); if (x.existe) itI.set(id, NubeSync.parse(x.d)); } catch (e) { if (NubeErr.tipo(e) === 'offline') throw e; } }
         if (!itS.has(id)) { try { const x = await NubeFS.get(NubeSync.base() + 's_' + id); if (x.existe) itS.set(id, NubeSync.parse(x.d)); } catch (e) { if (NubeErr.tipo(e) === 'offline') throw e; } }
-        if (!itI.has(id)) continue; /* sin sus datos todavía: llega con la próxima tanda */
+        if (!itI.has(id)) { if (sDocs.has(id)) espera.push(sDocs.get(id)); continue; } /* sin sus datos todavía: llega con la próxima tanda */
       }
       const full = NubeSync.unir(itI.get(id) || null, itS.get(id) || null); m.items.push(full);
       if (itI.has(id) && itS.has(id)) remV['i_' + id] = full;
     }
     if (!hayMetas) delete m.metas;
+    /* 3.9.1: un conteo cuyo artículo todavía no llegó no se descarta: espera a su artículo (antes se perdía y el cursor pasaba de largo) */
+    if (hDocs.length) { const ya = new Set(m.items.map(x => x.id)), fuera = new Set();
+      hDocs.forEach(([d, v]) => { if (v && v.itemId && !Repo.item(v.itemId) && !ya.has(v.itemId) && (NubeSync._esp[d.id] || 0) < 8) { fuera.add(v); espera.push(d); } });
+      if (fuera.size) m.historial = m.historial.filter(v => !fuera.has(v)); }
+    if (espera.length) {
+      const minU = Math.min(...espera.map(d => NubeFS.ms(d.d && d.d.u)).filter(isFinite)); if (isFinite(minU)) mx = Math.max(Nube.v.cursor || 0, Math.min(mx, minU - 1));
+      const ids = new Set(espera.map(d => d.id)); for (let i = tocados.length - 1; i >= 0; i--) if (ids.has(tocados[i])) tocados.splice(i, 1);
+      espera.forEach(d => { NubeSync._esp[d.id] = (NubeSync._esp[d.id] || 0) + 1; if (!NubeSync.buf.has(d.id)) NubeSync.buf.set(d.id, d); });
+      clearTimeout(NubeSync.bufT); NubeSync.bufT = setTimeout(() => NubeSync.aplicarBuf().catch(e => console.error(e)), 1500);
+    }
     let n = 0;
     if (m.grupos.length || m.items.length || m.historial.length || Object.keys(m.borrados).length || m.metas || m.custom) {
       NubeSync.aplicando++; try { n = await Sync.combinar(m); } finally { NubeSync.aplicando--; }
@@ -17185,7 +17205,8 @@ const NubeSync = {
   /* ---------- descarga completa (teléfono nuevo, época nueva, verificación) ---------- */
   async bajarTodo(E, cb) {
     const out = [], col = `workspaces/${Nube.v.ws}/ep/${E}/rec`; let desde = null;
-    for (let i = 0; i < 2000; i++) { const p = await NubeFS.pagina(col, desde, 400); out.push(...p); if (cb) cb(out.length); if (p.length < 400) break; desde = NubeFS.ms(p[p.length - 1].d.u); }
+    let tras = null; const vis = new Set();
+    for (let i = 0; i < 4000; i++) { const p = await NubeFS.pagina(col, desde, 400, 'u', tras); let nv = 0; p.forEach(d => { if (!vis.has(d.id)) { vis.add(d.id); out.push(d); nv++; } }); if (cb) cb(out.length); if (p.length < 400 || !nv) break; tras = p[p.length - 1]._raw; desde = NubeFS.ms(p[p.length - 1].d.u); }
     return out;
   },
   modelo(docs) {
@@ -20297,6 +20318,480 @@ NubeUI.g = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor
   const ve = NubeUI.vEspacios; NubeUI.vEspacios = function () { return ve.apply(this, arguments).replace('data-act="nube-salir-google">Cambiar</button>', 'data-act="nube-salir-google">Cambiar de cuenta</button>'); };
   const vis = NubeSync.vis.bind(NubeSync);
   NubeSync.vis = function () { const v = vis(); if (v && v.t) v.t = v.t.replace('Sesión vencida: volvé a entrar con Google', 'Sesión vencida: volvé a entrar con tu contraseña').replace(/Sesión de Google cerrada: entrá para si\w*/, 'Sesión cerrada: entrá con tu contraseña para sincronizar'); return v; };
+})();
+
+/* =====================================================================
+   GSA 3.9.1 · FRECUENCIA DE CONTEO INTELIGENTE O FIJA
+   Cada artículo elige su modo (al crearlo o modificarlo):
+     · Fija: se cuenta siempre cada la misma cantidad de días. La app puede sugerir otra, pero nunca la cambia sola.
+     · Inteligente: la app decide cuándo volver a contarlo con sus registros:
+         1) Artículo nuevo: el primer control vence a los 15 días (antes 30).
+         2) Aprendizaje (menos de 3 conteos): el próximo conteo cae cuando se espera haber visto ~3 retiros más
+            (λ = días con retiros ÷ días desde el primer conteo; T = 3 ÷ λ, entre 7 y 15 días). Sin retiros: 7 días
+            después del primer conteo y 14 después del segundo (alta, día 7, día 21), para ver si se consume sin registrar.
+            Con 3 conteos la app ya sabe si el consumo es lineal u ocasional y pasa al cálculo completo.
+         3) Cálculo completo (FreqRec, desde 2.2): la frecuencia más larga con la que el error del stock estimado entre
+            conteos agrega como mucho un 25 % a la seguridad del punto de pedido. Ese error crece por día φ·(1 − ρ)·μ,
+            con ρ = parte de lo que bajó entre conteos que explican los retiros registrados (el desvío entre lo proyectado
+            con los retiros y lo contado, conteo a conteo). Si los retiros están al día (ρ → 1) el error casi no crece y la
+            frecuencia se alarga sola; si faltan retiros, se acorta.
+         4) Topes por valor y criticidad (ABC por consumo valorizado en US$): A hasta 30 días, B hasta 60, C hasta 90;
+            imprescindibles (P1) hasta 30.
+       La app acorta enseguida y alarga de a poco (al contar, como mucho 50 % por vez), así un artículo tiene que mostrarse
+       estable en varios conteos antes de contarse poco.
+   Patrón de consumo (Syntetos-Boylan sobre los retiros por semana): ADI = semanas ÷ semanas con retiros, CV² de las
+   cantidades semanales. Lineal (ADI < 1,32 y CV² < 0,49) · errático · ocasional · irregular.
+   Cambio de ritmo: retiros de los últimos 14 días contra los 90 anteriores.
+   ===================================================================== */
+const FREQ_NUEVO = 15;
+
+const FreqModo = {
+  /* sin elegir (artículos anteriores a la 3.9.1): sigue la opción general «Aplicar sola la frecuencia recomendada» */
+  of(it) { return it && (it.freqModo === 'fija' || it.freqModo === 'auto') ? it.freqModo : (S.prefs.freqAuto ? 'auto' : 'fija'); },
+  auto(it) { return FreqModo.of(it) === 'auto'; },
+  txt(m) { return m === 'fija' ? 'fija' : 'inteligente'; }
+};
+
+/* ---------- patrón de consumo (retiros registrados, por semana, últimas 26 semanas) ---------- */
+const Patron = {
+  _c: new Map(), W: 7 * 864e5, SEM: 26,
+  TXT: {
+    lineal: 'lineal: se retira casi todas las semanas, en cantidades parecidas',
+    erratico: 'errático: casi todas las semanas, pero en cantidades muy distintas',
+    ocasional: 'ocasional: algunas semanas sí y otras no, en cantidades parecidas',
+    irregular: 'irregular: pocas semanas y en cantidades muy distintas'
+  },
+  of(it, now = Date.now()) {
+    if (!it) return { ok: false, n: 0 };
+    const s = it.salidas || [], day = Math.floor(now / 864e5), c = Patron._c.get(it.id), k = s.length + '|' + day;
+    if (c && c.k === k) return c.v;
+    const l = Flow.sal(it).filter(x => !x.exc), W = Patron.W; let v;
+    if (l.length < 3) v = { ok: false, n: l.length };
+    else {
+      const t1 = Date.parse(l[0].at), tc = Date.parse(it.creadoEn || ''), ini = Math.max(now - Patron.SEM * W, isFinite(tc) ? Math.min(tc, t1) : t1);
+      const nW = Math.max(1, Math.ceil((now - ini) / W)), sem = new Array(nW).fill(0);
+      for (const x of l) { const t = Date.parse(x.at); if (!(t >= ini)) continue; sem[Math.min(nW - 1, Math.floor((t - ini) / W))] += x.cant; }
+      const nz = sem.filter(q => q > 0);
+      if (nW < 4 || nz.length < 3) v = { ok: false, n: l.length, sem: nW, act: nz.length };
+      else {
+        const m = nz.reduce((a, q) => a + q, 0) / nz.length, va = nz.reduce((a, q) => a + (q - m) * (q - m), 0) / nz.length;
+        const adi = nW / nz.length, cv2 = m > 0 ? va / (m * m) : 0;
+        const kk = adi < 1.32 ? (cv2 < 0.49 ? 'lineal' : 'erratico') : (cv2 < 0.49 ? 'ocasional' : 'irregular');
+        v = { ok: true, k: kk, adi, cv2, sem: nW, act: nz.length, t: Patron.TXT[kk] };
+      }
+    }
+    Patron._c.set(it.id, { k, v }); return v;
+  }
+};
+
+/* ---------- clase ABC por consumo valorizado (US$ por mes); se calcula una vez por día ---------- */
+const Abc = {
+  _c: null, TOPE: { A: 30, B: 60, C: 90 }, P1: 30,
+  mapa(now = Date.now()) {
+    const day = Math.floor(now / 864e5), H = Analytics.H, nh = Array.from(H.values()).reduce((a, l) => a + l.length, 0), key = day + '|' + S.items.length + '|' + nh + '|' + (Money.dolar || 0);
+    if (Abc._c && Abc._c.k === key) return Abc._c.m;
+    const gs = new Set(S.grupos.map(g => g.id)), val = [];
+    S.items.forEach(it => {
+      if (!gs.has(it.grupoId) || it.inactivo) return;
+      const u = Money.usd(it); if (!(u > 0)) return;
+      let r = null; try { r = Consumo.of(it, H.get(it.id) || []).rate; } catch (_) { }
+      val.push({ id: it.id, v: r > 0 ? r * 30 * u : 0 });
+    });
+    const m = new Map(), tot = val.reduce((a, x) => a + x.v, 0);
+    if (tot > 0) { val.sort((a, b) => b.v - a.v); let acc = 0; for (const x of val) { const ant = acc / tot; acc += x.v; m.set(x.id, x.v <= 0 ? 'C' : ant < 0.8 ? 'A' : ant < 0.95 ? 'B' : 'C'); } }
+    Abc._c = { k: key, m }; return m;
+  },
+  de(it) { return it ? Abc.mapa().get(it.id) || null : null; },
+  /* tope de días entre conteos por valor y criticidad */
+  tope(it) {
+    const c = Abc.de(it), p1 = Prio.of(it) === 1, l = [];
+    if (c) l.push({ max: Abc.TOPE[c], t: `clase ${c} por consumo valorizado` });
+    if (p1) l.push({ max: Abc.P1, t: 'imprescindible (P1)' });
+    if (!l.length) return null;
+    l.sort((a, b) => a.max - b.max); return Object.assign({ clase: c, p1 }, l[0]);
+  }
+};
+
+/* ---------- aprendizaje de los artículos nuevos (menos de 3 conteos, modo inteligente) ---------- */
+const FreqApr = {
+  K: 3, MIN: 7, MAX: FREQ_NUEVO,
+  calc(it, now = Date.now()) {
+    const h = Analytics.H.get(it.id) || [];
+    if (!h.length || h.length >= FreqRec.NCTRL) return null;
+    const t0 = Date.parse(h[0].t), dias = Math.max(1, (now - t0) / 864e5);
+    const ds = new Set(); Flow.sal(it).forEach(x => { if (!x.exc && Date.parse(x.at) >= t0) ds.add(x.at.slice(0, 10)); });
+    const ev = ds.size, lam = ev / dias;
+    const f = lam > 0 ? Math.max(FreqApr.MIN, Math.min(FreqApr.MAX, Math.ceil(FreqApr.K / lam))) : (h.length === 1 ? 7 : 14);
+    return { f, aprendizaje: true, n: h.length, ev, lam, dias: Math.floor(dias) };
+  }
+};
+
+(function () {
+  /* el cálculo completo, con el aprendizaje antes y los topes después */
+  const c1 = FreqRec.calc1.bind(FreqRec), an = FreqRec.anclar.bind(FreqRec);
+  FreqRec.calc1 = function (it) {
+    if (FreqModo.auto(it)) { const a = FreqApr.calc(it); if (a) return a; }
+    const r = c1(it), h = Analytics.H.get(it.id) || [];
+    if (r && r.falta && FreqModo.auto(it) && h.length >= FreqRec.NCTRL) return { f: FREQ_NUEVO, sinDatos: true, n: h.length, motivo: r.falta };
+    return r;
+  };
+  FreqRec.anclar = function (it, r) { return r && (r.aprendizaje || r.sinDatos) ? r : an(it, r); };
+  FreqRec.calc = function (it) {
+    const r = FreqRec.anclar(it, FreqRec.calc1(it));
+    if (!r || r.f == null || r.aprendizaje) return r;
+    const tp = Abc.tope(it); if (tp && r.f > tp.max) { r.fSinTope = r.f; r.f = tp.max; r.tope = tp; }
+    return r;
+  };
+  /* explicaciones */
+  const ex1 = FreqRec.explicar1.bind(FreqRec);
+  FreqRec.explicar1 = function (r, it) {
+    if (r && r.aprendizaje) {
+      return `Artículo nuevo, en período de aprendizaje (${r.n} ${U.plural(r.n, 'conteo', 'conteos')}). ` + (r.ev
+        ? `Desde el primer conteo hubo retiros en ${r.ev} ${U.plural(r.ev, 'día', 'días')} de ${r.dias} (~1 cada ${Analytics.fmt(1 / r.lam)} días): conviene volver a contarlo cuando se esperan ~3 retiros más, a los ${r.f} días, para confirmar si el consumo es lineal u ocasional.`
+        : `Todavía no hay retiros registrados desde el primer conteo: se vuelve a contar a los ${r.f} días para ver si se consume sin registrar.`)
+        + ` Con ${FreqRec.NCTRL} conteos la app pasa a calcularla con los registros.`;
+    }
+    if (r && r.sinDatos) return `Ya tiene ${r.n} conteos, pero todavía no alcanza para medir el consumo (${r.motivo.replace(/\.$/, '')}): se cuenta cada ${FREQ_NUEVO} días hasta tener datos.`;
+    let t = ex1(r, it);
+    if (r && r.modelo && r.u != null) { const pr = Math.round((1 - r.u) * 100); t += ` Los retiros registrados explican el ${pr} % de lo que bajó entre conteos: cuanto más al día estén, menos seguido hace falta contarlo.`; }
+    return t;
+  };
+  const ex = FreqRec.explicar.bind(FreqRec);
+  FreqRec.explicar = function (r, it) {
+    let t = ex(r, it);
+    if (r && r.tope) t += ` Tope de ${r.tope.max} días por ser ${r.tope.t} (el cálculo daba ${r.fSinTope}).`;
+    const p = it ? Patron.of(it) : null; if (p && p.ok) t += ` Consumo ${p.t}.`;
+    return t;
+  };
+  /* la lista de sugerencias solo muestra los de frecuencia fija: los inteligentes se ajustan solos */
+  FreqRec.lista = function () {
+    const gs = new Set(S.grupos.map(g => g.id)), now = Date.now();
+    return S.items.filter(i => gs.has(i.grupoId) && !i.inactivo && !FreqModo.auto(i)).map(it => ({ it, r: FreqRec.pendiente(it, now) })).filter(x => x.r);
+  };
+  /* aplicar sola: solo en los artículos inteligentes (con la opción general como valor de los que no eligieron) */
+  FreqAuto.pendientes = function (ids, alargar = true) {
+    const gs = new Set(S.grupos.map(g => g.id)), now = Date.now(), out = [];
+    for (const it of S.items) {
+      if (!gs.has(it.grupoId) || it.inactivo || (ids && !ids.includes(it.id)) || !FreqModo.auto(it)) continue;
+      const r = FreqRec.pendiente(it, now); if (!r) continue;
+      const cur = r.cur, apr = r.aprendizaje || r.sinDatos; if (r.f > cur && !alargar && !apr) continue;
+      out.push({ id: it.id, f: r.f > cur && !apr ? Math.min(r.f, Math.max(cur + 2, Math.round(cur * 1.5))) : r.f });
+    }
+    return out;
+  };
+  FreqAuto.run = async function (ids, alargar = true) { return Repo.setFreqs(FreqAuto.pendientes(ids, alargar), true); };
+})();
+
+/* ---------- cambio de ritmo del consumo (retiros de los últimos 14 días contra los 90 anteriores) ---------- */
+const Cambio = {
+  _c: new Map(), SUBE: 1.5, SUBE_OC: 2.5, BAJA: 0.5,
+  eval(it, now = Date.now()) {
+    if (!it || it.inactivo) return null;
+    const D = 864e5, h = Analytics.H.get(it.id) || [], lt = h.length ? h[h.length - 1].t : '', s = it.salidas || [];
+    const key = s.length + '|' + Math.floor(now / D) + '|' + lt, c = Cambio._c.get(it.id); if (c && c.k === key) return c.v;
+    const v = Cambio._eval(it, now, lt); Cambio._c.set(it.id, { k: key, v }); return v;
+  },
+  _eval(it, now, lt) {
+    const D = 864e5, f = Analytics.fmt;
+    if (lt && (now - Date.parse(lt)) / D < 3) return null; /* recién contado: el dato está fresco */
+    const t14 = now - 14 * D, tc = Date.parse(it.creadoEn || ''), ini = Math.max(now - 104 * D, isFinite(tc) ? tc : 0), bd = (t14 - ini) / D;
+    if (bd < 28) return null;
+    const l = Flow.sal(it); let n14 = 0, q14 = 0, mx = 0, nB = 0, qB = 0;
+    for (let i = l.length - 1; i >= 0; i--) { const x = l[i], t = Date.parse(x.at); if (t < ini) break; if (x.exc || !(t <= now)) continue; if (t >= t14) { n14++; q14 += x.cant; if (x.cant > mx) mx = x.cant; } else { nB++; qB += x.cant; } }
+    const rB = qB / bd, r14 = q14 / 14, p = Patron.of(it, now), oc = p.ok && (p.k === 'ocasional' || p.k === 'irregular');
+    if (n14 >= 3 && nB >= 3 && rB > 0 && r14 >= (oc ? Cambio.SUBE_OC : Cambio.SUBE) * rB && mx <= 0.6 * q14) {
+      const pc = Math.round((r14 / rB - 1) * 100);
+      return { k: 'sube', pc, r14, rB, n14, m: `el consumo subió ${pc} % en las últimas 2 semanas (${n14} retiros: ~${f(r14 * 30)} por mes contra ~${f(rB * 30)} antes): contarlo confirma el ritmo nuevo y el P.P. se recalcula` };
+    }
+    if (!oc && rB > 0 && nB * 14 / bd >= 3 && r14 <= Cambio.BAJA * rB) {
+      const pc = Math.round((1 - r14 / rB) * 100);
+      return { k: 'baja', pc, r14, rB, n14, m: `el consumo bajó ${pc} % en las últimas 2 semanas (~${f(r14 * 30)} por mes contra ~${f(rB * 30)} antes): contarlo evita sobrestock y el P.P. se recalcula` };
+    }
+    return null;
+  }
+};
+(function () {
+  const ev0 = Necesidad.eval.bind(Necesidad);
+  Necesidad.eval = function (it, now = Date.now()) {
+    const r = ev0(it, now);
+    if (!r || r.nv <= 3 || r.nv >= 6 || !it || it.inactivo) return r;
+    const c = Cambio.eval(it, now); if (!c) return r;
+    const nv = c.k === 'sube' ? 3 : 4, x = c.k === 'sube' ? 0.75 : 0.5;
+    return { nv, x, k: (6 - nv) + x, p: Math.min(100, Math.round((5 - nv) * 20 + 20 * x)), m: Necesidad.NOMBRE[nv] + ': ' + c.m, s: r.s, cambio: c };
+  };
+})();
+
+/* ---------- punto de pedido inicial de un artículo nuevo, si se deja vacío ---------- */
+const PPIni = {
+  calc(gid, d) {
+    const cm = V.consumo(d.consumo);
+    if (cm > 0) {
+      const k = Prov.key(d.proveedor), ind = k && typeof ProvInd !== 'undefined' ? ProvInd.of(k) : null;
+      const L = ind && ind.usa && ind.usa.med > 0 ? ind.usa.med : (PPCfg.v && PPCfg.v.plazoDefault > 0 ? PPCfg.v.plazoDefault : 14);
+      const mL = cm / 30 * L, v = Math.max(1, Math.ceil(mL + 1.645 * Math.sqrt(mL)));
+      return { v, origen: 'consumo', msg: `P.P. inicial ${v}: consumo de ${Analytics.fmt(cm)} por mes durante ${Analytics.fmt(L)} días de reposición, con 95 % de seguridad` };
+    }
+    const pps = S.items.filter(i => i.grupoId === gid && !i.inactivo && i.esperada > 0).map(i => i.esperada).sort((a, b) => a - b);
+    if (pps.length >= 3) { const n = pps.length, v = n % 2 ? pps[(n - 1) / 2] : Math.round((pps[n / 2 - 1] + pps[n / 2]) / 2); return { v, origen: 'grupo', msg: `P.P. inicial ${v}: la mediana de los ${n} artículos del grupo (revisalo)` }; }
+    return null;
+  }
+};
+(function () {
+  const ci0 = Repo.createItem.bind(Repo), ui0 = Repo.updateItem.bind(Repo);
+  Repo.createItem = async function (gid, d = {}) {
+    d = Object.assign({}, d); let pp = null;
+    if (d.esperada == null || String(d.esperada).trim() === '') { pp = PPIni.calc(gid, d); d.esperada = pp ? pp.v : 0; }
+    if (d.frecuencia == null || String(d.frecuencia).trim() === '') d.frecuencia = FREQ_NUEVO;
+    const it = await ci0(gid, d), modo = d.freqModo === 'fija' || d.freqModo === 'auto' ? d.freqModo : null;
+    if (modo || pp) await Repo._mod(it.id, x => { if (modo) x.freqModo = modo; if (pp) x.ppInicialOrigen = pp.origen; });
+    FreqUI.ppMsg = pp ? pp.msg : null;
+    return Repo.item(it.id) || it;
+  };
+  Repo.updateItem = async function (id, d = {}) {
+    const r = await ui0(id, d), m = d && (d.freqModo === 'fija' || d.freqModo === 'auto') ? d.freqModo : null, it = Repo.item(id);
+    if (m && it && it.freqModo !== m) {
+      const antes = FreqModo.of(it);
+      await Repo._mod(id, x => { x.freqModo = m; if (m === 'auto' && antes !== 'auto') { delete x.freqUser; delete x.freqNo; } if (m === 'fija') delete x.freqAuto; });
+      if (m === 'auto') { try { await FreqAuto.run([id]); } catch (e) { console.error(e); } }
+    }
+    return r;
+  };
+})();
+
+/* ---------- formulario del artículo ---------- */
+const FreqUI = {
+  ppMsg: null,
+  modo(f) { const x = f.querySelector('[name=freqModo]:checked'); return x ? x.value : undefined; },
+  frec(f, it) { return FreqUI.modo(f) === 'auto' ? String(it ? freqOf(it) : FREQ_NUEVO) : f.frecuencia.value; },
+  modo0(it) { return it ? FreqModo.of(it) : (S.prefs.freqAuto ? 'auto' : 'fija'); },
+  autoTxt(it) {
+    if (!it) return `Empieza contándose a los ${FREQ_NUEVO} días. Después de cada conteo la app elige cuándo volver a contarlo con los retiros registrados (aprendizaje: a los 7 y a los 21 días si no hay retiros) y, con 3 conteos, según cuánto se aparta lo estimado de lo contado.`;
+    let r = null; try { r = FreqRec.calc(it); } catch (_) { }
+    return `Hoy: cada ${freqOf(it)} ${U.plural(freqOf(it), 'día', 'días')}. ` + FreqRec.explicar(r || { falta: '' }, it).replace(' Mientras tanto se usa la frecuencia que elegiste.', '');
+  },
+  html(it, f0, recBox) {
+    const m = FreqUI.modo0(it);
+    return `<fieldset><legend>Control</legend>
+      <div class="fm391" role="radiogroup" aria-label="Frecuencia de conteo">
+        <label><input type="radio" name="freqModo" value="auto"${m === 'auto' ? ' checked' : ''}><span><b>Inteligente</b><small>La app elige cuándo contarlo según sus registros</small></span></label>
+        <label><input type="radio" name="freqModo" value="fija"${m === 'fija' ? ' checked' : ''}><span><b>Fija</b><small>Siempre cada la misma cantidad de días</small></span></label></div>
+      <div data-fq-fija${m === 'auto' ? ' hidden' : ''}><label class="fld">Contarlo cada (días)<span class="frw"><input name="frecuencia" inputmode="numeric" pattern="[0-9]*" data-digits maxlength="3" required value="${f0}">${FREQS.map(d => `<button type="button" class="fqb${d === f0 ? ' on' : ''}" data-act="freq-quick" data-v="${d}">${d}</button>`).join('')}</span></label>${recBox}</div>
+      <p class="hint3 left" data-fq-auto${m === 'fija' ? ' hidden' : ''}>${ESC(FreqUI.autoTxt(it))}</p></fieldset>`;
+  },
+  enlazar(n, f0) {
+    const fm = n.querySelector('form'); if (!fm) return;
+    n.querySelectorAll('[name=freqModo]').forEach(r => r.addEventListener('change', () => {
+      const a = FreqUI.modo(fm) === 'auto'; n.querySelector('[data-fq-fija]').hidden = a; n.querySelector('[data-fq-auto]').hidden = !a;
+      if (a && !String(fm.frecuencia.value).trim()) fm.frecuencia.value = f0;
+    }));
+  },
+  msgCreado() { const m = FreqUI.ppMsg; FreqUI.ppMsg = null; return m ? `Ítem creado · ${m}` : 'Ítem creado'; }
+};
+
+/* ---------- indicador de la nube: aparece solo cuando NO está sincronizado ---------- */
+(function () {
+  if (typeof SyncInd === 'undefined') return;
+  const ap = SyncInd.aplicar.bind(SyncInd);
+  SyncInd.aplicar = function (v) {
+    ap(v);
+    const ok = v.k === 'off' || (v.k === 'ok' && v.ic !== '↻');
+    document.querySelectorAll('[data-nube-st]').forEach(el => { el.hidden = ok; });
+  };
+  NubeSync.pintar = function () {
+    const v = NubeSync.vis();
+    /* una sincronización corta (menos de 4 segundos) no muestra nada */
+    if (v.ic === '↻' && SyncInd.ult !== 'sync') { if (!SyncInd.t) SyncInd.t = setTimeout(() => { SyncInd.t = 0; SyncInd.aplicar(NubeSync.vis()); }, 4000); return; }
+    clearTimeout(SyncInd.t); SyncInd.t = 0; SyncInd.aplicar(v);
+  };
+})();
+
+/* =====================================================================
+   GSA 3.9.1 · CALENDARIO DE CONTEOS QUE SE ADAPTA A LO QUE PASA EN EL ALMACÉN
+   1) Fecha tope por proyección: además de su control por frecuencia, cada artículo tiene como tope el día anterior a
+      que su posición de inventario (stock estimado + pedidos en camino − consumo proyectado con tendencia) llegue al
+      punto de pedido. Si el proveedor es poco puntual (puntualidad < 85 % o plazos variables), se adelanta lo que va de
+      su plazo mediano a su máximo. Así el conteo cae justo antes de tener que pedir.
+   3) Cambio de ritmo (m391_frecuencia: Cambio): si el consumo sube, el artículo pasa a «Dato a confirmar»; si baja, se
+      programa en los próximos 3 días.
+   4) Artículos nuevos repartidos: como mucho un tercio de las metas de un día son artículos nunca contados (si no hay
+      otra cosa para contar, se completan con nuevos).
+   5) Metas autorreguladas: la cantidad de metas de cada día es la mínima que alcanza para cumplir todas las fechas tope
+      de los próximos 14 días (máx. sobre d de ⌈vencidos hasta d ÷ días hábiles hasta d⌉), con un piso de Σ 1/frecuencia
+      y los nuevos repartidos en el horizonte. Para que sea realizable se limita a lo que el equipo viene contando
+      (1,5 × el promedio de los últimos 10 días hábiles + 2, y crece 2 por día mientras se cumplan todas). Lo urgente
+      (riesgo de quiebre y pedido sin detectar) siempre entra, aunque supere la cantidad. Lo que no se contó un día se
+      vuelve a evaluar al día siguiente con su condición nueva, y un artículo contado hoy puede volver mañana si su
+      proyección lo pide.
+   ===================================================================== */
+const Proy = {
+  _ind: new Map(),
+  ind(k, now) { const m = Math.floor(now / 6e4), c = Proy._ind.get(k); if (c && c.m === m) return c.v; let v = null; try { v = typeof ProvInd !== 'undefined' ? ProvInd.of(k, now) : null; } catch (_) { } Proy._ind.set(k, { m, v }); return v; },
+  /* días extra por proveedor poco puntual: de su plazo mediano a su máximo */
+  extra(it, now) {
+    const k = Prov.key(it.proveedor); if (!k) return null;
+    const i = Proy.ind(k, now); if (!i || !i.usa) return null;
+    const malo = (i.punt != null && i.punt < 85) || (i.prev && i.prev.nivel !== 'ok');
+    const e = malo ? Math.max(0, Math.round(i.usa.max - i.usa.med)) : 0;
+    return e > 0 ? { e, nombre: i.p && i.p.nombre ? i.p.nombre : it.proveedor } : null;
+  },
+  /* → { dias, fecha, cuenta (días desde hoy en que conviene contarlo), m } o null */
+  cruce(it, now = Date.now()) {
+    if (!it || it.inactivo || it.pedir) return null;
+    let r; try { r = Modelo.calc(it, { now }); } catch (_) { return null; }
+    if (!r || r.stock == null || !(r.ppT >= 0)) return null;
+    const f = r.usable ? r.f : null, rate = r.mu > 0 ? r.mu : 0; if (!(rate > 0)) return null;
+    const d0 = f ? (now - f.tref) / Ana.D : 0, cons = t => f ? Modelo.M(f, d0, 0, t) : rate * t, IP = r.stock + (r.O || 0), HZ = 120;
+    if (IP <= r.ppT) return null; /* ya está en el punto de pedido: lo maneja la jerarquía de necesidades */
+    if (IP - cons(HZ) > r.ppT) return null;
+    let lo = 0, hi = HZ; while (hi - lo > 1) { const md = (lo + hi) >> 1; if (IP - cons(md) <= r.ppT) hi = md; else lo = md; }
+    const ex = Proy.extra(it, now), dias = hi, cuenta = Math.max(1, dias - 1 - (ex ? ex.e : 0)), hoy = U.dateKey(new Date(now)), fecha = U.addDays(hoy, dias);
+    return { dias, fecha, cuenta, ex, m: `Llegaría al punto de pedido ~el ${U.fmtDate(fecha)} (en ${dias} ${U.plural(dias, 'día', 'días')})` + (ex ? `; se adelanta ${ex.e} ${U.plural(ex.e, 'día', 'días')} porque «${ex.nombre}» es poco puntual` : '') };
+  }
+};
+(function () {
+  const p0 = Plan.puntaje.bind(Plan);
+  Plan.puntaje = function (it, now = Date.now()) {
+    const p = p0(it, now), hoy = U.dateKey(new Date(now));
+    if (p.tope <= hoy) return p;
+    const c = Cambio.eval(it, now); if (c && c.k === 'baja') { const t = U.addDays(hoy, 3); if (t < p.tope) p.tope = t; }
+    const pr = Proy.cruce(it, now); p.proy = pr;
+    if (pr) { const t = U.addDays(hoy, pr.cuenta); if (t < p.tope) { p.tope = t; p.sc += 0.05; p.mot.unshift(pr.m); } }
+    return p;
+  };
+})();
+
+const Nuevos = {
+  es(it) { return !(Analytics.H.get(it.id) || []).length; },
+  max(cap) { return Math.max(1, Math.ceil(cap / 3)); }
+};
+
+/* metas del día: los nuevos ocupan como mucho un tercio */
+(function () {
+  const el0 = Analytics.elegir.bind(Analytics);
+  Analytics.elegir = function (k, have, n, now = Date.now()) {
+    if (!(n > 0)) return [];
+    const all = el0(k, have, n + 300, now), d = Metas.data.dias[k];
+    const tot = S.prefs.metasAuto && d && d.nAuto >= 1 ? d.nAuto : Prefs.nMetas(S.prefs.metasDia);
+    const ya = d ? d.it.filter(x => { const it = Repo.item(x.id); return it && Nuevos.es(it); }).length : 0;
+    let lim = Nuevos.max(tot) - ya; const out = [], skip = [];
+    for (const x of all) { if (out.length >= n) break; if (Nuevos.es(x.i) && x.nv > 2) { if (lim > 0) { lim--; out.push(x); } else skip.push(x); } else out.push(x); }
+    for (const x of skip) { if (out.length >= n) break; out.push(x); }
+    return out;
+  };
+})();
+
+/* calendario de los próximos 14 días */
+Plan.calendario = function (now = Date.now(), o = null) {
+  if (o) Plan._c = null; else Plan.limpiar();
+  const hoy = U.dateKey(new Date(now)), key = hoy + '|' + S.items.length + '|' + Array.from(Analytics.H.values()).reduce((a, l) => a + l.length, 0) + '|' + Plan.at + '|' + S.items.reduce((a, i) => String(i.modificadoEn) > a ? String(i.modificadoEn) : a, '') + '|' + Metas.cant();
+  if (Plan._c && Plan._c.k === key && now - Plan._c.t < 6e5) return Plan._c.v;
+  const D = Plan.dias(hoy), cap = Math.max(1, o && o.cap || Metas.cant()), md = o && o.sinHoy ? { it: [] } : Metas.ensure(), cc = Metas.conteos().get(hoy) || new Set(), usado = new Set(), pts = new Map();
+  const P = it => { let x = pts.get(it.id); if (!x) pts.set(it.id, x = Plan.puntaje(it, now)); return x; };
+  const cal = D.map(x => Object.assign({ it: [] }, x));
+  /* hoy: las metas del día; las ya contadas pueden volver en los días siguientes si su proyección lo pide */
+  md.it.concat(md.xt || []).forEach(m => {
+    const it = Repo.item(m.id); if (!it || cal[0].it.some(y => y.it.id === it.id) || (it.inactivo && !m.h)) return;
+    const hecho = !!m.h || cc.has(it.id); if (!hecho) usado.add(it.id);
+    cal[0].it.push({ it, sc: m.p || 0, mot: [m.m].concat(Plan.esHoy(it.id) ? ['Fijado para hoy'] : []).filter(Boolean), fijo: Plan.esHoy(it.id), hecho, xt: !!m.xt });
+  });
+  /* fijados a mano en días futuros */
+  Object.keys(Plan.fijos).forEach(id => { const it = Repo.item(id), d = Plan.fecha(id), c = d && cal.find(x => x.d === d); if (!it || it.inactivo || !c || c.hoy) return; usado.add(id); c.it.push({ it, sc: P(it).sc, mot: ['Fecha fijada a mano'].concat(P(it).mot), fijo: true }); });
+  const pool = (o && o.items || S.items).filter(it => Repo.group(it.grupoId) && !it.inactivo && !usado.has(it.id));
+  const extra = [];
+  for (let j = o && o.sinHoy ? 0 : 1; j < cal.length; j++) {
+    const c = cal[j], cand = pool.filter(it => !usado.has(it.id) && P(it).tope <= c.d)
+      .sort((a, b) => P(b).sc - P(a).sc || P(a).tope.localeCompare(P(b).tope));
+    /* lo urgente siempre entra (lugar reservado) */
+    const urg = cand.filter(it => P(it).nv <= 2); urg.forEach(it => { usado.add(it.id); c.it.push({ it, sc: P(it).sc, mot: P(it).mot, urg: true }); });
+    let lib = cap - c.it.length, nv = Nuevos.max(cap) - c.it.filter(y => Nuevos.es(y.it)).length; const skip = [];
+    for (const it of cand) { if (lib <= 0) break; if (usado.has(it.id)) continue; if (Nuevos.es(it)) { if (nv <= 0) { skip.push(it); continue; } nv--; } usado.add(it.id); c.it.push({ it, sc: P(it).sc, mot: P(it).mot }); lib--; }
+    for (const it of skip) { if (lib <= 0) break; usado.add(it.id); c.it.push({ it, sc: P(it).sc, mot: P(it).mot }); lib--; }
+    if (c.it.length > cap) extra.push(c.d);
+  }
+  const resto = pool.filter(it => !usado.has(it.id) && P(it).tope <= cal[cal.length - 1].d).length;
+  const v = { cal, cap, resto, extra }; if (!o) Plan._c = { k: key, t: now, v }; return v;
+};
+
+/* cantidad de metas autorregulada (se calcula una vez por día, al armar las metas) */
+MetasAuto.calc = function () {
+  const now = Date.now(), hoy = U.dateKey(new Date(now)), gs = new Set(S.grupos.map(g => g.id));
+  const its = S.items.filter(i => gs.has(i.grupoId) && !i.inactivo); if (!its.length) return 1;
+  let hab = Plan.dias(hoy).filter(x => !x.sab).map(x => x.d); if (!hab.length) hab = [hoy];
+  const W = hab.length, due = new Array(W).fill(0), fijos = new Map();
+  Object.keys(Plan.fijos).forEach(id => { const d = Plan.fecha(id); if (d && d >= hoy && d <= hab[W - 1]) fijos.set(id, d); });
+  let nuevos = 0, urg = 0, base = 0;
+  its.forEach(it => {
+    base += 1 / freqOf(it);
+    if (Nuevos.es(it)) { nuevos++; return; }
+    let t = fijos.get(it.id), p = null;
+    if (!t) { try { p = Plan.puntaje(it, now); } catch (_) { return; } t = p.tope; if (p.nv <= 2) urg++; }
+    if (t > hab[W - 1]) return;
+    let j = hab.findIndex(d => d >= t); if (j < 0) j = W - 1; due[j]++;
+  });
+  base = base * 7 / 5; /* por día hábil */
+  let C = 0, req = 0; for (let j = 0; j < W; j++) { C += due[j]; req = Math.max(req, Math.ceil(C / (j + 1))); }
+  req += Math.ceil(nuevos / W);
+  const nec = Math.max(1, Math.ceil(base - 1e-9), req);
+  /* lo que el equipo viene contando: últimos 10 días hábiles con metas */
+  const cc = Metas.conteos(), dias = Object.keys(Metas.data.dias).filter(k => k < hoy && !Metas.finde(k)).sort().slice(-10);
+  const hechos = dias.map(k => (cc.get(k) || new Set()).size), thr = hechos.length >= 3 ? hechos.reduce((a, x) => a + x, 0) / hechos.length : null;
+  const ayer = dias.length ? Metas.data.dias[dias[dias.length - 1]] : null, okAyer = ayer && ayer.it && ayer.it.length && Metas.diaOk(ayer);
+  let tope = 50;
+  if (thr != null) tope = Math.max(Math.ceil(thr * 1.5) + 2, urg, 3);
+  if (okAyer && ayer.nAuto >= 1) tope = Math.max(tope, ayer.nAuto + 2);
+  const N = Math.max(1, Math.min(50, nec, tope));
+  const info = { nec: Math.min(nec, 999), N, thr: thr == null ? null : Math.round(thr * 10) / 10, urg, nuevos, base: Math.round(base * 10) / 10, req, at: hoy };
+  MetasAuto.info = info; const dd = Metas.data.dias[hoy]; if (dd) dd.ai = info;
+  return N;
+};
+MetasAuto.infoHoy = function () { const d = Metas.data.dias[U.dateKey()]; return (d && d.ai) || MetasAuto.info || null; };
+MetasAuto.txt = function () {
+  const i = MetasAuto.infoHoy(); if (!S.prefs.metasAuto || !i) return '';
+  const base = `Automática: <b>${i.N}</b> por día, recalculada cada mañana según las fechas tope de los próximos 14 días${i.nuevos ? ` y ${i.nuevos} ${U.plural(i.nuevos, 'artículo nuevo', 'artículos nuevos')} a repartir` : ''}.`;
+  if (i.nec > i.N) return base + ` Para tener todo controlado a tiempo harían falta ~${i.nec} por día; ${i.thr != null ? `vienen contando ~${Analytics.fmt(i.thr)} por día, así que` : ''} se planifican ${i.N} y suben 2 por día mientras se cumplan todas. Lo urgente siempre entra y lo que no se cuenta se reprograma al día siguiente.`;
+  return base + ' Lo urgente siempre entra y lo que no se cuenta un día se vuelve a evaluar al siguiente.';
+};
+
+/* 3.9.1: una sola vez, las metas pasan a ser automáticas (autorreguladas); después se respeta lo que elija el usuario */
+(function () {
+  const pr = Inicio.preparar.bind(Inicio);
+  Inicio.preparar = async function () {
+    const r = await pr.apply(this, arguments);
+    try {
+      const prueba = typeof window !== 'undefined' && window.__gsaPrueba && !window.__gsaMig391;
+      if (!prueba && !(await Meta.get('mig391'))) { if (!S.prefs.metasAuto) await Prefs.set({ metasAuto: true }); await Meta.set('mig391', { at: U.localISO() }); }
+    } catch (e) { console.warn(e); }
+    return r;
+  };
+})();
+
+/* 3.9.1: quien crea su cuenta de administrador en este teléfono ya eligió cómo empezar: la bienvenida de la nube
+   no vuelve a aparecer en cada apertura (se pasa a la nube cuando quiera, desde Opciones → Nube y sincronización) */
+(function () {
+  if (typeof Bienv === 'undefined' || !Bienv.crear) return;
+  const bc = Bienv.crear;
+  Bienv.crear = async function () {
+    const r = await bc.apply(this, arguments);
+    try { if (!(typeof Nube !== 'undefined' && Nube.vinculado()) && !(await Meta.get('nubeInicio'))) await Meta.set('nubeInicio', { elegido: 'local', at: U.localISO() }); } catch (e) { console.warn(e); }
+    return r;
+  };
+})();
+
+/* 3.9.1 · corrección: si la suspensión la detecta la revisión de acceso de la sincronización (y no el aviso del miembro),
+   también se cierra la sesión en ese teléfono y se explica por qué (antes la sincronización se frenaba pero la sesión seguía) */
+(function () {
+  if (typeof NubeSync === 'undefined' || !NubeSync.revisarAcceso) return;
+  const ra = NubeSync.revisarAcceso.bind(NubeSync);
+  NubeSync.revisarAcceso = async function () {
+    const r = await ra.apply(this, arguments);
+    try {
+      if (NubeSync.revocado === 'usuario' && typeof Sesion !== 'undefined' && Sesion.u && Sesion.u.tipo === 'nube') {
+        let m = null; try { m = await NubeFS.get(`workspaces/${Nube.v.ws}/members/${NubeAuth.uid()}`); } catch (_) { m = { existe: false }; }
+        await NubeSync.miembro(m && m.existe ? m : { existe: false, d: null });
+      }
+    } catch (e) { console.warn(e); }
+    return r;
+  };
 })();
 
 NubeUI.splash('Inicializando GSA');

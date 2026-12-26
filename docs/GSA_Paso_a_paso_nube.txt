@@ -1,4 +1,4 @@
-﻿GSA · Gestión de Stock Asistida · versión 3.9.0
+﻿GSA · Gestión de Stock Asistida · versión 3.9.1
 PASO A PASO: DE INSTALAR LA APP A TENER TU PROPIA BASE DE DATOS Y TU ESPACIO COMPARTIDO
 ========================================================================================
 
@@ -152,7 +152,8 @@ No hace falta tarjeta de crédito: alcanza el plan gratuito («Spark»).
 · Sin Internet se puede entrar igual, con la última contraseña que se usó en ese teléfono.
 · Quien entraba con Google: la primera vez, en la pantalla de entrada, «¿Entrabas con Google?» →
   entra con Google y después crea su contraseña (una sola vez). Sigue en su espacio, con su rol.
-· El indicador de la nube ahora es solo un ícono (✓ = sincronizado). Tocalo para ver el detalle.
+· El indicador de la nube aparece arriba solo cuando NO está sincronizado (⬆ pendientes, ⚠ sin conexión
+  o error, ⛔ sin acceso). Tocalo para ver el detalle. Si no aparece, está todo sincronizado.
 
 ----------------------------------------------------------------------------------------
 6. USO DIARIO CON VARIOS TELÉFONOS

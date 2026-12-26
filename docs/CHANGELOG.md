@@ -1,5 +1,29 @@
 # GSA · Registro de cambios
 
+## 3.9.1 — 24/12/2026
+
+### Frecuencia de conteo inteligente o fija (por artículo)
+- Al crear o modificar un artículo se elige **Inteligente** (la app decide cuándo volver a contarlo) o **Fija** (siempre cada la misma cantidad de días; la app puede sugerir otra, pero nunca la cambia sola). Los artículos anteriores siguen la opción general «Aplicar sola la frecuencia recomendada».
+- **Artículo nuevo: primer control a los 15 días** (antes 30).
+- **Aprendizaje** (menos de 3 conteos): el próximo conteo cae cuando se espera haber visto ~3 retiros más (3 ÷ días con retiros por día, entre 7 y 15 días); sin retiros, a los 7 días del primer conteo y 14 después del segundo (alta, día 7, día 21). Así se confirma si el consumo es lineal u ocasional.
+- Con 3 conteos, la frecuencia sale del desvío entre lo que proyectaban los retiros registrados y lo que se contó: **si los retiros están al día, el error casi no crece y se cuenta menos seguido**; si faltan retiros, más seguido. La explicación muestra qué parte de lo consumido explican los retiros.
+- **Topes por valor y criticidad** (ABC por consumo valorizado en US$): A hasta 30 días, B hasta 60, C hasta 90; imprescindibles (P1) hasta 30.
+- **Patrón de consumo** de cada artículo (lineal, errático, ocasional o irregular, con los retiros por semana) en la explicación de la frecuencia.
+- La lista de frecuencias recomendadas muestra solo las de frecuencia fija: las inteligentes se ajustan solas (acortan enseguida y alargan de a poco, al contar).
+
+### Calendario de conteos que se adapta
+- **Fecha tope por proyección:** cada artículo se programa, a más tardar, el día anterior a que su stock proyectado (con la tendencia del consumo y lo que viene en camino) llegue al punto de pedido. Si el proveedor es poco puntual, se adelanta lo que va de su plazo mediano a su máximo.
+- **Cambio de ritmo:** si los retiros de las últimas 2 semanas superan en 50 % a los de los 90 días anteriores (150 % si el consumo es ocasional; un solo retiro grande no cuenta), el artículo pasa a «Dato a confirmar»; si bajan a la mitad, se cuenta en los próximos 3 días para evitar sobrestock.
+- **Artículos nuevos repartidos:** como mucho un tercio de las metas de un día son artículos nunca contados (si no hay otra cosa para contar, se completan con nuevos). Al crear un artículo con el P.P. vacío, la app propone uno con el consumo cargado (o con la mediana de su grupo).
+- **Metas autorreguladas:** la cantidad automática se recalcula cada mañana con las fechas tope de los próximos 14 días (la mínima que alcanza para cumplirlas todas), los nuevos repartidos y lo que el equipo viene contando (como mucho 1,5 × el promedio + 2; sube 2 por día mientras se cumplan todas). **Lo urgente siempre entra**, aunque supere la cantidad. Lo que no se contó un día se vuelve a evaluar al siguiente, y un artículo contado hoy puede volver mañana si su proyección lo pide. Al actualizar, las metas pasan una vez a automáticas.
+
+### Nube
+- El indicador de sincronización **solo aparece cuando NO está sincronizado** (pendientes, sin conexión, error, sin acceso o una sincronización que tarda más de 4 segundos).
+- **Corrección:** al bajar el espacio completo (teléfono nuevo o verificación), los registros que se habían subido juntos y compartían la misma marca de tiempo podían saltearse en el corte entre páginas: ahora cada página sigue exactamente después del último documento. Y un conteo que llega antes que su artículo ya no se descarta: espera a que llegue el artículo.
+
+### Excel
+- ITEMS suma la columna «Frecuencia (modo)» (inteligente o fija). Las copias anteriores se siguen importando.
+
 ## 3.9.0 — 24/12/2026
 
 ### Usuarios, roles y contraseña para todos
