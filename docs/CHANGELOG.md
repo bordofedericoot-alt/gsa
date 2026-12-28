@@ -1,5 +1,104 @@
 # GSA · Registro de cambios
 
+## 3.9.3 — 28/12/2026
+
+### Lector de remitos y facturas
+- **Vinculación nueva:** cada renglón que la app no reconoce sola muestra **las 2 mejores opciones** en tarjetas grandes (nombre, código, ubicación, proveedor, grupo y cuánto se parece), y una tercera, **«Selección manual»**, para buscar entre todos los artículos. Un toque elige.
+- **Memoria precargada:** el lector se entrenó y se midió con **2000 remitos y facturas de prueba** (formatos argentinos, 40 proveedores que nombran distinto al mismo artículo, errores de lectura como «0» por «O» o «1» por «I»). Lo aprendido quedó incorporado:
+  - formas de renglón: «ítem + código + descripción + cantidad», «código + cantidad + descripción», cantidad pegada a la unidad («24UN»), cantidad en su propia columna aunque la descripción tenga números con unidad («ISO VG 68 BID 20L», «WD 40 X 311 GR»);
+  - abreviaturas y sinónimos del rubro (ROD/RULEMÁN = rodamiento, BULÓN = tornillo, TCA = tuerca, TPR = cable tipo taller, ARAND = arandela, GALV/ZN = galvanizado…) y medidas equivalentes (disco 4 1/2" = 115 mm);
+  - sufijos que cambian el artículo (2RS ≠ ZZ);
+  - unidades nuevas (balde, pote, tubo, frasco) y unidades mal leídas («UN1», «K6»);
+  - **envases en la descripción** («X100», «CAJA X 50», «BID 20L», «X 20 LT»): propone la equivalencia («¿1 envase = 100 unidades?» → «Sí, usar 100»).
+- **Varios proveedores por artículo:** cada proveedor puede llamar distinto al mismo artículo y tener su propio código; lo que confirma el administrador se guarda por proveedor.
+- Resultado en las pruebas: renglones 99,8 %, cantidades 99,9 %, códigos 99,8 %, artículo correcto entre lo automático y las 2 opciones 100 % (antes: 88 %, 94 %, 55 % y 90 %). Con 500 documentos nuevos de otra tanda: 99,7 %, 99,9 %, 99,7 % y 99,1 % sin memoria del proveedor.
+
+### Ítems ocasionales
+- En la ficha (modo administrador): **«Marcar como ítem ocasional»**. No se pide ni entra en las metas, pero queda el historial de cuándo y cuánto llegó o se usó. «Quitar ocasional» devuelve el P.P. que tenía.
+
+### Punto de pedido y cálculos
+- **Consumo intermitente:** para los ítems que se usan algunas semanas sí y otras no, la app prueba Croston, Croston corregido (SBA) y TSB contra el promedio con las últimas semanas, y usa el que mejor acertó si mejora al menos 5 %. La ficha dice qué método usa y cuánto mejor acertó.
+- **Rango visible:** la ficha muestra la cantidad esperada con su margen («~40 ± 6, casi seguro entre 22 y 58») y el consumo del plazo de entrega que cubre el P.P.
+- **Cambio de unidad con historial:** si se cambia la unidad de un ítem que ya tiene conteos (por ejemplo kg → g), la app pide el factor (propone 1000) y convierte conteos, ingresos, retiros, pedidos, P.P., lote y múltiplo; el precio pasa a ser por la unidad nueva.
+
+### Gestión
+- **Panel del día** (supervisor y administrador): metas de hoy, diferencias de conteo con su motivo, para pedir, pedidos atrasados y avisos.
+- **Exactitud y nivel de servicio** por mes (conteos que coinciden con los registros; conteos de ítems con P.P. que no encontraron el estante vacío). También en el Excel, hoja **INDICADORES**.
+- **Ítems sin consumo:** artículos con 12 meses sin uso y su valor inmovilizado, con «Desactivar» u «Ocasional».
+- **Todos los almacenes** (administrador, con la nube): resumen de cada almacén (artículos, para pedir, en camino, en cero, valor y último conteo) y «Pasar a este almacén».
+- **Recorrido por rol:** la primera vez, una guía de 4 pasos distinta para usuario de almacén, supervisor y administrador; después, en Ayuda → «Recorrido para mi rol».
+
+### Opciones y navegación
+- **Opciones reordenadas:**
+  - «Atajos» arriba: Deshacer la última operación, Usuarios y Cambiar de almacén.
+  - Lo destructivo junto en «Borrar y restablecer»: Reiniciar conteo y Limpiar historial antiguo.
+  - Remitos dentro de «Compras, recepción y remitos».
+  - Grupos nuevos «Precios y moneda» y «Avisos y notificaciones».
+  - Asistente en Ayuda.
+  - Lo más usado primero.
+- El usuario de almacén ya no ve «Documentos y aprendizaje».
+- En el modo Easy, la barra del usuario de almacén suma **Metas** y **Avisos**.
+- «Deshacer» también después de «Ya se pidió» (en conteos y retiros ya estaba).
+
+## 3.9.2 — 25/12/2026
+
+### Sesión con la cuenta de Google, un solo administrador
+- **Se quitó el inicio de sesión dentro de la app.** Con la nube, cada persona entra con **su cuenta de Google** y esa cuenta es su sesión (sin pantalla de contraseña al abrir ni cierre por inactividad). Sin la nube, la app abre directo en modo usuario.
+- **Un solo administrador:** la cuenta bordo.federico.ot@gmail.com. Es la única que crea espacios, invita y decide el rol de cada uno: **Usuario de almacén** o **Supervisor** (no se puede invitar ni ascender a nadie a administrador). Lo controlan la app y las reglas del servidor.
+- **Modo administrador en el teléfono de otra persona:** el administrador toca «Modo administrador» (o el botón de la inicial → «Entrar como administrador») y escribe **la contraseña de administrador**. Ese teléfono pasa a modo administrador para el inventario (artículos, pedidos, precios, informes, limpiar historial, etc.), con los registros a nombre de la cuenta del teléfono «(modo administrador)». Usuarios, invitaciones, teléfonos y la contraseña siguen siendo solo de la cuenta del administrador.
+  - Al salir del modo administrador, el teléfono **vuelve solo al modo de su rol** (usuario de almacén o supervisor) y pierde el permiso en el servidor.
+  - Se cierra solo a las 2 horas (se renueva mientras se usa; nunca más de 4 h en el servidor), o si la app queda más de 10 minutos en segundo plano.
+  - Cinco intentos fallidos seguidos bloquean 1 minuto.
+  - **La contraseña no está en la app ni en el servidor:** en Firebase queda solo su huella (`/sec/admin`), que nadie puede leer; el teléfono manda una prueba que las reglas comparan con esa huella. El administrador la cambia desde su teléfono: botón de la inicial → «Contraseña de administrador» (o Opciones → Usuarios).
+- El supervisor entra al modo administrador sin contraseña (sus permisos de siempre) y vuelve al modo usuario al salir.
+- **Opciones → Usuarios:** el administrador ve a todos, cambia el rol (usuario de almacén / supervisor), suspende, habilita, elimina, invita y gestiona invitaciones y teléfonos. Los demás ven quién es el administrador.
+- Sin la nube, la contraseña de administrador es la de las cuentas de administrador locales (Opciones → Usuarios).
+
+### Elegir el almacén
+- Después de entrar con Google aparece la lista de **almacenes** (espacios de trabajo) a los que tiene acceso esa cuenta, para elegir en cuál trabajar. Si la cuenta tiene más de uno, al abrir la app pregunta **«¿En qué almacén vas a trabajar?»**.
+- **Cambiar de almacén** en cualquier momento: botón de la inicial → «Cambiar de almacén». Sube lo pendiente, trae el inventario del almacén elegido y sigue con el rol que la cuenta tiene ahí.
+- Una cuenta sin almacenes ve «Tu cuenta todavía no tiene almacenes: pedile una invitación al administrador» (crear almacenes es solo del administrador).
+
+### Permisos
+- **Los ingresos (llegada de mercadería, remitos y facturas) los registran solo el administrador y los supervisores.** El usuario de almacén cuenta y registra retiros: ya no ve «Llegó», «Llegó mercadería» ni «Leer remito». Lo controla la app (las reglas del servidor no distinguen un ingreso dentro del registro del artículo).
+
+### Punto de pedido y cantidad esperada
+- **Cantidad real ≤ P.P. → «Realizar pedidos».** Al contar, si la cantidad (más lo que ya viene en camino) queda igual o por debajo del P.P. que se ve en la ficha, el ítem pasa a la lista de pedidos, aunque el modelo esté por bajar el P.P.
+- **Cantidad esperada ≤ P.P. → meta de conteo.** Si la cantidad que la app estima hoy llega al P.P. y el ítem no se contó hoy, entra en las metas como «Pedido sin detectar: contalo para confirmar el pedido», también en ítems con pocos datos.
+- **Ítems de baja rotación o que se usan de a mucho:** la app separa el consumo **estable**, **inestable en cantidad**, **intermitente** y **de a mucho y de vez en cuando** (semanas con consumo y variación del tamaño, contando los retiros registrados y lo que bajó entre conteos sin retiro registrado).
+  - En los intermitentes, el P.P. del modelo **nunca queda por debajo de un retiro grande típico** (el más grande de los últimos 2 años si es de a mucho o hay pocos datos).
+  - El P.P. **baja de a poco**: como mucho 25 % (estable), 15 % (inestable) o 10 % (intermitente) por vez, y no más seguido que cada 7, 14 o 30 días. Sube sin demora.
+  - **Con pocos registros no lo baja** y la ficha y la revisión del P.P. dicen «**estimación con pocos registros** (N consumos y M conteos): tomala como orientativa».
+- La cantidad esperada se corrige con cada registro: último conteo + lo que llegó − los retiros registrados − la parte del consumo que no se suele registrar (la app la aprende comparando lo que bajó entre conteos con los retiros registrados), con la tendencia del consumo. Cada conteo nuevo la vuelve a fijar.
+
+### Pedidos
+- **«Ya se pidió»**, junto a «Aplazar» y «No pedir»: para lo que se pidió por fuera de la app. Pide **la fecha y la cantidad**; el ítem queda en camino desde esa fecha, y esa fecha cuenta para el plazo de entrega y la puntualidad del proveedor.
+- Arreglado: la pestaña **«Aplazados»** de Pedidos no se abría.
+
+### Conteo
+- **Decimales en todos los ítems**: el teclado del conteo tiene coma y se puede contar, recibir o retirar con hasta 3 decimales también en ítems por unidades.
+- Arreglado: en la lista del grupo, al escribir la cantidad **no aparecía el tilde verde** si era igual al último conteo (y en algunos teclados la coma convertía 12,5 en 125).
+
+### Avisos y desempeño
+- **Ítems sin valor:** el administrador recibe el aviso «N ítems sin valor (desvalorizados)» con los nombres, para cargarles el precio.
+- **Rachas y «Mi desempeño» en el modo Easy:** el inicio muestra la racha de días con todas las metas cumplidas y Metas tiene la pestaña «Mi desempeño» (en el modo Easy no estaban).
+
+### Campos y Chrome
+- Chrome ya no toma los campos de la app como usuario y contraseña ni ofrece guardarlos: todos llevan `autocomplete="off"` y las contraseñas de GSA se escriben en campos enmascarados que los gestores de contraseñas no guardan (importante al escribir la contraseña de administrador en un teléfono ajeno). Si Chrome ya había guardado algo de GSA, borralo en Chrome → Administrador de contraseñas.
+
+### Verificación de conteos (cuando lo contado no cierra)
+- Al guardar un conteo, la app lo compara con lo que esperaba: el stock estimado, la variación normal de los retiros de ese artículo en los días desde el último conteo y un margen de ±5 %, más lo que viene en camino. Si la diferencia está fuera de lo razonable (más de 3 desvíos y al menos 3 unidades o el 20 %), **pregunta antes de guardar.**
+- Busca la explicación más probable y la ofrece como botón:
+  - **Unidad equivocada:** cajas o paquetes en vez de unidades (primero el múltiplo y el lote mínimo del artículo, después envases comunes de 2 a 100), kilos en vez de gramos, metros en vez de centímetros, litros en vez de mililitros.
+  - **Error de tipeo:** un dígito de más o de menos, dos dígitos invertidos, un cero de más, la coma corrida.
+  - Siempre están «Vuelvo a contar» y «Está bien así».
+- Si la diferencia es muy grande (4 desvíos o más), el **usuario de almacén tiene que volver a contarlo** sin ver el número anterior; si el segundo conteo es distinto, se vuelve a analizar. Supervisores y administradores pueden confirmarlo directo.
+- Si se confirma un faltante, se pregunta qué pasó: se usaron sin registrar el retiro, **hay en otra ubicación** (se cuenta lo de ahí y se suma), se rompieron o vencieron, o no sabe. Si se contó cero, primero pregunta si revisó bien la ubicación.
+- Lo respondido queda guardado en el registro del conteo (lo que se escribió, la corrección, el reconteo y el motivo).
+
+### Nube
+- **Reglas nuevas (3.9.2):** un único administrador por su mail, roles de equipo (usuario de almacén y supervisor), `/sec/admin` (huella de la contraseña, ilegible) y `/elev/{uid}` (modo administrador temporal en otro teléfono). **Hay que publicarlas** (`GSA_3.9.2_Firebase.zip`). Ya no hace falta el proveedor «Correo electrónico/contraseña» (puede quedar activado).
+
 ## 3.9.1 — 24/12/2026
 
 ### Frecuencia de conteo inteligente o fija (por artículo)

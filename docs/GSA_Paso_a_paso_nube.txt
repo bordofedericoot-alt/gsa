@@ -1,4 +1,4 @@
-﻿GSA · Gestión de Stock Asistida · versión 3.9.1
+﻿GSA · Gestión de Stock Asistida · versión 3.9.2
 PASO A PASO: DE INSTALAR LA APP A TENER TU PROPIA BASE DE DATOS Y TU ESPACIO COMPARTIDO
 ========================================================================================
 
@@ -25,11 +25,11 @@ En los dos caminos, los demás se suman igual: escaneando el QR que les mostrás
 2. CAMINO A · USAR LA CONEXIÓN INCLUIDA (sin configurar nada)
 ----------------------------------------------------------------------------------------
 2.1  La primera vez que abrís GSA aparece «Trabajá con tu equipo en la nube».
-     Tocá «Entrar con mi mail» → «Crear mi cuenta»: tu nombre, tu mail y una contraseña (dos veces)
-     → «Crear cuenta». Con ese mail y esa contraseña entrás desde ahora, en cualquier teléfono.
+     Tocá «Continuar con Google» y elegí tu cuenta de Google. Esa cuenta es tu sesión: no hay otra
+     contraseña para abrir la app.
      (Si elegiste «Usar GSA solo en este teléfono», entrá después por Opciones → Nube y sincronización.)
-     Antes, el dueño del proyecto tiene que haber activado el ingreso con mail (punto 3.3).
-2.2  Tocá «Crear un espacio».
+2.2  Tocá «Crear un espacio». Solo lo puede hacer la cuenta del administrador
+     (bordo.federico.ot@gmail.com): hay un único administrador y es el que invita a los demás.
 2.3  El nombre ya viene puesto («Almacén principal»): cambialo si querés.
 2.4  Elegí con qué empieza el espacio:
        · «El de este teléfono» (lo más común),
@@ -58,19 +58,15 @@ No hace falta tarjeta de crédito: alcanza el plan gratuito («Spark»).
      Si lo perdés: ⚙ (al lado de «Descripción general») → «Configuración del proyecto» → pestaña
      «General» → abajo, «Tus apps» → «Configuración del SDK» → opción «Config».
 
-3.3  ACTIVAR EL INGRESO CON MAIL Y CONTRASEÑA (desde la 3.9.0)
+3.3  ACTIVAR EL INGRESO CON GOOGLE
      Menú de la izquierda → «Seguridad» → «Authentication» → botón «Comenzar» (si aparece).
-     Pestaña «Método de acceso» → «Agregar proveedor nuevo» → «Correo electrónico/contraseña».
-     → Activá el primer interruptor «Habilitar» (el de «Vínculo de correo electrónico» dejalo apagado).
-     → «Guardar». Tiene que quedar «Correo electrónico/contraseña · Habilitada».
-     Recomendado, para que quien entraba con Google pueda pasar a su contraseña: dejá también Google.
-     Si todavía no está: «Agregar proveedor nuevo» → «Google».
+     Pestaña «Método de acceso» → «Agregar proveedor nuevo» → «Google».
      → Activá el interruptor «Habilitar».
      → «Nombre público del proyecto»: poné el nombre de tu almacén (es lo que ve la gente al entrar).
      → «Correo electrónico de asistencia del proyecto»: elegí tu correo.
      → «Guardar». Tiene que quedar «Google · Habilitada».
-     Opcional: pestaña «Plantillas» → «Restablecimiento de contraseña» → poné el nombre del almacén como
-     remitente (es el mail que reciben con «Olvidé mi contraseña»).
+     Desde la 3.9.2 ya no se usa «Correo electrónico/contraseña»: si lo activaste para la 3.9.0, puede
+     quedar activado, no molesta.
 
 3.4  AUTORIZAR LA DIRECCIÓN DE LA APP
      En Authentication, pestaña «Configuración» → «Dominios autorizados» → «Agregar un dominio».
@@ -89,25 +85,28 @@ No hace falta tarjeta de crédito: alcanza el plan gratuito («Spark»).
 3.6  PUBLICAR LAS REGLAS DE SEGURIDAD
      Dentro de Firestore, pestaña «Reglas».
      Borrá todo lo que hay en el editor y pegá el contenido completo del archivo
-        firebase/firestore.rules   (está dentro de GSA_3.8.6_Firebase.zip)
+        firebase/firestore.rules   (está dentro de GSA_3.9.2_Firebase.zip)
      → «Publicar». Tiene que aparecer una versión nueva con la hora, sin errores.
      Las reglas hacen que solo los miembros de cada espacio vean y modifiquen su inventario, que cada
      rol (administrador, supervisor, usuario de almacén) haga solo lo suyo, que alguien suspendido o
-     eliminado no entre más y que una invitación no se use de más.
+     eliminado no entre más y que una invitación no se use de más. Además, fijan quién es el único
+     administrador (su mail está escrito en las reglas: si el administrador cambia, hay que cambiarlo
+     en la función adminEmail() y volver a publicarlas).
 
 3.7  CARGAR TU BASE EN GSA (solo en TU teléfono)
      Si es la primera vez que abrís GSA: en la primera pantalla elegí «Usar GSA solo en este teléfono» y
      creá la contraseña de administrador (la app la pide en la bienvenida).
      En GSA: Opciones → Nube y sincronización → «Configurar la conexión».
-     Te pide la contraseña de administrador de GSA (la que usás para el modo administrador).
+     Te pide la contraseña de administrador.
      Pegá el bloque firebaseConfig del paso 3.2 → «Guardar» → cerrá y volvé a abrir GSA.
      En la misma pantalla tiene que decir: En uso: proyecto «…tu proyecto…» (desde este teléfono).
      Los demás teléfonos NO tienen que hacer esto: la invitación (QR o link) lleva tu configuración.
      Aunque ya estén usando la conexión incluida en GSA, al abrir tu invitación pasan solos a tu base.
 
 3.8  CREAR TU ESPACIO
-     Igual que en el Camino A: «Entrar con mi mail» → «Crear mi cuenta» → «Crear un espacio» → elegí con qué empieza →
-     «Crear espacio». Al terminar, «Invitar a alguien ahora».
+     Igual que en el Camino A: «Continuar con Google» (con la cuenta del administrador) → «Crear un espacio» →
+     elegí con qué empieza → «Crear espacio». Al terminar, «Invitar a alguien ahora».
+     Después definí la contraseña de administrador del espacio (punto 5).
 
 ----------------------------------------------------------------------------------------
 4. INVITAR A LA GENTE (QR)
@@ -115,43 +114,69 @@ No hace falta tarjeta de crédito: alcanza el plan gratuito («Spark»).
 4.1  En tu teléfono: Opciones → Nube y sincronización → «Invitar a alguien (QR)».
      (También desde Opciones → Usuarios → «Agregar usuario (invitación)».)
 4.2  Elegí qué va a hacer la persona:
-       · Usuario de almacén: cuenta, recibe, retira y ve sus metas. No ve montos ni precios.
-       · Supervisor: además, todo lo del modo administrador (montos, precios, plazos, indicadores,
+       · Usuario de almacén: cuenta, registra retiros y ve sus metas. No registra ingresos ni ve montos.
+       · Supervisor: además, ingresos y todo lo del modo administrador (montos, precios, plazos, indicadores,
          proveedores, pedidos), menos Usuarios, Espacios y lo que borra el inventario completo.
-       · Administrador: todo, incluso los usuarios y los espacios.
+     Administrador hay uno solo (vos): no se puede invitar a nadie como administrador.
      Elegí para cuántas personas sirve («1 persona» o «Hasta 10 personas») y por cuánto tiempo (1, 7 o 30 días) → «Crear invitación».
 4.3  Aparece un QR. La otra persona:
        · lo escanea con la cámara de su teléfono (o con el escáner de GSA), o
        · abre el link que le mandás con «Mandar el link» (WhatsApp, mail…), o
        · escribe el código que figura debajo del QR (Nube y sincronización → «Unirme con una invitación»).
      Si usás tu propia base (Camino B), mandá el QR o el link: el código escrito a mano no lleva tu configuración.
-4.4  Se abre GSA con «Te invitaron a un espacio» → «Entrar con mi mail» → «Crear mi cuenta» (su nombre,
-     su mail y su contraseña) → «Sumarme».
-     Si ese teléfono ya lo usa otra persona del espacio (teléfono compartido): en la pantalla de
-     contraseña, «Tengo una invitación».
+4.4  Se abre GSA con «Te invitaron a un espacio» → «Continuar con Google» (su cuenta de Google) → «Sumarme».
+     Si su cuenta ya tenía otros almacenes, al abrir la app le pregunta en cuál va a trabajar.
+     Cada persona usa su propia cuenta de Google: un teléfono = una sesión. Para usar otra cuenta en
+     ese teléfono: tocá la inicial arriba a la derecha → «Cambiar de cuenta de Google».
      Si su teléfono estaba vacío, entra directo. Si tenía artículos, pregunta una sola cosa:
      usar lo del espacio (recomendado) o sumar lo suyo.
 4.5  Listo: todos ven y trabajan el mismo almacén al mismo tiempo.
 
 ----------------------------------------------------------------------------------------
-5. USUARIOS, CONTRASEÑAS Y ROLES (desde la 3.9.0)
+5. USUARIOS, ROLES Y MODO ADMINISTRADOR (desde la 3.9.2)
 ----------------------------------------------------------------------------------------
-· Al abrir GSA aparece la pantalla de contraseña: cada uno escribe la suya y la app sabe quién es.
-  Vuelve a pedirla si la app quedó sin usar más de 30 minutos (Opciones → «Cerrar la sesión sola»).
-  Para salir o cambiar tu contraseña: tocá tu inicial, arriba a la derecha.
+· Cada persona entra con su cuenta de Google y esa es su sesión: la app abre directo, sin pantalla de
+  contraseña. El rol lo decide el administrador:
+    · Usuario de almacén: cuenta, registra retiros y ve sus metas. No registra ingresos ni ve montos.
+    · Supervisor: además, registra ingresos y usa el modo administrador sin contraseña (montos, precios, plazos, indicadores,
+      proveedores, pedidos, informes), menos Usuarios, Espacios y lo que borra el inventario completo.
+    · Administrador: una sola cuenta, bordo.federico.ot@gmail.com. Invita, cambia roles, suspende y elimina.
 · Todo lo que se registra (conteos, ingresos, retiros, pedidos, cambios de artículos y de P.P.) queda
   con el nombre y el mail de quien lo hizo; en el Excel, columna «Registrado por».
-· Opciones → Usuarios (solo administrador): cambiar el rol, «Suspender» / «Habilitar», «Reiniciar
-  contraseña» (le llega un mail para crear una nueva y tiene que entrar otra vez) y «Eliminar» (deja
-  de entrar; para volver necesita una invitación nueva). No podés suspenderte ni eliminarte a vos.
-  Los cambios llegan a su teléfono en segundos, también si tenía la app abierta.
-· Teléfono compartido: varias personas pueden usar el mismo teléfono; cada una entra con su
-  contraseña. Por eso cada persona tiene que tener una contraseña distinta.
-· «Olvidé mi contraseña» (pantalla de entrada) manda un mail para crear otra. Si no llega, que revise
-  correo no deseado.
-· Sin Internet se puede entrar igual, con la última contraseña que se usó en ese teléfono.
-· Quien entraba con Google: la primera vez, en la pantalla de entrada, «¿Entrabas con Google?» →
-  entra con Google y después crea su contraseña (una sola vez). Sigue en su espacio, con su rol.
+· Opciones → Usuarios (solo el administrador): cambiar el rol (usuario de almacén / supervisor),
+  «Suspender» / «Habilitar», «Eliminar» (deja de entrar; para volver necesita una invitación nueva),
+  «Agregar usuario (invitación)» e «Invitaciones y teléfonos». Los cambios llegan a su teléfono en
+  segundos, también si tenía la app abierta.
+
+ELEGIR EL ALMACÉN
+· Después de entrar con Google, la app lista los almacenes (espacios) a los que tiene acceso esa cuenta
+  y se elige en cuál trabajar. Con más de un almacén, al abrir la app pregunta «¿En qué almacén vas a
+  trabajar?».
+· Para cambiar: tocá tu inicial → «Cambiar de almacén». Primero sube lo pendiente; después trae el
+  inventario del almacén elegido. Cada almacén tiene sus roles: una persona puede ser supervisor en uno y
+  usuario de almacén en otro.
+· Crear almacenes es solo del administrador.
+
+DEFINIR O CAMBIAR LA CONTRASEÑA DE ADMINISTRADOR (una vez, en el teléfono del administrador)
+· Tocá tu inicial arriba a la derecha → «Contraseña de administrador» (o Opciones → Usuarios →
+  «Contraseña de administrador») → escribila dos veces → «Guardar».
+· Usá una contraseña larga (10 caracteres o más, mejor con letras y números) y que no uses en otro lado.
+· En Firebase queda solo su huella (documento /sec/admin del espacio), que nadie puede leer, ni siquiera
+  desde la app. La contraseña no está escrita en ningún archivo.
+
+ENTRAR COMO ADMINISTRADOR EN EL TELÉFONO DE OTRA PERSONA
+· En ese teléfono: tocá «Modo administrador» (o la inicial → «Entrar como administrador») → escribí la
+  contraseña de administrador.
+· Ese teléfono queda en modo administrador para el inventario (artículos, pedidos, precios, informes,
+  limpieza del historial…). Lo que se registra queda a nombre de la cuenta del teléfono, con
+  «(modo administrador)». Usuarios, invitaciones y teléfonos se gestionan solo desde tu cuenta.
+· Para salir: la inicial → «Salir del modo administrador» (o el botón de salir del modo administrador).
+  El teléfono vuelve al modo de su dueño (usuario de almacén o supervisor) y pierde el permiso en el
+  servidor. También se cierra solo a las 2 horas (se renueva mientras lo usás) o si la app queda más de
+  10 minutos en segundo plano.
+· Cinco intentos fallidos seguidos bloquean 1 minuto. Si la escribiste en un teléfono ajeno y dudás de
+  que alguien la haya visto, cambiala desde tu teléfono.
+
 · El indicador de la nube aparece arriba solo cuando NO está sincronizado (⬆ pendientes, ⚠ sin conexión
   o error, ⛔ sin acceso). Tocalo para ver el detalle. Si no aparece, está todo sincronizado.
 
@@ -173,29 +198,33 @@ No hace falta tarjeta de crédito: alcanza el plan gratuito («Spark»).
   «Ver qué se resume» → «Limpiar» → contraseña de administrador. Resume lo anterior a esa fecha sin
   cambiar el stock, los pedidos ni el P.P. (la app lo comprueba ítem por ítem). Los demás teléfonos se
   actualizan solos y después se borra lo viejo de Firebase. Para eso el proyecto tiene que tener las
-  reglas de la versión 3.9.0 (ver «Actualizar a la 3.9.0»).
+  reglas de la versión 3.9.2 (ver «Actualizar a la 3.9.2»).
 
 ----------------------------------------------------------------------------------------
-ACTUALIZAR A LA 3.9.0: DOS COSAS EN FIREBASE (una vez, en la computadora, ANTES de publicar la app)
+ACTUALIZAR A LA 3.9.2 (una vez, en la computadora, ANTES de publicar la app)
 ----------------------------------------------------------------------------------------
-Lo hace el dueño del proyecto de Firebase: el de la conexión incluida o el de tu base propia.
-1) Activar «Correo electrónico/contraseña» (punto 3.3). Sin esto, nadie puede crear su contraseña.
+Lo hace el dueño del proyecto de Firebase.
+1) Que esté activado el ingreso con Google (punto 3.3). «Correo electrónico/contraseña» ya no se usa.
 2) Firebase → tu proyecto → Firestore → pestaña «Reglas» → borrá todo y pegá el contenido completo de
-   firebase/firestore.rules (de GSA_3.9.0_Firebase.zip) → «Publicar».
-· Qué cambia con las reglas 3.9.0: el administrador puede suspender, reiniciar y eliminar usuarios, y
-  el supervisor puede cargar un Excel al espacio. Siguen las de la 3.8.6: un administrador puede borrar
-  las versiones ANTERIORES del inventario y su auditoría vieja (lo que hace «Limpiar historial
-  antiguo»); el inventario vigente no lo puede borrar nadie.
-· Después, cada persona abre la app actualizada: entra con Google una última vez («¿Entrabas con
-  Google?») y crea su contraseña.
-· Sin las reglas nuevas, la limpieza igual funciona en los teléfonos, pero avisa que falta liberar el
-  espacio en la nube. Después de publicarlas: Opciones → «Limpiar historial antiguo» → «Seguir liberando».
+   firebase/firestore.rules (de GSA_3.9.2_Firebase.zip) → «Publicar».
+3) Publicá la app nueva (GitHub) y abrila en el teléfono del administrador: entrá con Google y definí la
+   contraseña de administrador (punto 5).
+· Qué cambia con las reglas 3.9.2: un único administrador (por su mail), solo él crea espacios, invita y
+  cambia roles (usuario de almacén o supervisor); el modo administrador con contraseña en otro teléfono
+  se verifica en el servidor y vence solo. Siguen las de antes: el inventario vigente no lo puede borrar
+  nadie y la limpieza del historial borra solo versiones anteriores.
+· Cada persona abre la app actualizada y entra con su cuenta de Google. Quien tenía rol
+  «administrador» de antes (que no sea la cuenta del administrador) conviene pasarlo a supervisor
+  desde Opciones → Usuarios.
 
 ----------------------------------------------------------------------------------------
 7. SI ALGO NO FUNCIONA
 ----------------------------------------------------------------------------------------
-· «Falta habilitar el ingreso con Correo electrónico/contraseña» → falta el punto 3.3.
-· «Esa contraseña ya la usa otro usuario» → cada uno necesita una contraseña distinta.
+· «Los espacios los crea el administrador» → entrá con la cuenta del administrador, o pedile una invitación.
+· «Esa no es la contraseña de administrador» → revisala (con 5 errores seguidos espera 1 minuto). Si es la
+  correcta, falta definirla desde el teléfono del administrador (punto 5) o publicar las reglas 3.9.2.
+· «Para entrar como administrador en este teléfono hace falta conexión» → el servidor verifica la
+  contraseña: conectá el teléfono a Internet.
 · «Tu usuario está suspendido» → lo habilita un administrador en Opciones → Usuarios.
 · «Este dominio no está autorizado» al entrar con Google → falta el paso 3.4 (o el dominio está mal
   escrito).
@@ -203,9 +232,9 @@ Lo hace el dueño del proyecto de Firebase: el de la conexión incluida o el de 
 · La cámara del teléfono no abre el link del QR → usá «Mandar el link» o escribí el código.
 · El link dice que falta la configuración → en tu teléfono, revisá el paso 3.7 y generá una invitación
   nueva.
-· Un teléfono quedó atrás → tocá «Actualizar». Si dice «sesión cerrada», entrá de nuevo con tu contraseña.
-· «Limpiar historial» dice que faltan las reglas → publicá las de la 3.9.0 y tocá «Seguir liberando».
-· Suspender, reiniciar o cambiar un rol da «permiso denegado» → faltan las reglas de la 3.9.0.
+· Un teléfono quedó atrás → tocá «Actualizar». Si dice «sesión cerrada», entrá de nuevo con Google.
+· «Limpiar historial» dice que faltan las reglas → publicá las de la 3.9.2 y tocá «Seguir liberando».
+· Entrar como administrador o cambiar un rol da «permiso denegado» → faltan las reglas de la 3.9.2.
 · Microsoft 365: desde la 3.8.5 GSA ya no usa la carpeta compartida de Microsoft. Si un teléfono la
   usaba, conserva todos sus datos; para compartir, creá un espacio como en este instructivo.
 · Para usar GSA solo en el teléfono, sin nube: en la primera pantalla elegí «Usar GSA solo en este teléfono». Si un sitio
