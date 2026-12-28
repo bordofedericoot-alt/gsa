@@ -1,5 +1,25 @@
 # GSA · Registro de cambios
 
+## 3.9.4 — 28/12/2026
+
+### Pedidos: «Ya se pidió» y lo que viene en camino
+- **«Ya se pidió» queda en camino:** el ítem pasa a «Pendientes de recepción» con la fecha y la cantidad cargadas (la fecha cuenta para el plazo de entrega del proveedor).
+- **Si con lo pedido no alcanza, vuelve a «Realizar pedidos»:** si aun sumando todo lo que viene en camino el stock queda igual o por debajo del P.P., el ítem vuelve a la lista con lo que falta: **stock objetivo − (stock + pendiente de entrega)**. La tarjeta lo explica («Volvió a la lista: aun con N en camino…») y en el modo Easy dice «Ya hay N en camino: esto es lo que falta». El historial de pedidos registra «sugerido» con el motivo.
+- **Antes**, después de un pedido (de la app o por fuera) el ítem no volvía a la lista hasta un conteo nuevo, aunque lo pedido no alcanzara.
+- **Fecha vieja sin atraso inmediato:** un pedido cargado con fecha de hace tiempo ya no se toma como atrasado (ni se descuenta) apenas se carga: el atraso se cuenta desde que se registra. El plazo del proveedor se sigue midiendo desde la fecha real del pedido.
+- **Cuándo se revisa:** al cargar «Ya se pidió», al abrir Pedidos, al registrar ingresos y al cambiar datos del ítem. Aplazado o «No pedir»: manda esa decisión. «Deshacer» deja todo como estaba.
+- Sin cambios en las reglas de Firebase ni en el formato del Excel.
+
+### Plazo de entrega por artículo (además del proveedor)
+- **Cada artículo tiene su plazo:** un mismo proveedor puede entregar en días lo que tiene en stock y en meses lo que fabrica a pedido. El plazo de cada artículo sale de sus propios pedidos (desde «Pedido realizado» o «Ya se pidió» hasta la primera entrega) y el del proveedor queda como punto de partida.
+- **Regla de seguridad:** si los pedidos del artículo tardaron **más** que lo que dice el proveedor (o el plazo cargado), manda lo del artículo, sin promediar para abajo. Si tardaron **menos**, baja de a poco (el proveedor pesa al menos como 1 pedido). Ejemplo: un artículo que tardó 120 días con hermanos de 10 días usa 120 (antes quedaba en ~19 y el P.P. salía tarde).
+- **El proveedor se mide por artículo:** cada artículo cuenta una vez (los que se piden seguido no tapan a los lentos) y lo que pesa el proveedor depende de qué tan parecidos son sus artículos: con plazos parejos pesa como antes (hasta 3 pedidos); con plazos muy distintos casi no pesa.
+- **Artículo sin pedidos propios:** usa el proveedor con toda su dispersión; si sus artículos tardan muy distinto, la ventana es ancha, el P.P. sale con más margen y la ficha avisa «sus artículos tardan de A a B días».
+- **Plazo propio cargado a mano:** campo nuevo «Plazo de entrega de este artículo» al crear o editar el ítem (para lo que se fabrica o se trae a pedido). Si un pedido después tarda más, manda lo que tardó. Si se carga un plazo más corto que lo medido, la app avisa y pide confirmar.
+- **Pedidos en camino:** la fecha probable de llegada y el «atrasado» salen del plazo del artículo (con la regla de seguridad, un artículo de 120 días ya no aparece «atrasado» antes de tiempo). Si el artículo tiene pedidos propios o plazo cargado, los tiempos cargados para el proveedor ya no pisan su ventana.
+- **Fichas:** la del ítem muestra «Plazo de entrega» con su origen (propio, cargado o del proveedor); la del proveedor suma «Plazo de cada artículo», con los lentos primero y marcados «tarda más que el resto».
+- Sin cambios en las reglas de Firebase ni en el formato del Excel (el plazo propio ya era un dato del ítem: columna «Plazo de reposición (días)» del Excel).
+
 ## 3.9.3 — 28/12/2026
 
 ### Lector de remitos y facturas
