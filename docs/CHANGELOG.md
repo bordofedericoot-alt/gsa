@@ -1,5 +1,30 @@
 # GSA · Registro de cambios
 
+## 3.9.6 — 29/12/2026
+
+### Frecuencia de conteo por grupo
+- **Mantener presionado un grupo → «Cada cuántos días se cuentan sus ítems»:** se elige la cantidad de días (con atajos de 7 a 90) y la app muestra antes qué va a pasar: cuántos ítems hay, cuántos son inteligentes y cuántos fijos.
+- **Reconfigura todos los ítems del grupo,** también los que tenían una frecuencia propia. El próximo conteo de cada uno se recalcula desde su último conteo. Volver a cambiar la frecuencia del grupo vuelve a reconfigurarlos a todos.
+- **Sin romper la frecuencia inteligente:** en los ítems inteligentes el valor del grupo queda como punto de partida. La app lo sigue corrigiendo con los conteos y retiros: acorta enseguida si hace falta, alarga de a poco, respeta los topes (imprescindibles y clase A hasta 30 días) y los artículos nuevos siguen su aprendizaje. Los ítems fijos quedan en ese valor.
+- **Ítems sin consumo medido todavía:** usan el valor elegido (antes volvían a 15 días) hasta que haya retiros para medir.
+- **Cada ítem puede tener su propia frecuencia:** al crearlo o editarlo. En los inteligentes ahora también se puede cargar, como «Partir de (días)»: la app arranca de ese valor y lo corrige. El formulario avisa cuál es la frecuencia del grupo.
+- **Ítems nuevos del grupo:** los fijos empiezan con la frecuencia del grupo; los inteligentes hacen su aprendizaje (primer control a los 15 días) y después parten de la frecuencia del grupo.
+- **Quitar la frecuencia del grupo:** cada ítem queda como está.
+- Es tarea del administrador o de un supervisor. La frecuencia del grupo viaja con la nube (se combina con el cambio más reciente) y con el Excel (columna «Frecuencia de conteo (días)» de la hoja GRUPOS; los Excel anteriores se siguen importando igual).
+
+## 3.9.5 — 29/12/2026
+
+### Menos lecturas y escrituras en Firebase
+El 28/12 el espacio llegó al límite diario del plan gratis de Firebase (50 000 lecturas) y la app mostró «Se alcanzó el límite de uso de la nube». Medido con dos teléfonos y el inventario real (149 ítems), estos eran los gastos y así quedan:
+- **«Actualizar»:** descargaba el inventario entero en cada toque (unas 600 lecturas con el inventario de prueba, más con el historial real). Ahora sube lo pendiente y trae solo lo nuevo de los demás teléfonos (unas 5 lecturas). La verificación completa contra la nube queda para una vez por semana.
+- **Ítems que rebotaban entre teléfonos:** cuando un teléfono cambiaba una parte de un ítem (por ejemplo, la frecuencia), los demás no reconocían que ya lo tenían igual a la nube y lo volvían a subir entero, y eso rebotaba. Ahora se reconoce: volver a abrir la app pasó de unas 130 lecturas y 40 escrituras a unas 10 lecturas y 2 escrituras.
+- **Diferencias solo de marcas de tiempo:** un ítem con los mismos datos y marcas de tiempo distintas ya no cuenta como cambiado.
+- **Registro de auditoría:** cada operación leía la nube para ver si ya estaba subida; ahora solo se verifica si hubo un intento anterior que pudo quedar sin respuesta. Las conciliaciones automáticas (red de seguridad, sin cambio del usuario) ya no agregan renglones al registro.
+- **Usuario de almacén:** su teléfono intentaba recalcular el P.P. y las frecuencias, que solo puede cambiar el administrador; la nube lo rechazaba y al otro día lo volvía a intentar. Ahora esos recálculos los hacen el administrador y los supervisores.
+- **«Todos los almacenes»:** el almacén actual sale de los datos del teléfono (antes descargaba todo) y el resumen de los otros se guarda 6 horas.
+- **Si igual se llega al límite:** el mensaje explica que se renueva solo de madrugada (entre las 4 y las 5) y que la app sigue funcionando en el teléfono; reintenta cada media hora en lugar de a cada rato. Nada se pierde: lo cargado queda en el teléfono y se sube después.
+- Sin cambios en las reglas de Firebase ni en el formato del Excel.
+
 ## 3.9.4 — 28/12/2026
 
 ### Pedidos: «Ya se pidió» y lo que viene en camino
