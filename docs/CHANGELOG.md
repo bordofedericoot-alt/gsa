@@ -1,5 +1,15 @@
 # GSA · Registro de cambios
 
+## 3.9.7 — 29/12/2026
+
+### Pedidos que ya no hacen falta
+- **Un ítem con la cantidad a pedir cambiada a mano seguía en «Realizar pedidos» aunque un conteo posterior mostrara stock de sobra** (garrafas de gas: el 28/12 se contó 1 con P.P. 2, se cambió la cantidad; el 29/12 se contaron 3 y seguía en la lista con «alcanza 114 días»; lo mismo con los guantes de nitrilo, contados 10 con P.P. 5). Ahora, si un conteo posterior a su entrada en la lista lo deja por encima del P.P., sale de la lista y queda en el historial de pedidos con el motivo. Un ítem agregado a mano a la lista se queda hasta el próximo conteo; las compras anticipadas no salen.
+- **Cada pedido dice por qué se pide ahora:** el stock frente al P.P., cuánto tarda en llegar, cuánto se usa en ese tiempo y cuánto quedaría al llegar (el margen de seguridad según la prioridad). Por ejemplo, un kit con stock 2, P.P. 2 y 36 días de entrega: se usan ~0,9 y al llegar quedarían ~1,1.
+
+### Gráfico del ítem
+- **La cantidad esperada se proyecta hasta el próximo conteo,** con la marca de «hoy» y lo esperado para ese día. Antes la proyección terminaba en el último registro: si el conteo era de hoy, no se veía.
+- La línea de cantidad esperada se dibuja por encima de la real, para que no quede tapada cuando coinciden.
+
 ## 3.9.6 — 29/12/2026
 
 ### Frecuencia de conteo por grupo
