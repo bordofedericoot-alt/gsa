@@ -1,5 +1,13 @@
 # GSA · Registro de cambios
 
+## 3.9.8 — 29/12/2026
+
+### Pedir varios juntos
+- **En «Realizar pedidos» se pueden tildar los ítems** (una casilla en cada tarjeta, o «Seleccionar todos»). «Copiar para Excel» y «Mensaje» copian solo lo tildado; sin nada tildado copian toda la lista, como antes.
+- **Al copiar no se destilda nada:** los ítems quedan marcados con «Copiado» (también si se cierra la app) y una barra abajo ofrece **«Pedido realizado»** para pasarlos todos juntos a «En camino», con confirmación y «Deshacer».
+- Si se cambia la cantidad de un ítem después de copiarlo, pierde la marca «Copiado» y la confirmación avisa que no coincide con lo copiado.
+- Lo que sale de la lista (se pidió, se aplazó, se descartó o un conteo mostró que sobra) sale también de la selección.
+
 ## 3.9.7 — 29/12/2026
 
 ### Pedidos que ya no hacen falta
