@@ -1701,7 +1701,7 @@ html[data-easy="1"] .dc4artt b{font-size:1.12rem}html[data-easy="1"] .dc4num{fon
 <text class="spl-tx" x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></g></svg>
     <div class="spl-name">GSA</div>
     <div class="spl-sub">Gestión de Stock Asistida</div>
-    <div class="spl-ver">Almacén · versión 3.9.11</div>
+    <div class="spl-ver">Almacén · versión 4.0.0</div>
     <div class="spl-bar"><i></i></div>
     <div class="spl-msg" id="splmsg" aria-live="polite">Inicializando GSA</div>
   </div>
@@ -3543,7 +3543,7 @@ Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/L
 /* =====================================================================
    CONTROL DE STOCK — módulo núcleo
    ===================================================================== */
-const APP_VERSION = '3.9.11'; /* 3.9.11: «Restablecer de fábrica» respeta los datos de GTT · 3.9.10: etiquetas del gráfico sin pisar puntos ni líneas · 3.9.9: cantidades a la vista con un decimal · 3.9.8: selección en Realizar pedidos (copiar los tildados y marcarlos juntos como pedidos) · 3.9.7: los pedidos con cantidad cambiada a mano salen de la lista si un conteo deja el stock sobre el P.P.; motivo en cada pedido; proyección en el gráfico · 3.9.6: frecuencia de conteo por grupo (reconfigura sus ítems sin romper la frecuencia inteligente) · 3.9.5: menos lecturas y escrituras en Firebase · 3.9.4: «Ya se pidió» queda en camino y, si aun con lo que viene el stock sigue en el punto de pedido, el ítem vuelve a «Realizar pedidos» con lo que falta (descontando lo pendiente de entrega) · 3.9.3: lector de remitos con memoria precargada, ítems ocasionales, panel del supervisor · 3.9.2: sesión con la cuenta de Google, administrador único, modo administrador con contraseña en cualquier teléfono, verificación de conteos dudosos · 3.9.1: frecuencia de conteo inteligente o fija por artículo, calendario que proyecta el punto de pedido y los cambios de consumo, metas autorreguladas, indicador de nube solo sin sincronizar · 3.9.0: usuarios con mail y contraseña para los tres roles, permisos por rol, autor en todos los registros, indicador de sincronización · 3.8.6: limpieza del historial con resumen, tiempos de entrega por proveedor, olas difuminadas · 3.8.5: lectura de remitos reforzada, sin Microsoft 365, conexión incluida, Actualizar, respaldos automáticos · 3.8.4: ordenar el almacén y varios proveedores por artículo · 3.8.3: pestaña Novedades del administrador · 3.8.2: metas por ingreso (2 días después de la fecha estimada y el día siguiente a un ingreso atrasado) · 3.8.1: nube más fácil (invitación con QR y link, crear en una pantalla, Excel a la nube) · 3.8.0: nube con Firebase (cuenta Google, espacios, invitaciones, roles, sincronización por registro con operaciones pendientes) · 3.7.2: tope de notificaciones en el teléfono (como mucho 3 seguidas y 1 h de pausa; la campana guarda todas) · 3.7.1: revisión del remito en tarjetas (artículo en la app, cómo lo llama el proveedor, cantidad a ingresar; todo editable en la tarjeta) · 3.7.0: revisión de fórmulas: un solo modelo de riesgo (binomial negativa y retiros de tamaño aleatorio, plazo log-normal, pedido demorado según la probabilidad de llegar, stock estimado con la parte registrada, P.P. de hoy con los días sin contar, objetivo = P.P. + ciclo sin reserva, detector único de golpes, consumo esporádico) · 3.6.0: modo Easy 3.0, opciones agrupadas con buscador, gráficos 3D y movimiento, indicador de remito conocido por artículo, confiabilidad de entregas y ficha del proveedor, lectura de remitos más fuerte y aprendizaje de las correcciones · 3.5.0: diseño para pantallas grandes, ayuda con recorridos guiados, asistente y panel completo · 3.4.0: lectura de remitos y facturas (OCR), aprendizaje de proveedores, artículos y unidades, recepción precargada, cantidades decimales · 3.3.1: el Excel guarda también las cuentas de administrador (huellas), todas las preferencias y el historial del dólar · 3.3.0: lotes y vencimientos, una alerta por artículo, centro de notificaciones y calendario de conteos · 3.2.0: analítica (predicción, anomalías, confiabilidad, fecha de quiebre, estacionalidad), presupuesto y gastos por grupo con gráficos circulares, panel ejecutivo, objetivos, simulador de abastecimiento, «Podrías adelantar compras». 3.1.0: varios administradores (contraseña con PBKDF2), cobertura propia por ítem, «No pedir» que vuelve solo, compras anticipadas, stock negativo sin recortes, alta rotación, auditoría matemática. 3.0.2: ícono de los grupos con todos los emojis (más de 1.900, en categorías, con buscador en español; muestra solo los que el teléfono puede dibujar). 3.0.1: interfaz nueva con modo usuario y modo administrador (pantalla de inicio que pregunta quién usa la app, cambio de modo en Opciones); navegación por secciones con botón central de escaneo; lector QR con la cámara en vivo (la foto queda como respaldo); ítems en tarjetas o en lista tipo tabla con edición de varios ítems a la vez; confirmaciones que muestran el impacto de cada opción; asistentes guiados (conteo, recepción, retiro, pedidos, presupuesto, parametrización); precios en dólares con equivalente en pesos (valor del dólar en Opciones) e informes en las dos monedas; prioridad 1-2-3 (imprescindible, importante, secundario); plazos de entrega por proveedor y por artículo (mediana, mínimo y máximo de cada ocasión); consumo de golpe y consumo no lineal (excepcional / sigue en aumento); pedidos por proveedor (copiar, editar, juntar pedidos sin riesgo de quiebre), revocados por presupuesto; avisos cada 1 h 30 de 7 a 14 h de lunes a sábado según el modo; PDF de valorización del almacén; «pañol» pasa a llamarse «almacén»; sigue leyendo las copias de la 2.6.4. 2.6.4: «Consumos inteligentes» (Más → P.P. inteligente): consumo de cada ítem autorregulado o fijo, con AUMENTAR/DISMINUIR/MANTENER/REVISAR; P.P. fijo; con P.P. y consumo fijos la app calcula todo con esos valores; Indicadores: riesgo de quiebre en 2 semanas con el consumo medido por la app; Pedidos: hasta cuándo alcanza el stock. 2.6.3: metas extra (5, con puntos extra) cuando hay menos de 5 metas, elegidas por el índice de importancia de control (1-100: riesgo de quiebre según consumo, stock y demora del proveedor, más días sin contar), que se muestra en cada ítem; «Desactivar»/«Activar» ítems de temporada (fuera del control, sin consumo en ese tiempo, fondo amarillo); en «Realizar pedidos» mantener presionado abre el menú del ítem; historial de pedidos con «Marcar varios» y «Marcar todo»; consumo: un ingreso cargado después de un conteo que ya lo incluía ya no se cuenta dos veces. 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la contraseña de administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
+const APP_VERSION = '4.0.0'; /* 4.0.0: nube por paquetes (1 escritura por tanda, 1 lectura por teléfono) y el mismo ingreso que GTT · 3.9.11: «Restablecer de fábrica» respeta los datos de GTT · 3.9.10: etiquetas del gráfico sin pisar puntos ni líneas · 3.9.9: cantidades a la vista con un decimal · 3.9.8: selección en Realizar pedidos (copiar los tildados y marcarlos juntos como pedidos) · 3.9.7: los pedidos con cantidad cambiada a mano salen de la lista si un conteo deja el stock sobre el P.P.; motivo en cada pedido; proyección en el gráfico · 3.9.6: frecuencia de conteo por grupo (reconfigura sus ítems sin romper la frecuencia inteligente) · 3.9.5: menos lecturas y escrituras en Firebase · 3.9.4: «Ya se pidió» queda en camino y, si aun con lo que viene el stock sigue en el punto de pedido, el ítem vuelve a «Realizar pedidos» con lo que falta (descontando lo pendiente de entrega) · 3.9.3: lector de remitos con memoria precargada, ítems ocasionales, panel del supervisor · 3.9.2: sesión con la cuenta de Google, administrador único, modo administrador con contraseña en cualquier teléfono, verificación de conteos dudosos · 3.9.1: frecuencia de conteo inteligente o fija por artículo, calendario que proyecta el punto de pedido y los cambios de consumo, metas autorreguladas, indicador de nube solo sin sincronizar · 3.9.0: usuarios con mail y contraseña para los tres roles, permisos por rol, autor en todos los registros, indicador de sincronización · 3.8.6: limpieza del historial con resumen, tiempos de entrega por proveedor, olas difuminadas · 3.8.5: lectura de remitos reforzada, sin Microsoft 365, conexión incluida, Actualizar, respaldos automáticos · 3.8.4: ordenar el almacén y varios proveedores por artículo · 3.8.3: pestaña Novedades del administrador · 3.8.2: metas por ingreso (2 días después de la fecha estimada y el día siguiente a un ingreso atrasado) · 3.8.1: nube más fácil (invitación con QR y link, crear en una pantalla, Excel a la nube) · 3.8.0: nube con Firebase (cuenta Google, espacios, invitaciones, roles, sincronización por registro con operaciones pendientes) · 3.7.2: tope de notificaciones en el teléfono (como mucho 3 seguidas y 1 h de pausa; la campana guarda todas) · 3.7.1: revisión del remito en tarjetas (artículo en la app, cómo lo llama el proveedor, cantidad a ingresar; todo editable en la tarjeta) · 3.7.0: revisión de fórmulas: un solo modelo de riesgo (binomial negativa y retiros de tamaño aleatorio, plazo log-normal, pedido demorado según la probabilidad de llegar, stock estimado con la parte registrada, P.P. de hoy con los días sin contar, objetivo = P.P. + ciclo sin reserva, detector único de golpes, consumo esporádico) · 3.6.0: modo Easy 3.0, opciones agrupadas con buscador, gráficos 3D y movimiento, indicador de remito conocido por artículo, confiabilidad de entregas y ficha del proveedor, lectura de remitos más fuerte y aprendizaje de las correcciones · 3.5.0: diseño para pantallas grandes, ayuda con recorridos guiados, asistente y panel completo · 3.4.0: lectura de remitos y facturas (OCR), aprendizaje de proveedores, artículos y unidades, recepción precargada, cantidades decimales · 3.3.1: el Excel guarda también las cuentas de administrador (huellas), todas las preferencias y el historial del dólar · 3.3.0: lotes y vencimientos, una alerta por artículo, centro de notificaciones y calendario de conteos · 3.2.0: analítica (predicción, anomalías, confiabilidad, fecha de quiebre, estacionalidad), presupuesto y gastos por grupo con gráficos circulares, panel ejecutivo, objetivos, simulador de abastecimiento, «Podrías adelantar compras». 3.1.0: varios administradores (contraseña con PBKDF2), cobertura propia por ítem, «No pedir» que vuelve solo, compras anticipadas, stock negativo sin recortes, alta rotación, auditoría matemática. 3.0.2: ícono de los grupos con todos los emojis (más de 1.900, en categorías, con buscador en español; muestra solo los que el teléfono puede dibujar). 3.0.1: interfaz nueva con modo usuario y modo administrador (pantalla de inicio que pregunta quién usa la app, cambio de modo en Opciones); navegación por secciones con botón central de escaneo; lector QR con la cámara en vivo (la foto queda como respaldo); ítems en tarjetas o en lista tipo tabla con edición de varios ítems a la vez; confirmaciones que muestran el impacto de cada opción; asistentes guiados (conteo, recepción, retiro, pedidos, presupuesto, parametrización); precios en dólares con equivalente en pesos (valor del dólar en Opciones) e informes en las dos monedas; prioridad 1-2-3 (imprescindible, importante, secundario); plazos de entrega por proveedor y por artículo (mediana, mínimo y máximo de cada ocasión); consumo de golpe y consumo no lineal (excepcional / sigue en aumento); pedidos por proveedor (copiar, editar, juntar pedidos sin riesgo de quiebre), revocados por presupuesto; avisos cada 1 h 30 de 7 a 14 h de lunes a sábado según el modo; PDF de valorización del almacén; «pañol» pasa a llamarse «almacén»; sigue leyendo las copias de la 2.6.4. 2.6.4: «Consumos inteligentes» (Más → P.P. inteligente): consumo de cada ítem autorregulado o fijo, con AUMENTAR/DISMINUIR/MANTENER/REVISAR; P.P. fijo; con P.P. y consumo fijos la app calcula todo con esos valores; Indicadores: riesgo de quiebre en 2 semanas con el consumo medido por la app; Pedidos: hasta cuándo alcanza el stock. 2.6.3: metas extra (5, con puntos extra) cuando hay menos de 5 metas, elegidas por el índice de importancia de control (1-100: riesgo de quiebre según consumo, stock y demora del proveedor, más días sin contar), que se muestra en cada ítem; «Desactivar»/«Activar» ítems de temporada (fuera del control, sin consumo en ese tiempo, fondo amarillo); en «Realizar pedidos» mantener presionado abre el menú del ítem; historial de pedidos con «Marcar varios» y «Marcar todo»; consumo: un ingreso cargado después de un conteo que ya lo incluía ya no se cuenta dos veces. 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la contraseña de administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
 const APP_NAME = 'GSA · Gestión de Stock Asistida';
 const GSA_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/><rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/><rect x="100" y="226" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><rect x="100" y="392" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><text x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></svg>';
 const BACKUP_FORMAT = 14; /* 14 (3.6.0) = hoja APRENDIZAJE REGLAS; renglones de documentos con lo recibido contra lo que decía el remito */ const _BF13 = 13; /* 13 (3.4.0) = unidad interna y decimales (ITEMS), documento de origen (INGRESOS), hojas PROVEEDORES ALIAS, ARTICULOS ALIAS, EQUIVALENCIAS, DOCUMENTOS y APRENDIZAJE HISTORIAL; cuit_empresa. 12 (3.3.1) = hojas ADMINISTRADORES e HISTORIAL DÓLAR; preferencias_json, alertas_enviadas_json, adelantar_ignorados_json y recordatorio en CONFIGURACIÓN. 11 (3.3.0) = lote de cada ingreso (INGRESOS), «Controla lotes y vencimientos» y correcciones de lotes (ITEMS), hojas LOTES (informativa), CALENDARIO y NOTIFICACIONES. 10 (3.2.0) = GRUPOS: presupuesto mensual; PEDIDOS: precio y grupo del momento del pedido; hoja OBJETIVOS. 9 (3.1.0) = en ITEMS: cobertura propia, decisión «No pedir», detalle del pedido (compra anticipada), alta rotación y stock registrado (puede ser negativo); en PEDIDOS: administrador que lo hizo; en CONFIGURACIÓN: alta rotación; sin huellas de contraseñas. Los formatos 1 a 8 siguen importándose. 8 (3.0.1) = en ITEMS: valor de la unidad en US$, precio cargado con su moneda y tipo de cambio, prioridad 1-2-3; en HISTORIAL COMPLETO: consumo del tramo excepcional o en aumento; en CONFIGURACIÓN: valor del dólar. Los formatos 1 a 7 siguen importándose.
@@ -3769,11 +3769,11 @@ const DB = {
   /* Transacción: fn(t, ret). Resuelve al confirmarse (oncomplete); rechaza y revierte ante cualquier error. */
   tx(stores, mode, fn) {
     return new Promise((resolve, reject) => {
-      let t, out;
+      let t, out; const quieta = typeof Stamp !== 'undefined' && Stamp.off > 0;
       const cap = typeof NubeOps !== 'undefined' ? NubeOps.captura(stores, mode) : null; /* 3.8.0: la operación para la nube va en la misma transacción */
       try { t = DB.db.transaction(cap || stores, mode); } catch (e) { reject(e); return; }
       t._err = null; t._nube = !!cap;
-      if (mode === 'readwrite') { const os = t.objectStore.bind(t); t.objectStore = n => { const st = os(n), s2 = n === 'items' || n === 'grupos' ? Stamp.wrap(st, n) : st; return t._nube ? NubeOps.envolver(t, n, s2) : s2; }; } /* 2.5.0: marcas de cambio por dato */
+      if (mode === 'readwrite') { const os = t.objectStore.bind(t); t.objectStore = n => { const st = os(n), s2 = n === 'historial' || (quieta && n === 'items') ? Conv.wrap(st, n, quieta) : !quieta && (n === 'items' || n === 'grupos') ? Stamp.wrap(st, n, t) : st; return t._nube ? NubeOps.envolver(t, n, s2) : s2; }; } /* 2.5.0: marcas de cambio por dato */
       t.g = f => (...a) => { try { f(...a); } catch (e) { t._err = e; try { t.abort(); } catch (_) { } } };
       t.oncomplete = () => { if (mode === 'readwrite' && typeof Sync !== 'undefined') Sync.touch(); resolve(out); };
       t.onabort = () => reject(t._err || t.error || new Error('Operación cancelada: no se guardó ningún cambio.'));
@@ -7258,7 +7258,7 @@ const Importer = {
       let incoh = 0;
       items.forEach(it => {
         const l = it.ppHist; if (!l.length || l[l.length - 1].nuevo === it.esperada) return;
-        const ts = it._ts && it._ts.esperada, at0 = l[l.length - 1].at, at = ts && String(ts) > String(at0) ? ts : U.localISO();
+        const ts = it._ts && it._ts.esperada, at0 = l[l.length - 1].at, at = ts && String(ts) > String(at0) ? Conv.base(ts) : U.localISO();
         it.ppHist.push({ id: U.uid('PP'), at, antes: l[l.length - 1].nuevo, nuevo: it.esperada, origen: 'archivo' }); incoh++; ppHistCount++;
       });
       if (incoh) info(`${incoh} ${U.plural(incoh, 'ítem tenía', 'ítems tenían')} el P.P. cambiado directamente en el Excel: se respetó ese P.P. y se anotó en su historial como «Cargado en el Excel importado».`);
@@ -7520,24 +7520,28 @@ const Stamp = {
   async load() { try { const x = await Meta.get('hlc'); if (typeof x === 'string') Stamp.hlc = x; } catch (_) { } },
   next(s) { const d = new Date(s); return isNaN(d) ? U.localISO() : U.localISO(new Date(d.getTime() + 1)); },
   now() { let t = U.localISO(); if (Stamp.hlc && t <= Stamp.hlc) t = Stamp.next(Stamp.hlc); Stamp.hlc = t; Stamp.save(); return t; },
-  seen(t) { if (typeof t === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(t) && t > Stamp.hlc) { Stamp.hlc = t; Stamp.save(); } },
+  seen(t) { t = Conv.base(t); if (t && /^\d{4}-\d{2}-\d{2}T/.test(t) && t > Stamp.hlc) { Stamp.hlc = t; Stamp.save(); } },
   save() { clearTimeout(Stamp._sv); Stamp._sv = setTimeout(() => { Meta.set('hlc', Stamp.hlc).catch(() => { }); }, 300); },
   SKIP: new Set(['_ts', 'modificadoEn', 'ingresos', 'salidas', 'pedLog', 'ppHist', 'loteEd']),
-  wrap(s, n) {
-    return new Proxy(s, { get(o, p) { if (p === 'put') return (v, k) => (k === undefined ? o.put(Stamp.stamp(n, v)) : o.put(Stamp.stamp(n, v), k)); const x = o[p]; return typeof x === 'function' ? x.bind(o) : x; } });
+  /* 4.0: se compara contra lo que se leyó en esta misma transacción, no contra la copia en pantalla (que puede estar atrasada unos instantes) */
+  wrap(s, n, t) {
+    const pre = t._pre || (t._pre = new Map());
+    return new Proxy(s, { get(o, p) { if (p === 'get') return k => { const q = o.get(k); q.addEventListener('success', () => { const x = q.result; if (x && !pre.has(n + x.id)) pre.set(n + x.id, JSON.parse(JSON.stringify(x))); }); return q; };
+      if (p === 'put') return (v, k) => { const old = v && pre.get(n + v.id); if (n === 'items' && v) { Pkt.soloEstado(v, old || Repo.item(v.id)); Conv.local(v); } return k === undefined ? o.put(Stamp.stamp(n, v, old)) : o.put(Stamp.stamp(n, v, old), k); }; const x = o[p]; return typeof x === 'function' ? x.bind(o) : x; } });
   },
-  stamp(n, v) {
-    if (Stamp.off || !v || typeof v !== 'object' || !v.id) return v;
+  stamp(n, v, pre) {
+    if (!v || typeof v !== 'object' || !v.id) return v;
     try {
-      const old = n === 'items' ? Repo.item(v.id) : Repo.group(v.id), now = Stamp.now();
+      const old = pre || (n === 'items' ? Repo.item(v.id) : Repo.group(v.id)), now = Stamp.now(), nu = n === 'items' ? Conv.n(v) : 0;
       const ts = Object.assign({}, old && old._ts && typeof old._ts === 'object' ? old._ts : {}, v._ts && typeof v._ts === 'object' ? v._ts : {});
       const keys = new Set(Object.keys(v).concat(old ? Object.keys(old) : []));
-      keys.forEach(k => { if (!Stamp.SKIP.has(k) && (!old || JSON.stringify(v[k]) !== JSON.stringify(old[k]))) ts[k] = now; });
+      keys.forEach(k => { if (!Stamp.SKIP.has(k) && (!old || JSON.stringify(v[k]) !== JSON.stringify(old[k]))) ts[k] = nu ? now + '~' + nu : now; });
       v._ts = ts;
     } catch (e) { console.error(e); }
     return v;
   },
-  async quiet(fn) { Stamp.off++; try { return await fn(); } finally { Stamp.off--; } }
+  /* 4.0: «sin marcar» vale solo para la transacción que se abre adentro. Antes valía para toda la app mientras duraba: si alguien guardaba algo justo cuando llegaban cambios de otro teléfono, quedaba sin su marca y podía perder contra un dato más viejo */
+  quiet(fn) { Stamp.off++; try { return fn(); } finally { Stamp.off--; } }
 };
 
 /* Lápidas: ítems, grupos y metas personalizadas borrados (para que no vuelvan desde otro teléfono o desde otra copia) */
@@ -7711,7 +7715,7 @@ const Sync = {
   /* 2.6.0: si el otro teléfono trae cambios con una hora más de 10 minutos adelantada respecto de este, alguno de los dos tiene la hora mal */
   _avisoHora: false,
   avisoHora(mx) {
-    if (Sync._avisoHora || !mx) return; const d = new Date(mx); if (isNaN(d) || d.getTime() - Date.now() < 10 * 60e3) return;
+    if (Sync._avisoHora || !mx) return; const d = new Date(Conv.base(mx)); if (isNaN(d) || d.getTime() - Date.now() < 10 * 60e3) return;
     Sync._avisoHora = true;
     toast('La fecha y hora de este teléfono no coincide con la de otro de los que trabajan compartido (más de 10 minutos). Poné «Fecha y hora automática» en todos: así los cambios se ordenan bien.', 'bad', 9000);
   },
@@ -9240,7 +9244,7 @@ const AddXl = {
     it.ingresos = AddXl.union(c.ingresos, f.ingresos); it.salidas = AddXl.union(c.salidas, f.salidas, 500); it.pedLog = AddXl.union(c.pedLog, f.pedLog, 150); it.ppHist = AddXl.union(c.ppHist, f.ppHist, 200); if ((c.loteEd && c.loteEd.length) || (f.loteEd && f.loteEd.length)) it.loteEd = AddXl.union(c.loteEd, f.loteEd, 200); /* 3.3.0 */
     if (!it.creadoPor && f.creadoPor) it.creadoPor = f.creadoPor;
     if (it.ppInicial == null && f.ppInicial != null) { it.ppInicial = f.ppInicial; it.ppInicialOrigen = f.ppInicialOrigen; }
-    it._ts = ts;
+    it._ts = ts; Conv.cocer(it);
     it.modificadoEn = [c.modificadoEn, f.modificadoEn].filter(Boolean).sort().pop() || c.modificadoEn;
     { const ma = String(c.modificadoEn || ''), mb = String(f.modificadoEn || ''), mp = mb > ma ? f.modificadoPor : ma > mb ? c.modificadoPor : [c.modificadoPor, f.modificadoPor].filter(Boolean).sort().pop(); if (mp) it.modificadoPor = mp; else delete it.modificadoPor; }
     const n = k => (it[k] || []).length - (c[k] || []).length;
@@ -9266,6 +9270,8 @@ const AddXl = {
     Object.keys(md.dias).forEach(k => md.dias[k].it.forEach(x => { if (!x.h && primer.has(x.id + '|' + k)) { x.h = true; x.at = primer.get(x.id + '|' + k); n++; } }));
     return { md, n };
   },
+  /* 4.0: un ítem que llega por primera vez no trae los registros que ya se corrigieron o borraron */
+  vivos(f, tomb) { const g = Object.assign({}, f); ['ingresos', 'salidas', 'pedLog', 'ppHist', 'loteEd'].forEach(k => { if (Array.isArray(g[k]) && g[k].some(x => x && tomb[x.id])) g[k] = g[k].filter(x => x && !tomb[x.id]); }); return g; },
   mergeCustom(base, fc, tomb) {
     const cg = JSON.parse(JSON.stringify(base || { list: [], done: {} })); let n = 0;
     if (fc && Array.isArray(fc.list)) { fc.list.forEach(g => { if (!tomb[g.id] && !cg.list.some(x => x.id === g.id)) { cg.list.push(g); n++; } }); Object.keys(fc.done || {}).forEach(k => { if (!(k in cg.done)) { cg.done[k] = fc.done[k]; n++; } }); }
@@ -9289,7 +9295,7 @@ const AddXl = {
     (m.items || []).forEach(f => {
       if (tomb[f.id] || tomb[f.grupoId]) return;
       const c = iCur.get(f.id);
-      if (!c) { if (!gOk(f.grupoId)) return; const o = f.orden || ++oI; p.items.push(Object.assign({}, f, { orden: o })); p.inc.push({ f: Object.assign({}, f, { orden: o }), nuevo: true }); p.nI++; return; }
+      if (!c) { if (!gOk(f.grupoId)) return; f = AddXl.vivos(f, tomb); const o = f.orden || ++oI; p.items.push(Object.assign({}, f, { orden: o })); p.inc.push({ f: Object.assign({}, f, { orden: o }), nuevo: true }); p.nI++; return; }
       const r = AddXl.mergeItem(c, f, gOk); if (r.changed) { p.items.push(r.it); p.inc.push({ f }); p.nIu++; }
       p.nIng += r.nIng; p.nRet += r.nRet; p.nPed += r.nPed;
     });
@@ -9325,11 +9331,11 @@ const AddXl = {
       AddXl._tomb = p.tomb || null; try {
       await Stamp.quiet(() => DB.tx(['grupos', 'items', 'historial', 'meta'], 'readwrite', t => {
         const gs = t.objectStore('grupos'), is = t.objectStore('items'), hs = t.objectStore('historial');
-        p.grupos.forEach(g => gs.put(g)); p.gruposUpd.forEach(g => gs.put(g));
+        p.grupos.forEach(g => gs.put(g)); p.gruposUpd.forEach(g => { gs.get(g.id).onsuccess = t.g(e => { const c = e.target.result; gs.put(c ? AddXl.mergeGrupo(c, g).g : g); }); });
         const gOk = () => true;
         p.inc.forEach(({ f, nuevo }) => { is.get(f.id).onsuccess = t.g(e => { const c = e.target.result; if (!c) { if (nuevo) is.put(f); return; } const r = AddXl.mergeItem(c, f, gOk); let it = r.changed ? r.it : null;
           if (p.fixC) { const x = it || JSON.parse(JSON.stringify(c)); if (p.fixC(x)) it = x; } if (it) is.put(it); }); });
-        (p.fixPut || []).forEach(x => is.put(x));
+        (p.fixPut || []).forEach(x => { is.get(x.id).onsuccess = t.g(e => { const c = e.target.result; if (c && p.fixC(c)) is.put(c); }); }); /* 4.0: sobre lo que hay en la base en ese momento */
         p.historial.forEach(h => hs.put(h)); (p.delH || []).forEach(id => hs.delete(id));
         p.del.forEach(id => { is.delete(id); hs.index('itemId').openKeyCursor(IDBKeyRange.only(id)).onsuccess = t.g(e => { const c = e.target.result; if (c) { hs.delete(c.primaryKey); c.continue(); } }); });
         p.delG.forEach(id => gs.delete(id));
@@ -9342,7 +9348,7 @@ const AddXl = {
         if (ids.size) await Stamp.quiet(() => DB.tx(['items', 'historial'], 'readwrite', t => {
           const is = t.objectStore('items'), hs = t.objectStore('historial');
           ids.forEach(id => { is.get(id).onsuccess = t.g(e => { const it = e.target.result; if (!it) return;
-            hs.index('itemId').openCursor(IDBKeyRange.only(id)).onsuccess = t.g(e2 => { const c = e2.target.result; if (!c) return; if (c.value.grupoId !== it.grupoId) { const v = c.value; v.grupoId = it.grupoId; c.update(v); } c.continue(); }); }); });
+            hs.index('itemId').openCursor(IDBKeyRange.only(id)).onsuccess = t.g(e2 => { const c = e2.target.result; if (!c) return; { const v = c.value, g = v.grupoId !== it.grupoId; if (g) v.grupoId = it.grupoId; if (Conv.hrec(v, it) || g) c.update(v); } c.continue(); }); }); });
         })); }
       Metas.data = mm.md; CustomGoals.data = cc.cg; if (p.tombCh) Tomb.v = p.tomb;
       await Repo.load(); await Repo.migrateQR(); await Analytics.load(); await Repo.sweepExpired();
@@ -14634,7 +14640,7 @@ function openContext(kind, id) {
   }
   const it = Repo.item(id); if (!it) return;
   const base = [{ act: 'contar', id, icon: ICON.target, label: 'Contar' }, { act: 'ctx-ingreso', id, icon: ICON.down, label: 'Llegó mercadería' }, { act: 'ctx-retiro', id, icon: ICON.up, label: 'Registrar retiro' }, { act: 'ctx-history', id, icon: ICON.clock, label: 'Ver ficha e historial' }, { act: 'ctx-qr', id, icon: ICON.qr, label: 'Código QR' }];
-  const admR = adm ? [{ act: 'provs-edit', id, icon: ICON.truck, label: 'Proveedores y sus códigos' }, it.inactivo ? null : { act: 'ctx-anticipada', id, icon: ICON.cart, label: it.pedir && it.pedir.anticipada ? 'Editar compra anticipada' : it.pedir ? 'Ya está en «Realizar pedidos»' : 'Comprar anticipado (agregar a compras)' }, { act: 'ctx-edit-item', id, icon: ICON.edit, label: 'Editar ítem' }, { act: 'ctx-move-item', id, icon: ICON.swap, label: 'Mover a otro grupo' }, it.inactivo ? { act: 'ctx-activo', id, icon: ICON.check, label: 'Activar (vuelve al control)' } : { act: 'ctx-activo', id, icon: ICON.clock, label: 'Desactivar (fuera de temporada)' }, { act: 'ctx-delete-item', id, icon: ICON.trash, label: 'Eliminar ítem', cls: 'danger' }] : [];
+  const admR = adm ? [{ act: 'provs-edit', id, icon: ICON.truck, label: 'Proveedores y sus códigos' }, it.inactivo ? null : { act: 'ctx-anticipada', id, icon: ICON.cart, label: it.pedir && it.pedir.anticipada ? 'Editar compra anticipada' : it.pedir ? 'Ya está en «Realizar pedidos»' : 'Comprar anticipado (agregar a compras)' }, { act: 'ctx-edit-item', id, icon: ICON.edit, label: 'Editar ítem' }, { act: 'ctx-unidad', id, icon: ICON.layers, label: 'Cambiar la unidad y convertir el historial' }, { act: 'ctx-move-item', id, icon: ICON.swap, label: 'Mover a otro grupo' }, it.inactivo ? { act: 'ctx-activo', id, icon: ICON.check, label: 'Activar (vuelve al control)' } : { act: 'ctx-activo', id, icon: ICON.clock, label: 'Desactivar (fuera de temporada)' }, { act: 'ctx-delete-item', id, icon: ICON.trash, label: 'Eliminar ítem', cls: 'danger' }] : [];
   ctxSheet(ESC(it.descripcion), (it.inactivo ? base.slice(3) : base).concat(admR.filter(Boolean)));
 }
 
@@ -17277,7 +17283,7 @@ const NubeSync = {
       NubeSync.aplicando++; try { n = await Sync.combinar(m); } finally { NubeSync.aplicando--; }
     }
     for (const c of cfgs) { NubeSync.aplicando++; try { if (await NubeSync.combinarCfg(c)) n++; } finally { NubeSync.aplicando--; } }
-    if (Nube.rol() === 'operador' && itI.size) await NubeSync.autoridad(Array.from(itI.values()));
+    if (Nube.rol() === 'operador' && itI.size && !Nube.v.p2) await NubeSync.autoridad(Array.from(itI.values()));
     if (mx > (Nube.v.cursor || 0)) { Nube.v.cursor = mx; NubeSync.guardarNube(); }
     await NubeSync.actualizarHuellas(tocados, remV);
     if (n) { Sync.refrescar(); NubeSync.pintar(); }
@@ -17306,15 +17312,14 @@ const NubeSync = {
   },
   /* Operador: la configuración de los artículos la manda el espacio (sus recálculos automáticos no la pisan) */
   async autoridad(remotos) {
-    const est = new Set(NubeSync.ESTADO.concat(['id', '_ts', 'modificadoEn'])), puts = [];
-    remotos.forEach(r => { if (!r || !r.id) return; const c = Repo.item(r.id); if (!c) return; const it = JSON.parse(JSON.stringify(c)), ts = Object.assign({}, it._ts || {}); let ch = false;
+    /* 4.0: sobre lo que hay en la base en ese momento, dentro de la misma transacción. Antes se partía de la copia en pantalla y, si justo se había registrado un retiro o un conteo, se borraba de ese teléfono */
+    const est = new Set(NubeSync.ESTADO.concat(['id', '_ts', 'modificadoEn'])), puts = [], uno = (r, c, s) => { if (!c) return; const it = c, ts = Object.assign({}, it._ts || {}); let ch = false;
       Object.keys(r).forEach(k => { if (est.has(k)) return; if (JSON.stringify(it[k]) !== JSON.stringify(r[k])) { it[k] = r[k]; ch = true; } });
       Object.keys(it).forEach(k => { if (!est.has(k) && !(k in r)) { delete it[k]; ch = true; } });
       Object.entries(r._ts || {}).forEach(([k, t]) => { if (!est.has(k) && ts[k] !== t) { ts[k] = t; ch = true; } });
       Object.keys(ts).forEach(k => { if (!est.has(k) && !(r._ts && k in r._ts)) { delete ts[k]; ch = true; } });
-      if (ch) { it._ts = ts; puts.push(it); } });
-    if (!puts.length) return 0;
-    NubeSync.aplicando++; try { await Stamp.quiet(() => DB.tx('items', 'readwrite', t => { const s = t.objectStore('items'); puts.forEach(x => s.put(x)); })); await Repo.load(); await Analytics.load(); } finally { NubeSync.aplicando--; }
+      if (ch) { it._ts = ts; puts.push(it); s.put(it); } }, l = remotos.filter(r => r && r.id); if (!l.length) return 0;
+    NubeSync.aplicando++; try { await Stamp.quiet(() => DB.tx('items', 'readwrite', t => { const s = t.objectStore('items'); l.forEach(r => { s.get(r.id).onsuccess = t.g(e => uno(r, e.target.result, s)); }); })); if (!puts.length) return 0; await Repo.load(); await Analytics.load(); } finally { NubeSync.aplicando--; }
     return puts.length; /* las huellas quedan como estaban: la próxima conciliación confirma */
   },
   /* un registro queda «sincronizado» solo si lo de este teléfono es igual a lo de la nube (si el usuario justo guardó algo
@@ -17424,7 +17429,7 @@ const NubeSync = {
     if (!Nube.activa()) return; NubeSync.ok = true;
     if (!NubeSync.iv) {
       NubeSync.iv = setInterval(() => { if (!Nube.activa() || document.visibilityState !== 'visible') return;
-        if (Date.now() - NubeSync._reab > 30 * 60e3 && NubeSync.subs.length) { NubeSync.cerrar(); } /* la escucha se renueva cada tanto (no acumula) */
+        if (Date.now() - NubeSync._reab > 12 * 36e5 && NubeSync.subs.length) { NubeSync.cerrar(); } /* la escucha se renueva cada tanto (no acumula) */
         if (NubeOps.cuenta.pendiente || !NubeSync.subs.length || Date.now() - (NubeSync._cv || 0) > 15 * 60e3) NubeSync.run('periodica').catch(e => console.error(e)); }, 90000);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') NubeSync.later(600); });
       window.addEventListener('online', () => { NubeSync.later(800); NubeSync.pintar(); });
@@ -17600,7 +17605,7 @@ const NubeEsp = {
     if (!w.existe || w.d.estado !== 'activo') throw new UserError('Ese espacio ya no está disponible.');
     await NubeEsp.vincularDispositivo(ws, m.d.rol);
     await NubeEsp.pausarMS('pasó a la nube de GSA');
-    Nube.v = { ws, wsNombre: w.d.nombre || nombre, rol: m.d.rol, uid: NubeAuth.uid(), email: NubeAuth.email(), modo: 'nube', desde: U.localISO(), epoca: { id: w.d.epoca.id, at: w.d.epoca.at }, migr: { estado: 'unir', at: U.localISO() }, cursor: 0, permisos: w.d.permisos || null, recordar: false };
+    Nube.v = { ws, wsNombre: w.d.nombre || nombre, rol: m.d.rol, uid: NubeAuth.uid(), email: NubeAuth.email(), modo: 'nube', desde: U.localISO(), epoca: { id: w.d.epoca.id, at: w.d.epoca.at }, migr: { estado: 'unir', at: U.localISO() }, cursor: 0, permisos: w.d.permisos || null, recordar: false, p2: Pkt.marca(w.d.version) }; /* 4.0 */
     await Nube.save(); await NubeOps.vaciar(); NubeOps.hash = {}; await Meta.set('nubeHash', {}); await Meta.set('nubeInicio', { elegido: 'nube', at: U.localISO() });
     return Nube.v;
   },
@@ -19130,7 +19135,7 @@ const Provs = {
   NubeSync.encolar = function (l) { enc(l); clearTimeout(NubeSync.bufT); NubeSync.bufT = setTimeout(() => NubeSync.aplicarBuf().catch(e => console.error(e)), 200); };
   /* al volver a la app o recuperar Internet: se renueva la escucha (los celulares la cortan en segundo plano) */
   let oculto = 0;
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') oculto = Date.now(); else if (oculto && Date.now() - oculto > 60000 && Nube.activa() && NubeSync.ok) { NubeSync.cerrar(); NubeSync.later(300); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') oculto = Date.now(); else if (oculto && Date.now() - oculto > 60000 && Nube.activa() && NubeSync.ok) { if (Date.now() - oculto > 25 * 60e3) NubeSync.cerrar(); else if (NubeSync.subs.length) window.dispatchEvent(new Event('online')); /* 4.0: hasta 25 minutos la escucha se reanuda donde estaba, sin volver a cobrarla */ NubeSync.later(300); } });
   setInterval(() => { if (Nube.activa() && NubeSync.ok && document.visibilityState === 'visible' && (NubeOps.cuenta.pendiente || !NubeSync.subs.length)) NubeSync.run('periodica').catch(e => console.error(e)); }, 30000);
 
   /* ================= respaldos automáticos ================= */
@@ -21769,7 +21774,7 @@ const CambioUni = {
     if (!it || nueva == null || nueva === Q.uni(it) || !CambioUni.tieneHist(it) || CambioUni._sin) return u0(id, patch);
     const de = Q.uni(it), r = await CambioUni.preguntar(it, nueva); if (!r) throw new UserError('No se cambió la unidad.');
     const out = await u0(id, patch);
-    if (r.f && r.f !== 1) { await CambioUni.convertir(id, r.f, de, nueva); toast(`Convertido: 1 ${Q.U[de][0]} = ${Q.f(r.f)} ${Q.U[nueva][1]} en todo el historial`, 'ok', 4500); }
+    if (r.a) { await CambioUni.convertir(id, r.a, r.b, nueva, de); toast(`Convertido: ${Q.fe(r.a)} ${Conv.nom(nueva, r.a)} = ${Q.fe(r.b)} ${Conv.nom(de, r.b)} en todo el historial`, 'ok', 4500); }
     return out;
   };
 })();
@@ -22424,7 +22429,7 @@ const PPEvid = {
   CAMPOS: ['prioridad', 'plazoRep', 'consumoBase', 'cobertura', 'coberturaDias', 'proveedor', 'loteMin', 'multiplo', 'ppAuto', 'esporadico'],
   cambioDesde(it, desde) {
     const ts = it._ts && typeof it._ts === 'object' ? it._ts : {};
-    if (PPEvid.CAMPOS.some(k => typeof ts[k] === 'string' && Date.parse(ts[k]) > desde)) return true;
+    if (PPEvid.CAMPOS.some(k => typeof ts[k] === 'string' && Date.parse(Conv.base(ts[k])) > desde)) return true;
     return Flow.list(it).some(x => Date.parse(x.at) > desde);
   },
   /* ¿se puede subir el P.P. guardado? */
@@ -22481,6 +22486,359 @@ const PPEvid = {
     return t;
   };
 })();
+
+/* =====================================================================
+   GSA 4.0 · CAMBIAR LA UNIDAD DE UN ÍTEM CON TODO SU HISTORIAL (kg → baldes de 20 L)
+   ---------------------------------------------------------------------
+   El ítem guarda la cadena de conversiones: uconv = [{ v, a, b, de, u, at, por }]  («a» de la unidad nueva son «b» de la anterior).
+   Cada cantidad sabe con qué versión de la unidad se cargó: los registros en «uv» (y su valor original en «o»), los datos del ítem en el
+   final de su marca de cambio («…~2»). Cada teléfono convierte por su cuenta a partir del valor original, así:
+     · se sincroniza un solo cambio, tenga el ítem 5 registros o 500;
+     · lo que un teléfono sin conexión cargó en la unidad vieja se convierte solo cuando llega;
+     · volver a la unidad anterior devuelve los registros exactos.
+   ===================================================================== */
+const Conv = {
+  LISTAS: { salidas: ['cant'], ingresos: ['cant', 'saldo'], pedLog: ['cant'], ppHist: ['antes', 'nuevo'], loteEd: ['cant'], lotes: ['cant'] },
+  DATO: ['esperada', 'ppInicial', 'ppOcasAntes', 'loteMin', 'multiplo', 'consumoBase', 'precio', 'valorUnit', 'real', 'pedir', 'pedidoEn', 'pedidoFaltan', 'pedidoTotal', 'pedidoParcialEn', 'pedidoUltEn', 'sugNo', 'pedNo', 'aplazadoHasta', 'noComp'],
+  sucio: false, num: x => typeof x === 'number' && isFinite(x),
+  n(it) { const l = it && it.uconv; return Array.isArray(l) && l.length ? l[l.length - 1].v : 0; },
+  ver(t) { const m = /~(\d+)$/.exec(String(t || '')); return m ? +m[1] : 0; }, base(t) { return String(t || '').replace(/~\d+$/, ''); },
+  fac(it, v) { let a = 1, b = 1; (it.uconv || []).forEach(c => { if (c.v > v) { a *= c.a; b *= c.b; } }); return [a, b]; },
+  x(q, f) { return Conv.num(q) ? Q.r(q * f[0] / f[1]) : q; }, ent(q, f) { return Conv.num(q) ? (q > 0 ? Math.max(1, Math.ceil(Q.r(q * f[0] / f[1]) - 1e-9)) : q) : q; },
+  dato(k, v, f) {
+    if (v == null) return v; if (k === 'esperada' || k === 'ppInicial' || k === 'ppOcasAntes' || k === 'loteMin' || k === 'multiplo') return Conv.ent(v, f); if (k === 'real' || k === 'pedidoFaltan' || k === 'pedidoTotal') return Conv.x(v, f);
+    const $ = y => Math.round(y * f[1] / f[0] * 1e6) / 1e6; if (k === 'valorUnit') return Conv.num(v) ? $(v) : v; if (typeof v !== 'object') return v; const o = JSON.parse(JSON.stringify(v));
+    if (k === 'consumoBase' && Conv.num(o.mes)) o.mes = Conv.x(o.mes, f); if (k === 'precio' && Conv.num(o.v)) o.v = $(o.v);
+    if (k === 'pedir') { ['faltan', 'sugerido'].forEach(z => { if (Conv.num(o[z])) o[z] = Conv.ent(o[z], f); }); if (o.anticipada && Conv.num(o.anticipada.pedida)) o.anticipada.pedida = Conv.ent(o.anticipada.pedida, f); }
+    if (k === 'noComp') ['stock', 'faltan'].forEach(z => { if (Conv.num(o[z])) o[z] = Conv.x(o[z], f); }); return o;
+  },
+  reg(x, ks, it) { const o = x.o, f = Conv.fac(it, o.v || 0); ks.forEach(k => { if (Conv.num(o[k])) x[k] = Conv.x(o[k], f); }); },
+  /* deja todo el ítem en su unidad actual; no hace nada si ya lo está */
+  cocer(it) {
+    const n = Conv.n(it); if (!n) return false; let ch = false;
+    Object.keys(Conv.LISTAS).forEach(L => (Array.isArray(it[L]) ? it[L] : []).forEach(x => { if (!x || (x.uv || 0) === n) return; const ks = Conv.LISTAS[L]; if (!x.o) { x.o = { v: x.uv || 0 }; ks.forEach(k => { if (Conv.num(x[k])) x.o[k] = x[k]; }); } Conv.reg(x, ks, it); x.uv = n; ch = true; }));
+    const ts = it._ts && typeof it._ts === 'object' ? it._ts : (it._ts = {});
+    Conv.DATO.forEach(k => { if (it[k] == null && !ts[k]) return; const v = Conv.ver(ts[k]); if (v >= n) return; if (it[k] != null) it[k] = Conv.dato(k, it[k], Conv.fac(it, v)); ts[k] = (Conv.base(ts[k]) || '0') + '~' + n; ch = true; });
+    return ch;
+  },
+  /* lo que el usuario guarda en este teléfono ya está en la unidad actual */
+  propio(x, ks, it, n) { if (!x) return; if (x.o && (x.uv || 0) === n) { const y = { o: x.o }; Conv.reg(y, ks, it); if (ks.every(k => !Conv.num(x.o[k]) || y[k] === x[k])) return; } x.uv = n; delete x.o; },
+  local(it) { const n = Conv.n(it); if (n) Object.keys(Conv.LISTAS).forEach(L => (Array.isArray(it[L]) ? it[L] : []).forEach(x => Conv.propio(x, Conv.LISTAS[L], it, n))); },
+  hlocal(h) { const it = h && Repo.item(h.itemId), n = Conv.n(it); if (n) Conv.propio(h, ['real'], it, n); },
+  /* un control del historial */
+  hrec(h, it) {
+    const n = Conv.n(it); if (!n || (h.uv || 0) === n) return false; if (!h.o) { h.o = { v: h.uv || 0 }; ['real', 'esperada', 'diferencia'].forEach(k => { if (Conv.num(h[k])) h.o[k] = h[k]; }); if (h.verif) h.o.verif = JSON.parse(JSON.stringify(h.verif)); if (h.editado) h.o.editado = JSON.parse(JSON.stringify(h.editado)); }
+    const f = Conv.fac(it, h.o.v || 0); if (Conv.num(h.o.real)) h.real = Conv.x(h.o.real, f); if (Conv.num(h.o.esperada)) h.esperada = Conv.ent(h.o.esperada, f); if (Conv.num(h.real) && Conv.num(h.esperada)) h.diferencia = Q.r(h.real - h.esperada);
+    if (h.o.verif) { const v = h.verif = JSON.parse(JSON.stringify(h.o.verif)); ['escrito', 'e'].forEach(k => { if (Conv.num(v[k])) v[k] = Conv.x(v[k], f); }); if (Array.isArray(v.reconteo)) v.reconteo = v.reconteo.map(y => Conv.x(y, f)); }
+    if (h.o.editado) { const e = h.editado = JSON.parse(JSON.stringify(h.o.editado)); if (e.antes && Conv.num(e.antes.real)) e.antes.real = Conv.x(e.antes.real, f); } h.uv = n; return true;
+  },
+  /* como está en la nube (sin convertir): para comparar sin tener que volver a subir el historial */
+  crudo(h) { if (!h || (!h.o && !h.uv)) return h; const r = Object.assign({}, h), o = h.o; delete r.o; if (o) { delete r.uv; Object.keys(o).forEach(k => { if (k === 'v') { if (o.v) r.uv = o.v; } else r[k] = o[k]; }); } return r; },
+  wrap(s, n, quieta) {
+    return new Proxy(s, { get(o, p) { if (p === 'put' || p === 'add') return (v, k) => { if (n === 'items') Conv.cocer(v); else if (quieta) Conv.sucio = true; else Conv.hlocal(v); return k === undefined ? o[p](v) : o[p](v, k); }; const x = o[p]; return typeof x === 'function' ? x.bind(o) : x; } });
+  },
+  async hist(ids) {
+    const l = S.items.filter(i => Conv.n(i) && (!ids || ids.includes(i.id))); Conv.sucio = false; if (!l.length) return 0; let n = 0;
+    await Conv.mudo(() => Stamp.quiet(() => DB.tx(['items', 'historial'], 'readwrite', t => { const hs = t.objectStore('historial'); l.forEach(it => { hs.index('itemId').openCursor(IDBKeyRange.only(it.id)).onsuccess = t.g(e => { const c = e.target.result; if (!c) return; const v = c.value; if (Conv.hrec(v, it)) { c.update(v); n++; } c.continue(); }); }); })));
+    return n;
+  },
+  /* la conversión no es un cambio más para subir registro por registro: alcanza con la del ítem */
+  mudo(fn) { NubeSync.aplicando++; try { return fn(); } finally { NubeSync.aplicando--; } },
+  txt(it) { const l = it && it.uconv; if (!Array.isArray(l) || !l.length) return ''; const c = l[l.length - 1]; return `${Q.fe(c.a)} ${Conv.nom(c.u, c.a)} = ${Q.fe(c.b)} ${Conv.nom(c.de, c.b)}`; },
+  nom(u, n) { const x = Q.U[u] || Q.U.u; return n === 1 ? x[0] : x[1]; },
+  /* unidades con nombre propio: «*balde de 20 L|baldes de 20 L|m» */
+  crear(txt) {
+    const s = String(txt || '').replace(/[^\p{L}\p{N} .,/²³%°-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); if (s.length < 2) throw new UserError('Escribí el nombre de la unidad, por ejemplo «balde de 20 L».'); const i = s.indexOf(' '), w = i < 0 ? s : s.slice(0, i), r = i < 0 ? '' : s.slice(i);
+    const ya = Object.keys(Q.U).find(k => U.norm(Q.U[k][0]) === U.norm(s) || U.norm(Q.U[k][1]) === U.norm(s)); if (ya) return ya;
+    const plu = /^(kg|g|l|ml|cc|cm|m|mm)$/i.test(w) || /s$/i.test(w) ? w : /[aeiouáéó]$/i.test(w) ? w + 's' : /ón$/i.test(w) ? w.slice(0, -2) + 'ones' : /z$/i.test(w) ? w.slice(0, -1) + 'ces' : /[a-zñ]$/i.test(w) ? w + 'es' : w; return `*${s}|${plu + r}|${/a$/i.test(w) ? 'f' : 'm'}`;
+  },
+  lista() { const s = new Set(); S.items.forEach(i => { if (i.unidad && i.unidad[0] === '*') s.add(i.unidad); (i.uconv || []).forEach(c => { [c.u, c.de].forEach(u => { if (u && u[0] === '*') s.add(u); }); }); }); return Array.from(s); }
+};
+(function () {
+  Object.assign(Q.U, { balde: ['balde', 'baldes', 'm', 1], lata: ['lata', 'latas', 'f', 1] }); const own = Q.U, memo = {}, de = k => { if (typeof k !== 'string' || k[0] !== '*') return undefined; if (!memo[k]) { const p = k.slice(1).split('|'); memo[k] = [p[0], p[1] || p[0], p[2] === 'f' ? 'f' : 'm', 1]; } return memo[k]; };
+  Q.U = new Proxy(own, { get: (t, k) => (k in t ? t[k] : de(k)), has: (t, k) => k in t || !!de(k) });
+  Q.opts = function (sel) { const l = Object.keys(own).concat(Conv.lista()); if (sel && !l.includes(sel) && Q.U[sel]) l.push(sel); return l.map(k => `<option value="${ESC(k)}"${k === sel ? ' selected' : ''}>${ESC(Q.U[k][1])}</option>`).join('') + '<option value="+">Otra… (balde de 20 L, lata de 4 kg)</option>'; };
+  AddXl.DATOS.push('uconv', 'ocasional', 'ppOcasAntes'); /* «ocasional» tampoco llegaba a los demás teléfonos */
+  const cl = AddXl.clave.bind(AddXl); AddXl.clave = x => cl(x && x.o ? Object.assign({}, x, x.o) : x);
+  const hu = NubeOps.huella.bind(NubeOps); NubeOps.huella = (rid, v) => hu(rid, v && rid.startsWith('h_') ? Conv.crudo(v) : v);
+  const lo = Repo.load.bind(Repo); Repo.load = async function () { await lo(); if (Conv.sucio) await Conv.hist(); };
+  /* una copia de Excel guarda las cantidades ya convertidas, sin la cadena: se toman en la unidad en la que está el ítem */
+  const pm = AddXl.planMerge.bind(AddXl); AddXl.planMerge = async function (prev) {
+    if (prev && prev.fileName && prev.model) { const M = prev.model; (M.items || []).forEach(f => { const c = Repo.item(f.id), n = Conv.n(c); if (!n || Conv.n(f) || Q.uni(f) !== Q.uni(c)) return; Object.keys(Conv.LISTAS).forEach(L => (f[L] || []).forEach(x => { if (!x.uv) x.uv = n; })); (M.historial || []).forEach(h => { if (h.itemId === f.id && !h.uv) h.uv = n; }); if (f._ts) Conv.DATO.forEach(k => { if (f._ts[k] && !Conv.ver(f._ts[k])) f._ts[k] += '~' + n; }); }); } return pm(prev);
+  };
+  /* «20 kg» en un remito de algo que ahora se cuenta en baldes: se convierte con la misma equivalencia */
+  const cv = Aprende.conv.bind(Aprende); Aprende.conv = function (prov, id, uk) { const r = cv(prov, id, uk); if (r) return r; const it = Repo.item(id), u = Aprende.UNIV[uk], l = (it && it.uconv) || []; if (u) for (let i = l.length - 1; i >= 0; i--) if (u[l[i].de] != null) { const f = Conv.fac(it, l[i].v - 1); return { factor: Math.round(u[l[i].de] * f[0] / f[1] * 1e6) / 1e6, como: 'universal' }; } return null; };
+  PED_TIPO.unidad = 'Cambio de unidad';
+})();
+Object.assign(CambioUni, {
+  /* ventana única: desde «Editar ítem» (nueva ya elegida) o desde el menú del ítem */
+  preguntar(it, nueva) {
+    const de = Q.uni(it), fija = nueva != null, est = Est.of(it), nH = (Analytics.H.get(it.id) || []).length, nM = (it.salidas || []).length + (it.ingresos || []).length;
+    const n = overlay(`<h3>Cambiar la unidad y convertir el historial</h3><p class="fn"><b>${ESC(it.descripcion)}</b><br>Hoy se mide en <b>${ESC(Q.U[de][1])}</b>${Conv.txt(it) ? ` (${ESC(Conv.txt(it))})` : ''}.</p><form autocomplete="off">
+      <label class="fld">Pasa a medirse en<select name="u">${fija ? `<option value="${ESC(nueva)}">${ESC(Q.U[nueva][1])}</option>` : '<option value="">Elegí la unidad…</option>' + Q.opts('').replace(new RegExp(`<option value="${de.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">[^<]*</option>`), '')}</select></label>
+      <div data-eq hidden><span class="fld" style="margin-bottom:.35rem">Equivalencia</span><div class="cu4"><input name="a" inputmode="decimal" data-dec value="1" aria-label="Cantidad de la unidad nueva"><b data-na></b><i>=</i><input name="b" inputmode="decimal" data-dec placeholder="?" aria-label="Cantidad de la unidad anterior"><b>${ESC(Q.U[de][1])}</b></div>
+      <div class="cu5" data-pv></div></div>
+      <div class="btnrow"><button class="btn primary" type="submit" disabled>${ICON.check} Convertir todo</button>${fija ? '<button class="btn outline" type="button" data-solo>Solo corregir el nombre, sin convertir</button>' : ''}<button class="btn ghost" type="button" data-act="layer-close">Cancelar</button></div></form>`, 'center');
+    return new Promise(res => {
+      let hecho = false; const fin = v => { if (!hecho) { hecho = true; res(v); } }; Layer.open(n, () => fin(null)); const f = n.querySelector('form'), eq = n.querySelector('[data-eq]'), pv = n.querySelector('[data-pv]'), ok = f.querySelector('[type=submit]');
+      const val = () => { const a = Q.num(Q.limpio(f.a.value, true)), b = Q.num(Q.limpio(f.b.value, true)), u = f.u.value; return u && u !== '+' && a > 0 && b > 0 ? { a, b, u } : null; };
+      const up = sug => { const u = f.u.value; eq.hidden = !u || u === '+'; if (eq.hidden) { ok.disabled = true; return; } n.querySelector('[data-na]').textContent = Q.U[u][f.a.value.trim() === '1' ? 0 : 1];
+        if (sug) { const k = CambioUni.CONOC[de + '>' + u], m = de === 'l' || de === 'kg' ? /(\d+(?:[.,]\d+)?)\s*(l|lts?|litros?|kg|kilos?)\b/i.exec(Q.U[u][0]) : null; if (k) { f.a.value = k >= 1 ? Q.fe(k) : '1'; f.b.value = k >= 1 ? '1' : Q.fe(1 / k); } else if (m && (/^k/i.test(m[2]) ? 'kg' : 'l') === de) { f.a.value = '1'; f.b.value = m[1].replace('.', ','); } n.querySelector('[data-na]').textContent = Q.U[u][f.a.value.trim() === '1' ? 0 : 1]; }
+        const v = val(); ok.disabled = !v; if (!v) { pv.innerHTML = `<p class="fn">Escribí a cuántos ${ESC(Q.U[de][1])} equivale. Vas a ver cómo queda antes de confirmar.</p>`; return; }
+        const F = [v.a, v.b], x = q => Q.fe(Conv.x(q, F)), fl = (t, p, q) => `<tr><td>${t}</td><td>${p}</td><td><b>${q}</b></td></tr>`, p0 = Money.precio(it), cb = it.consumoBase && it.consumoBase.mes;
+        pv.innerHTML = `<table><tr><th></th><th>${ESC(Q.U[de][1])}</th><th>${ESC(Q.U[v.u][1])}</th></tr>${est.stock != null ? fl('Stock', Q.fe(est.stock), x(est.stock)) : ''}${fl('Punto de pedido', Q.fe(it.esperada), Q.fe(Conv.ent(it.esperada, F)))}${cb ? fl('Consumo por mes', Q.fe(cb), x(cb)) : ''}${it.pedir ? fl('A pedir', Q.fe(it.pedir.faltan), Q.fe(Conv.ent(it.pedir.faltan, F))) : ''}${it.pedidoFaltan > 0 ? fl('Por llegar', Q.fe(it.pedidoFaltan), x(it.pedidoFaltan)) : ''}${it.loteMin > 1 ? fl('Lote mínimo', Q.fe(it.loteMin), Q.fe(Conv.ent(it.loteMin, F))) : ''}${it.multiplo > 1 ? fl('Múltiplo', Q.fe(it.multiplo), Q.fe(Conv.ent(it.multiplo, F))) : ''}${p0 ? fl('Precio (' + (p0.mon === 'ARS' ? 'AR$' : 'US$') + ')', Q.fe(p0.v), Q.fe(Math.round(p0.v * v.b / v.a * 100) / 100)) : ''}</table><p class="fn">Se convierten ${nH} ${U.plural(nH, 'conteo', 'conteos')} y ${nM} ${U.plural(nM, 'movimiento', 'movimientos')}, en todos los teléfonos. Si hace falta, se puede volver a la unidad anterior.</p>`; };
+      f.u.addEventListener('change', async () => { if (f.u.value === '+') await CambioUni.otra(f.u); up(true); }); ['a', 'b'].forEach(k => f[k].addEventListener('input', () => up()));
+      const so = n.querySelector('[data-solo]'); if (so) so.onclick = () => { fin({ solo: true }); Layer.close(n._h); };
+      f.addEventListener('submit', ev => { ev.preventDefault(); const v = val(); if (!v) return; fin(v); Layer.close(n._h); }); up(true);
+    });
+  },
+  /* pide el nombre de una unidad nueva y la deja elegida en la lista */
+  otra(sel) {
+    const n = overlay(`<h3>Unidad nueva</h3><form autocomplete="off"><label class="fld">¿Cómo se llama?<input name="n" maxlength="40" required placeholder="balde de 20 L"></label><p class="fn">En singular. Después aparece en la lista para los demás ítems.</p><div class="btnrow"><button class="btn primary" type="submit">Usar esta unidad</button><button class="btn ghost" type="button" data-act="layer-close">Cancelar</button></div></form>`, 'center');
+    return new Promise(res => { let u = null; Layer.open(n, () => { if (u) { if (!Array.from(sel.options).some(o => o.value === u)) sel.add(new Option(Q.U[u][1], u), sel.options[sel.options.length - 1]); sel.value = u; } else sel.selectedIndex = 0; if (sel.form && sel.form.dec && u) sel.form.dec.checked = true; res(u); }); const f = n.querySelector('form'); setTimeout(() => f.n.focus(), 60); f.addEventListener('submit', ev => { ev.preventDefault(); try { u = Conv.crear(f.n.value); Layer.close(n._h); } catch (e) { fail(e); } }); });
+  },
+  /* un teléfono con una versión anterior no sabe convertir su historial: se avisa antes */
+  async todosAlDia() {
+    if (!Nube.activa() || !Rol.dueno() || navigator.onLine === false) return true; let l = []; try { l = (await NubeFS.todos(`workspaces/${Nube.v.ws}/devices`, 300)).filter(d => d.d && d.d.estado === 'activo' && d.id !== Nube.dev && NubeFS.ms(d.d.ultimo) > Date.now() - 15 * 864e5 && Pkt.menor(d.d.version, '4.0.0')); } catch (_) { return true; }
+    return !l.length || confirmDialog({ title: 'Hay teléfonos sin actualizar', msg: `${l.map(d => `<b>${ESC(d.d.nombre || d.id)}</b>`).slice(0, 6).join(', ')} ${U.plural(l.length, 'tiene', 'tienen')} una versión anterior de GSA. Hasta que ${U.plural(l.length, 'se abra', 'se abran')} con Internet y se ${U.plural(l.length, 'actualice', 'actualicen')}, van a ver mezcladas las dos unidades.`, yes: 'Convertir igual' });
+  },
+  /* «a» de la unidad nueva equivalen a «b» de la que tenía */
+  async convertir(id, a, b, uni, de) {
+    Lock.free(); if (!(a > 0) || !(b > 0) || !isFinite(a / b)) throw new UserError('La equivalencia tiene que ser mayor que 0.'); const yo = typeof Quien !== 'undefined' ? Quien.nombre() : null, at = U.localISO(); let d0 = de;
+    await Stamp.quiet(() => DB.tx('items', 'readwrite', t => { const st = t.objectStore('items'); st.get(id).onsuccess = t.g(e => {
+      const it = e.target.result; if (!it) throw new UserError('El ítem ya no existe.'); d0 = de || Q.uni(it); const ts = it._ts = Object.assign({}, it._ts || {}); let v = Conv.n(it); Object.values(ts).forEach(x => { v = Math.max(v, Conv.ver(x)); }); Object.keys(Conv.LISTAS).forEach(L => (it[L] || []).forEach(x => { v = Math.max(v, x.uv || 0); })); v++;
+      const m = Stamp.now() + '~' + v; it.uconv = (it.uconv || []).concat([{ v, a, b, de: d0, u: uni, at, por: yo }]); if (uni === 'u') delete it.unidad; else it.unidad = uni; if (Q.U[uni][3]) it.dec = true; if (it.alerta) { delete it.alerta; ts.alerta = m; } ts.uconv = ts.unidad = ts.dec = m;
+      Conv.cocer(it); logPed(it, 'unidad', null, `${Q.fe(a)} ${Conv.nom(uni, a)} = ${Q.fe(b)} ${Conv.nom(d0, b)}`); it.pedLog[it.pedLog.length - 1].uv = v; it.modificadoEn = at; it.modificadoPor = yo; st.put(it); }); }));
+    await Repo.load(); await Conv.hist([id]);
+    let ch = false; Aprende.activa(Aprende.d.conv).forEach(x => { if (x.itemId !== id) return; x.antes = x.factor; x.factor = Math.round(x.factor * a / b * 1e6) / 1e6; x.interna = uni; x.mod = U.localISO(); ch = true; }); if (ch) await Aprende.save();
+    await Analytics.load(); Modelo._ver = (Modelo._ver || 0) + 1; try { await Modelo.revisar([id], { pp: false }); } catch (e) { console.error(e); }
+  }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.unisel !== undefined && t.value === '+') CambioUni.otra(t); });
+Object.assign(A, {
+  async 'ctx-unidad'(el) {
+    const it = Repo.item(el.dataset.id); Layer.closeTop(); if (!it || !(await Admin.pedir('Cambiar la unidad de un ítem es una tarea del administrador.'))) return; const de = Q.uni(it), r = await CambioUni.preguntar(it); if (!r || !r.u) return;
+    if (!(await CambioUni.todosAlDia())) return;
+    try { await CambioUni.convertir(it.id, r.a, r.b, r.u, de); render(); Sfx.ok(); toast(`Convertido: ${Q.fe(r.a)} ${Conv.nom(r.u, r.a)} = ${Q.fe(r.b)} ${Conv.nom(de, r.b)} en todo el historial`, 'ok', 4500); } catch (e) { fail(e); }
+  }
+});
+document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.cu4{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.7rem}.cu4 input{width:5.4rem;min-height:2.9rem;text-align:center;font:inherit;font-size:1.1rem;font-weight:700;border:2px solid var(--line);border-radius:14px;background:var(--surf);color:var(--ink);outline:0}.cu4 input:focus{border-color:var(--brand)}.cu4 i{font-style:normal;font-weight:800;font-size:1.15rem;opacity:.6}.cu5 table{width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:.5rem}.cu5 th{font-size:.74rem;text-align:right;font-weight:600;opacity:.65;padding:.25rem .3rem}.cu5 td{padding:.36rem .3rem;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.cu5 td:first-child{text-align:left}' }));
+
+/* =====================================================================
+   GSA 4.0 · NUBE POR PAQUETES: menos lecturas y escrituras, con la misma sincronización en vivo
+   ---------------------------------------------------------------------
+   Antes, un conteo leía 3 o 4 documentos en una transacción y escribía 6 o 7 (ítem, historial, metas y un registro de auditoría por
+   cada uno); después cada teléfono volvía a leer 3 o 4. Ahora:
+     · ep/{época}/pkt/{id}   PAQUETE: todo lo que cambió en una tanda (con su auditoría adentro) = 1 escritura, y 1 lectura por teléfono.
+     · ep/{época}/snap/…     FOTO: el inventario entero en 2 o 3 documentos, para que un teléfono nuevo no lea uno por registro.
+   No hace falta leer antes de escribir: cada teléfono combina lo que recibe con las reglas de siempre (cada dato gana por su propia marca, los
+   movimientos se suman, lo borrado no vuelve). Esa combinación da lo mismo en cualquier orden y aunque un paquete llegue dos veces.
+   Quién puede cambiar qué lo sigue verificando el servidor: un paquete «cfg» (artículos, grupos, ajustes) solo lo acepta de un supervisor o el
+   administrador; en uno «mov» (conteos, retiros, metas) los teléfonos ignoran cualquier cambio de configuración.
+   Convivencia: se enciende solo cuando están las reglas nuevas y todos los teléfonos en uso tienen la 4.0. Hasta entonces se trabaja igual que
+   antes, y los registros viejos se siguen escuchando unos días después del cambio por si alguno quedó atrás.
+   ===================================================================== */
+const Gasto = {
+  v: { d: '', l: 0, e: 0 }, hoy: () => new Date(Date.now() - 8 * 36e5).toISOString().slice(0, 10), /* el día de Firebase va de medianoche a medianoche del Pacífico */
+  k() { const h = Gasto.hoy(); if (Gasto.v.d !== h) { try { const x = JSON.parse(localStorage.getItem('gsa_gasto') || '{}'); Gasto.v = x.d === h ? x : { d: h, l: 0, e: 0 }; } catch (_) { Gasto.v = { d: h, l: 0, e: 0 }; } } return Gasto.v; },
+  l(n) { Gasto.k().l += n; Gasto.g(); }, e(n) { Gasto.k().e += n; Gasto.g(); }, g() { try { localStorage.setItem('gsa_gasto', JSON.stringify(Gasto.v)); } catch (_) { } }
+};
+const Pkt = {
+  VER: 'P2', MARGEN: 10000, TROZO: 450000, mx: {}, buz: [], veces: {}, propios: new Set(), sinReglas: 0,
+  on() { return !!(Nube.v && Nube.v.p2 && Nube.activa()); },
+  col(E, ws) { return `workspaces/${ws || Nube.v.ws}/ep/${E || Nube.v.epoca.id}/pkt`; }, snap(E, ws) { return `workspaces/${ws || Nube.v.ws}/ep/${E || Nube.v.epoca.id}/snap/`; },
+  /* la marca de activación viaja en el documento del espacio, que ya se escucha */
+  marca(ver) { const m = String(ver || '').match(/^P2:(\d+)/); return m ? +m[1] : 0; },
+  desde() { const v = Nube.v; if (v.cpE !== v.epoca.id) { v.cp = Pkt.mx[v.epoca.id] || 0; v.cpE = v.epoca.id; v.cpq = 0; NubeSync.guardarNube(); } return Math.max(0, v.cpq === v.cp ? v.cp : v.cp - Pkt.MARGEN); },
+  sano() { clearTimeout(Pkt.st); Pkt.st = setTimeout(() => { if (NubeSync.subs.length && navigator.onLine !== false && !Pkt.buz.length && Nube.v && Nube.v.cpq !== Nube.v.cp) { Nube.v.cpq = Nube.v.cp; NubeSync.guardarNube(); } }, 6000); },
+  /* ---------- armar y subir ---------- */
+  cfg: rid => /^(i|g|fc)_/.test(rid),
+  /* Qué hay que mandar de un registro. De un ítem van por separado sus datos («a») y sus movimientos («b»), y solo la parte cuyo contenido difiere
+     del último que se sabe que está en la nube. No se confía en qué campos dice haber cambiado la operación: si alguien guardó justo mientras
+     llegaban cambios de otro teléfono, eso no quedó anotado. La huella sale de lo mismo que se manda, leído una sola vez. */
+  hp: v => NubeU.h(NubeU.js(NubeOps.norm(v))),
+  async partes(rid) {
+    const v0 = await NubeOps.localAsync(rid); if (v0 == null) return { p: [], h: {} }; const v = JSON.parse(JSON.stringify(v0)), k = rid.slice(0, rid.indexOf('_')), id = rid.slice(rid.indexOf('_') + 1), h = { [rid]: NubeOps.huella(rid, v) };
+    if (k !== 'i') return { p: [[rid, v]], h }; const [a, b] = NubeSync.partir(v), ha = Pkt.hp(a), hb = Pkt.hp(b), p = [];
+    if (Nube.puede('articulos') && NubeOps.hash['a:' + id] !== ha) { p.push(['i_' + id, a]); h['a:' + id] = ha; } if (NubeOps.hash['b:' + id] !== hb) { p.push(['s_' + id, b]); h['b:' + id] = hb; } return { p, h };
+  },
+  op: o => ({ id: o.id, rid: o.rec, tipo: String(o.tipo || '').slice(0, 40), campos: (o.campos || []).slice(0, 40), v: String(o.v || '').slice(0, 2000), at: o.at, email: o.email || NubeAuth.email() }),
+  async subir() {
+    const ops = await NubeOps.lista('pendiente', 5000); if (!ops.length) return 0; const g = new Map(); ops.forEach(o => { if (!g.has(o.rec)) g.set(o.rec, []); g.get(o.rec).push(o); });
+    const lotes = []; let L = null; const nuevo = () => { L = { r: {}, o: [], h: {}, rids: [], priv: [], peso: 0, cfg: false }; lotes.push(L); }; nuevo(); const ahora = Date.now();
+    for (const [rid, l] of g) {
+      const k = rid.slice(0, rid.indexOf('_')); if ((k === 'g' && !Nube.puede('grupos')) || (k === 'fc' && !Nube.esSup()) || (k === 'priv' && !Nube.esAdmin())) { L.o0 = (L.o0 || []).concat(l); continue; }
+      /* cortacorriente: si una conciliación resubiera lo mismo sin parar, se frena en lugar de agotar el límite del día */
+      if (l.every(o => o.tipo === 'conciliación')) { const q = (Pkt.veces[rid] = (Pkt.veces[rid] || []).filter(t => ahora - t < 36e5)); if (q.length > 12) { console.warn('GSA: se frenó una resubida repetida', rid); L.o0 = (L.o0 || []).concat(l); continue; } q.push(ahora); }
+      if (k === 'priv') { const v = NubeOps.local(rid); if (v) { L.priv.push([rid, v]); L.h[rid] = NubeOps.huella(rid, v); } L.rids.push(rid); L.ops = (L.ops || []).concat(l); continue; }
+      const { p, h } = await Pkt.partes(rid), n = p.reduce((s, x) => s + JSON.stringify(x[1]).length + 40, 0) + l.reduce((s, o) => s + Math.min(2000, String(o.v || '').length) + 200, 0);
+      if (L.peso && L.peso + n > 600000) nuevo(); p.forEach(([r, v]) => { L.r[r] = v; if (Pkt.cfg(r) || (r.startsWith('x_') && Nube.esSup())) L.cfg = true; }); L.peso += n; Object.assign(L.h, h); L.rids.push(rid); L.ops = (L.ops || []).concat(l);
+      l.forEach(o => { if (o.tipo !== 'conciliación' && o.tipo !== 'reconciliar' && p.length) L.o.push(Pkt.op(o)); });
+    }
+    let hechos = 0;
+    for (const x of lotes) {
+      const W = [], n = Object.keys(x.r).length;
+      if (n) { const id = 'P' + Date.now().toString(36) + NubeU.azar(12); Pkt.propios.add(id); W.push({ op: 'set', p: Pkt.col() + '/' + id, d: { k: x.cfg ? 'cfg' : 'mov', j: JSON.stringify({ r: x.r, o: x.o }), n, u: NubeFS.ts(), by: NubeAuth.uid(), dev: Nube.dev } }); }
+      x.priv.forEach(([rid, v]) => W.push({ op: 'set', p: `workspaces/${Nube.v.ws}/priv/${rid.slice(5)}`, d: NubeSync.doc('priv', rid.slice(5), v) }));
+      if (W.length) { try { await NubeFS.lote(W); } catch (e) { if (NubeErr.tipo(e) === 'permiso') { await NubeSync.revisarAcceso(); } throw e; } }
+      Object.assign(NubeOps.hash, x.h); await NubeOps.marcar((x.ops || []).concat(x.o0 || []), { estado: 'confirmada', conf: Date.now(), err: null }); hechos += (x.ops || []).length;
+    }
+    NubeOps.guardarHash(); await NubeOps.contar(); return hechos;
+  },
+  /* Un usuario de almacén registra movimientos, pero no cambia la configuración de un artículo: los recálculos automáticos de su teléfono no la
+     tocan. Así lo suyo es siempre la combinación de lo que mandaron los supervisores, igual que en los demás. */
+  soloEstado(v, old) {
+    if (!v || !old || !Pkt.on() || Nube.puede('articulos')) return v; const est = Pkt._est || (Pkt._est = new Set(NubeSync.ESTADO.concat(['id', '_ts', 'modificadoEn']))), ts = Object.assign({}, v._ts || {}), to = old._ts || {};
+    Object.keys(v).forEach(k => { if (!est.has(k) && !(k in old)) delete v[k]; }); Object.keys(old).forEach(k => { if (!est.has(k)) v[k] = old[k]; });
+    Object.keys(ts).forEach(k => { if (!est.has(k) && !(k in to)) delete ts[k]; }); Object.keys(to).forEach(k => { if (!est.has(k)) ts[k] = to[k]; }); v._ts = ts; return v;
+  },
+  /* al pasar al modo nuevo (o si cambió su rol), un usuario de almacén toma una vez la configuración completa del espacio */
+  async alinear() {
+    if (!Pkt.on() || Nube.puede('articulos') || Pkt._ap) return; const c = Nube.v.p2 + '|' + Nube.v.epoca.id; if (Nube.v.p2al === c) return; Pkt._ap = true;
+    try { const l = await Pkt.todo(Nube.v.epoca.id); await NubeSync.autoridad(l.filter(d => d.d.k === 'i').map(d => NubeSync.parse(d.d))); Nube.v.p2al = c; NubeSync.guardarNube(); } catch (e) { console.warn('alinear', e); } finally { Pkt._ap = false; if (Pkt.buz.length) Pkt.llegan([]); }
+  },
+  /* ---------- recibir ---------- */
+  llegan(l) { l.forEach(d => { if (d && d.existe) Pkt.buz.push(d); }); Pkt.sano(); clearTimeout(Pkt.bt); Pkt.bt = setTimeout(() => Pkt.aplicar().catch(e => console.error(e)), 150); },
+  /* combina un valor con otro del mismo registro, sin tocar la base */
+  juntar(rid, a, b) {
+    const k = rid.slice(0, rid.indexOf('_')); if (a == null || b == null) { const x = a == null ? b : a; if (k === 'i' && x) Conv.cocer(x); return x; } if (k === 'i') return AddXl.mergeItem(a, b, () => true).it; if (k === 'g') return AddXl.mergeGrupo(a, b).g; if (k === 'm') return NubeSync.mergeDia(a, b); if (k === 'c') return AddXl.mergeCustom(a, b, {}).cg; return a;
+  },
+  leer(d) { let p = null; try { p = JSON.parse(d.d.j); } catch (e) { console.error('paquete dañado', d.id, e); } return p && p.r ? p : null; },
+  docs(r) { return Object.keys(r).map(rid => { const i = rid.indexOf('_'); return { id: rid, existe: true, d: { k: rid.slice(0, i), id: rid.slice(i + 1), j: JSON.stringify(r[rid]), h: null, u: 0, dev: '~' } }; }); },
+  async aplicar() {
+    if (Pkt._ap) return; if (!Pkt.buz.length) return; if (S.busy || UI.importing) { clearTimeout(Pkt.bt); Pkt.bt = setTimeout(() => Pkt.aplicar().catch(e => console.error(e)), 2500); return; } Pkt._ap = true;
+    try {
+      while (Pkt.buz.length) {
+        const l = Pkt.buz.splice(0).sort((a, b) => NubeFS.ms(a.d.u) - NubeFS.ms(b.d.u)); let i = 0;
+        try {
+          for (; i < l.length;) { const r = {}; let j = i, mx = 0; for (; j < l.length; j++) { const d = l[j]; const p = Pkt.propios.has(d.id) ? null : Pkt.leer(d), ks = p ? Object.keys(p.r) : []; if (ks.some(k => k in r)) break; if (p) ks.forEach(k => { const id = k.slice(k.indexOf('_') + 1); if (d.d.k !== 'cfg' && (Pkt.cfg(k) || (k.startsWith('x_') && (Repo.item(id) || Repo.group(id))))) return; if (/^f[ac]_/.test(k) && id === Nube.dev) return; r[k] = p.r[k]; }); mx = Math.max(mx, NubeFS.ms(d.d.u)); }
+            if (Object.keys(r).length) await Pkt.meter(r); Nube.v.np = (Nube.v.np || 0) + (j - i); if (mx > (Nube.v.cp || 0)) Pkt.cpm = Math.max(Pkt.cpm || 0, mx); i = j; }
+        } catch (e) { Pkt.buz.unshift(...l.slice(i)); throw e; }
+      }
+      /* la marca avanza solo si no quedó nada esperando a su artículo */
+      if (Pkt.cpm > (Nube.v.cp || 0)) { if (!NubeSync.buf.size) { Nube.v.cp = Pkt.cpm; NubeSync.guardarNube(); } else setTimeout(() => { if (Nube.v && !NubeSync.buf.size && Pkt.cpm > (Nube.v.cp || 0)) { Nube.v.cp = Pkt.cpm; NubeSync.guardarNube(); } }, 15000); }
+    } catch (e) { console.error('paquete', e); clearTimeout(Pkt.bt); Pkt.bt = setTimeout(() => Pkt.aplicar().catch(er => console.error(er)), 8000); } finally { Pkt._ap = false; }
+  },
+  async meter(r) {
+    const B = {}, base = rid => rid.startsWith('s_') ? 'i_' + rid.slice(2) : rid, Q = {}, pend0 = new Set((await NubeOps.lista('pendiente', 100000)).concat(await NubeOps.lista('local', 100000)).map(o => o.rec));
+    for (const rid of Object.keys(r)) { const b = base(rid); if (!(b in B)) { const v = await NubeOps.localAsync(b); B[b] = { v: v == null ? null : JSON.parse(JSON.stringify(v)), ok: !pend0.has(b) && (v == null || NubeOps.hash[b] === NubeOps.huella(b, v)) }; } if (rid.startsWith('i_') || rid.startsWith('s_')) { const q = Q[b] = Q[b] || {}; q[rid[0]] = r[rid]; } else Q[b] = r[rid]; }
+    const mias = ['fa_' + Nube.dev, 'fc_' + Nube.dev], limpias = []; if (Object.keys(r).some(k => /^f[ac]_/.test(k))) for (const x of mias) { if (!pend0.has(x) && NubeOps.hash[x] === NubeOps.huella(x, await NubeOps.localAsync(x))) limpias.push(x); }
+    await NubeSync.aplicar(Pkt.docs(r));
+    /* si el registro estaba sincronizado, lo que quedó es justo lo que hay en la nube: no hay nada que resubir. Si en el medio alguien tocó algo, la
+       comparación da distinta y la conciliación lo sube */
+    const pend = new Set((await NubeOps.lista('pendiente', 100000)).concat(await NubeOps.lista('local', 100000)).map(o => o.rec));
+    for (const b of Object.keys(B)) { const id = b.slice(2); if (b.startsWith('i_')) { delete NubeOps.hash['a:' + id]; delete NubeOps.hash['b:' + id]; } if (!B[b].ok || pend.has(b)) continue; const q = b.startsWith('i_') ? NubeSync.unir(Q[b].i || (B[b].v ? NubeSync.partir(JSON.parse(JSON.stringify(B[b].v)))[0] : null), Q[b].s || (B[b].v ? NubeSync.partir(JSON.parse(JSON.stringify(B[b].v)))[1] : null)) : Q[b], esp = Pkt.juntar(b, B[b].v, q), hay = await NubeOps.localAsync(b); if (hay != null && NubeOps.huella(b, hay) === NubeOps.huella(b, esp)) { NubeOps.hash[b] = NubeOps.huella(b, hay); if (b.startsWith('i_')) { const [x, y] = NubeSync.partir(JSON.parse(JSON.stringify(hay))); NubeOps.hash['a:' + id] = Pkt.hp(x); NubeOps.hash['b:' + id] = Pkt.hp(y); } } }
+    /* las metas del día se combinan en cada teléfono a su manera; lo que hace el usuario ya se anota como operación propia: acá no hay nada que resubir */
+    for (const x of Object.keys(B)) if (x.startsWith('m_') && !pend.has(x)) NubeOps.hash[x] = NubeOps.huella(x, await NubeOps.localAsync(x));
+    for (const x of limpias) if (!pend.has(x)) NubeOps.hash[x] = NubeOps.huella(x, await NubeOps.localAsync(x));
+    NubeOps.guardarHash();
+  },
+  /* ---------- todo el espacio: foto + lo posterior ---------- */
+  async paginas(col, desde, cb) { const out = []; let tras = null; for (let i = 0; i < 4000; i++) { const p = await NubeFS.pagina(col, desde || null, 400, 'u', tras); out.push(...p); if (cb) cb(out.length); if (p.length < 400) break; tras = p[p.length - 1]._raw; } return out; },
+  async foto(E, ws) { const h = await NubeFS.get(Pkt.snap(E, ws) + 'head'); if (!h.existe) return null; const t = []; for (let i = 0; i < h.d.n; i++) { const x = await NubeFS.get(Pkt.snap(E, ws) + `${h.d.v}-${i}`); if (!x.existe) return null; t.push(x.d.t); } try { return { l: JSON.parse(t.join('')), up: h.d.up, v: h.d.v }; } catch (e) { console.error('foto dañada', e); return null; } },
+  async todo(E, ws, cb) {
+    const M = new Map(), I = new Map(); let mxr = 0, mxp = 0; const f = await Pkt.foto(E, ws), poner = (rid, v, mov) => { const b = rid.startsWith('s_') ? 'i_' + rid.slice(2) : rid;
+      if (b.startsWith('i_')) { const x = I.get(b) || { i: null, s: null }, k = rid[0]; if (!x[k]) x[k] = v; else { const u = AddXl.mergeItem(NubeSync.unir(x.i, x.s), k === 'i' ? NubeSync.unir(v, x.s) : NubeSync.unir(x.i || { id: v.id }, v), () => true).it, [a, c] = NubeSync.partir(u); x[k] = k === 'i' ? a : c; } I.set(b, x); return; }
+      if (mov && Pkt.cfg(rid)) return; M.set(rid, Pkt.juntar(rid, M.get(rid), v)); if (/^f[ac]_/.test(rid)) M.set(rid, v); };
+    if (f) f.l.forEach(([rid, v]) => poner(rid, v));
+    const rec = await Pkt.paginas(`workspaces/${ws || Nube.v.ws}/ep/${E}/rec`, f ? f.up - 864e5 : null, cb); rec.forEach(d => { const v = NubeSync.parse(d.d); mxr = Math.max(mxr, NubeFS.ms(d.d.u)); if (v != null) poner(d.id, v); });
+    let pk = []; try { pk = await Pkt.paginas(Pkt.col(E, ws), f ? f.up - 6e4 : null, cb); } catch (e) { if (NubeErr.tipo(e) !== 'permiso') throw e; }
+    pk.forEach(d => { mxp = Math.max(mxp, NubeFS.ms(d.d.u)); const p = Pkt.leer(d); if (p) Object.keys(p.r).forEach(rid => { if (d.d.k !== 'cfg' && Pkt.cfg(rid)) return; if (d.d.k !== 'cfg' && rid.startsWith('x_') && (I.has('i_' + rid.slice(2)) || M.has('g_' + rid.slice(2)))) return; poner(rid, p.r[rid]); }); });
+    I.forEach((x, b) => { if (x.i) M.set(b, x.i); if (x.s) M.set('s_' + b.slice(2), x.s); }); if (!ws) { Pkt.mx[E] = Math.max(mxp, f ? f.up : 0); }
+    return Array.from(M, ([rid, v]) => { const i = rid.indexOf('_'); return { id: rid, existe: true, d: { k: rid.slice(0, i), id: rid.slice(i + 1), j: JSON.stringify(v), h: NubeU.h(NubeU.js(v)), u: mxr, dev: '~' } }; });
+  },
+  async sacarFoto(up) {
+    const l = (await NubeEsp.docsLocales(await NubeOps.todos())).filter(x => x.k !== 'priv').map(x => [x.k + '_' + x.id, x.v]), t = JSON.stringify(l), v = Date.now().toString(36) + NubeU.azar(4), P = []; for (let i = 0; i < t.length; i += Pkt.TROZO) P.push(t.slice(i, i + Pkt.TROZO)); const S0 = Pkt.snap(), h0 = await NubeFS.get(S0 + 'head');
+    if (h0.existe && h0.d.up >= up) { Nube.v.np = 0; return h0.d; }
+    for (let i = 0; i < P.length; i++) await NubeFS.lote([{ op: 'set', p: S0 + `${v}-${i}`, d: { t: P[i], by: NubeAuth.uid(), u: NubeFS.ts() } }]); const h = { v, n: P.length, up, by: NubeAuth.uid(), u: NubeFS.ts(), at: U.localISO() }; await NubeFS.lote([{ op: 'set', p: S0 + 'head', d: h }].concat(h0.existe ? Array.from({ length: h0.d.n }, (_, i) => ({ op: 'delete', p: S0 + `${h0.d.v}-${i}` })) : [])); Nube.v.np = 0; NubeSync.guardarNube(); return h;
+  },
+  limpio() { return NubeSync.estado === 'sincronizado' && !(NubeOps.cuenta.pendiente || NubeOps.cuenta.local || NubeOps.cuenta.rechazada) && !NubeSync.buf.size && !Pkt.buz.length && !S.busy && !UI.importing && NubeSync.subs.length; },
+  /* ---------- mantenimiento: encender el modo por paquetes y renovar la foto ---------- */
+  async cuidar() {
+    if (!Nube.activa() || navigator.onLine === false || !NubeAuth.user || Pkt._cu || Date.now() < (Pkt.prox || 0) || !Pkt.limpio()) return; Pkt._cu = true;
+    try {
+      if (!Pkt.on()) {
+        if (!(Nube.rol() === 'admin') || !Rol.dueno() || Date.now() - (Pkt.sinReglas || 0) < 6 * 36e5) return;
+        try { await NubeFS.pagina(Pkt.col(), null, 1); } catch (e) { if (NubeErr.tipo(e) === 'permiso') { Pkt.sinReglas = Date.now(); return; } throw e; }
+        const l = (await NubeFS.todos(`workspaces/${Nube.v.ws}/devices`, 300)).filter(d => d.d && d.d.estado === 'activo' && NubeFS.ms(d.d.ultimo) > Date.now() - 15 * 864e5), viejos = l.filter(d => d.id !== Nube.dev && Pkt.menor(d.d.version, '4.0.0')); Nube.v.p2falta = viejos.map(d => d.d.nombre); if (viejos.length) { Pkt.sinReglas = Date.now() - 5.5 * 36e5; return; }
+        /* este teléfono tiene todo lo del espacio: lo confirma contra la nube antes de sacar la foto */
+        const docs = await NubeSync.bajarTodo(Nube.v.epoca.id); NubeSync.encolar(docs.map(d => Object.assign({ existe: true }, d))); await NubeSync.aplicarBuf(); await NubeOps.conciliar(); await NubeOps.contar(); /* las metas del día se reparten distinto en cada teléfono: no son un faltante */ if ((await NubeOps.lista('pendiente', 1000)).some(o => !o.rec.startsWith('m_')) || NubeSync.buf.size) { Pkt.prox = Date.now() + 6e5; return; }
+        const up = Math.max(...docs.map(d => NubeFS.ms(d.d.u)), 1); await Pkt.sacarFoto(up); await NubeFS.lote([{ op: 'update', p: `workspaces/${Nube.v.ws}`, d: { version: `P2:${Date.now()}` } }]); toast('GSA empezó a trabajar con la nube nueva: gasta mucho menos y sigue en vivo.', 'ok', 6000);
+      } else if (Nube.esSup() && Nube.v.cpq === Nube.v.cp && (Nube.v.np || 0) >= (Rol.dueno() ? 250 : 500)) await Pkt.sacarFoto(Nube.v.cp);
+    } catch (e) { Pkt.prox = Date.now() + 6e5; console.warn('paquetes', e); } finally { Pkt._cu = false; }
+  },
+  menor(a, b) { const p = v => String(v || '0').split('.').map(Number); const [x, y] = [p(a), p(b)]; for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); return false; }
+};
+(function () {
+  /* contador de lo que usa este teléfono */
+  const F = NubeFS, w = (k, n) => { const f = F[k]; F[k] = async function () { const r = await f.apply(this, arguments); Gasto.l(Math.max(1, n(r))); return r; }; }; w('get', () => 1); w('pagina', r => r.length); w('donde', r => r.length); w('todos', r => r.length); w('contar', () => 1);
+  const lo = F.lote; F.lote = async function (l) { const r = await lo.apply(this, arguments); Gasto.e(l.filter(x => x.op !== 'delete').length); return r; };
+  const tx = F.tx; F.tx = function (fn) { return tx.call(F, async t => { let l = 0, e = 0; const r = await fn({ get: p => { l++; return t.get(p); }, set: (...a) => { e++; return t.set(...a); }, update: (...a) => { e++; return t.update(...a); } }); Gasto.l(l); Gasto.e(e); return r; }); };
+  const es = F.escuchar; F.escuchar = function (c, d, cb, er) { let p = true; return es.call(F, c, d, (l, q) => { if (!q) { Gasto.l(p ? Math.max(1, l.length) : l.length); p = false; } cb(l, q); }, er); }; const ed = F.escucharDoc; F.escucharDoc = function (p, cb, er) { return ed.call(F, p, s => { Gasto.l(1); cb(s); }, er); };
+
+  /* «sin ingresos» y «lista de ingresos vacía» son lo mismo: por esa diferencia un ítem se resubía sin haber cambiado. Al actualizar se
+     convierten las huellas guardadas de lo que ya estaba igual, para no resubir todo el inventario */
+  const vieja = NubeOps.norm.bind(NubeOps), nueva = v => { const o = vieja(v); if (o === v) return v; Object.keys(o).forEach(k => { if (o[k] == null || (Array.isArray(o[k]) && !o[k].length)) delete o[k]; }); return o; };
+  const ch = NubeOps.cargarHash.bind(NubeOps); NubeOps.cargarHash = async function () {
+    NubeOps.norm = vieja; await ch(); let n = 0; try { if ((await Meta.get('nubeHashV')) !== 2) { const L = [['i_', await DB.getAll('items')], ['g_', await DB.getAll('grupos')]]; for (const [p, l] of L) for (const v of l) { const r = p + v.id; if (NubeOps.hash[r] === NubeOps.huella(r, v)) { NubeOps.norm = nueva; NubeOps.hash[r] = NubeOps.huella(r, v); NubeOps.norm = vieja; n++; } } if (n) await Meta.set('nubeHash', NubeOps.hash); await Meta.set('nubeHashV', 2); } } catch (e) { console.warn('huellas', e); } NubeOps.norm = nueva;
+  };
+  NubeOps.norm = nueva;
+
+  /* subir y bajar */
+  const su = NubeSync.subir.bind(NubeSync); NubeSync.subir = async function () { return Pkt.on() ? Pkt.subir() : su(); };
+  const ba = NubeSync.bajarTodo.bind(NubeSync); NubeSync.bajarTodo = async function (E, cb) { return Nube.v && Nube.v.p2 ? Pkt.todo(E, null, cb) : ba(E, cb); };
+  /* escuchas: con paquetes alcanza con tres (paquetes, espacio y mi acceso); los registros viejos, solo los primeros días */
+  const ec = NubeSync.escuchar.bind(NubeSync); NubeSync.escuchar = function () {
+    if (!Pkt.on()) return ec(); NubeSync.cerrar(); const ws = Nube.v.ws, uid = NubeAuth.uid();
+    const er = tag => e => { console.warn('escucha ' + tag, e); const tp = NubeErr.tipo(e); NubeSync.cerrar(); if (tp === 'permiso') NubeSync.revisarAcceso().then(() => { if (!NubeSync.revocado && !NubeSync.desconectado) NubeSync.later(5000); NubeSync.pintar(); }).catch(() => { }); else NubeSync.later(tp === 'offline' ? 8000 : 15000); };
+    NubeSync.subs.push(F.escuchar(Pkt.col(), Pkt.desde(), l => Pkt.llegan(l), er('paquetes')));
+    if (Date.now() - Nube.v.p2 < 3 * 864e5) NubeSync.subs.push(F.escuchar(NubeSync.base().replace(/\/$/, ''), Nube.v.cursor || 0, l => NubeSync.encolar(l), er('registros')));
+    NubeSync.subs.push(F.escucharDoc(`workspaces/${ws}`, s => NubeSync.wsCambio(s).catch(e => console.error(e)), er('espacio')));
+    NubeSync.subs.push(F.escucharDoc(`workspaces/${ws}/members/${uid}`, s => NubeSync.miembro(s), er('miembro')));
+    if (Nube.esAdmin() && Date.now() - (Nube.v.privAt || 0) > 864e5) { Nube.v.privAt = Date.now(); NubeSync.subs.push(F.escuchar(`workspaces/${ws}/priv`, Nube.v.cursorPriv || 0, l => NubeSync.privados(l), er('cuentas'))); }
+    NubeSync._reab = Date.now();
+  };
+  const wc = NubeSync.wsCambio.bind(NubeSync); NubeSync.wsCambio = async function (s) {
+    const m = s && s.existe && s.d ? Pkt.marca(s.d.version) : 0; if (Nube.v && s && s.existe && (Nube.v.p2 || 0) !== m) { const era = Nube.v.p2; Nube.v.p2 = m; if (m && !era) { Nube.v.cpE = Nube.v.epoca.id; Nube.v.cp = Math.max(0, m - 6e5); Nube.v.cpq = 0; } NubeSync.guardarNube(); if (NubeSync.subs.length) { NubeSync.cerrar(); NubeSync.later(200); } } return wc(s);
+  };
+  /* el aviso de «este teléfono está vivo»: cada 6 horas o si cambió la versión (antes, 2 escrituras en cada apertura y cada 10 minutos) */
+  const la = NubeSync.latido.bind(NubeSync); NubeSync.latido = async function (f) { let k = {}; try { k = JSON.parse(localStorage.getItem('gsa_latido') || '{}'); } catch (_) { } if (!f && k.v === APP_VERSION && k.d === Nube.dev && k.ws === Nube.v.ws && Date.now() - k.t < 6 * 36e5) return; await la(true); try { localStorage.setItem('gsa_latido', JSON.stringify({ v: APP_VERSION, d: Nube.dev, ws: Nube.v.ws, t: Date.now() })); } catch (_) { } };
+  const ru = NubeSync._run.bind(NubeSync); NubeSync._run = async function (m) { const r = await ru(m); if (Pkt.on() && Nube.puede('articulos') && Nube.v.p2al) { Nube.v.p2al = null; NubeSync.guardarNube(); } if (NubeSync.estado === 'sincronizado') { Pkt.alinear(); clearTimeout(Pkt.ct); Pkt.ct = setTimeout(() => Pkt.cuidar(), 4000); } return r; };
+  setInterval(() => { if (document.visibilityState === 'visible') Pkt.cuidar(); }, 60000);
+  /* la auditoría reúne las operaciones viejas y las que viajan dentro de los paquetes */
+  const au = NubeEsp.auditoria.bind(NubeEsp); NubeEsp.auditoria = async function (n = 60) {
+    if (!Pkt.on()) return au(n); NubeEsp.admin(); const f = F.F(), r = await f.getDocs(f.query(F.col(Pkt.col()), f.orderBy('u', 'desc'), f.limit(n))); Gasto.l(Math.max(1, r.docs.length)); const l = [];
+    r.docs.map(s => F.snap(s)).forEach(d => { const p = Pkt.leer(d); if (p) (p.o || []).forEach(o => l.push(Object.assign({ k: o.rid.slice(0, o.rid.indexOf('_')), dev: d.d.dev, uid: d.d.by, u: d.d.u, uMs: F.ms(d.d.u) }, o))); }); return l.length < n ? l.concat(await au(n - l.length)) : l.slice(0, n);
+  };
+  const ar = Almacenes.resumen.bind(Almacenes); Almacenes.resumen = async function (ws, nombre) { const pg = F.pagina; let w = null; try { w = await F.get(`workspaces/${ws}`); } catch (_) { } if (!w || !w.existe || !Pkt.marca(w.d.version)) return ar(ws, nombre); const E = w.d.epoca.id, docs = await Pkt.todo(E, ws); F.pagina = async (c, ...a) => c === `workspaces/${ws}/ep/${E}/rec` ? docs.splice(0) : pg.call(F, c, ...a); try { return await ar(ws, nombre); } finally { F.pagina = pg; } };
+})();
+
+/* =====================================================================
+   GSA 4.0 · INGRESO EN LOS MISMOS PASOS QUE GTT: 1) cuenta de Google · 2) «¿Quién va a usar la app?» · 3) a trabajar
+   ===================================================================== */
+const G_SVG = '<svg class="ggl" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-2.800-.4-4H24v7.300h12c-.2 1.900-1.500 4.800-4.400 6.700l6.800 5.200C42.500 36 45 30.800 45 24.500z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-6.900-5.300c-1.800 1.300-4.300 2.200-7.600 2.200-5.800 0-10.700-3.800-12.500-9.100l-7 5.400C8.100 41 15.500 46 24 46z"/><path fill="#FBBC05" d="M11.500 28.500A13.600 13.600 0 0110.800 24c0-1.600.3-3.100.7-4.500l-7-5.500A22 22 0 002 24c0 3.600.9 7 2.400 10z"/><path fill="#EA4335" d="M24 10.400c4.100 0 6.900 1.800 8.500 3.300l6.200-6C34.900 4.100 29.900 2 24 2 15.500 2 8.100 7 4.500 14l7 5.500c1.800-5.300 6.700-9.100 12.500-9.100z"/></svg>';
+NubeUI.vBienvenida = function () {
+  const off = navigator.onLine === false, inv = NubeUI._inv;
+  return NubeUI.marco(`<p class="stq">${inv ? 'Te invitaron a GSA: entrá con tu cuenta de Google' : 'Entrá con tu cuenta de Google'}</p>
+    <p class="nbtx">${inv ? `Quedás adentro con la invitación ${ESC(inv.code)}.` : 'Varios teléfonos y personas comparten los mismos datos, en vivo. Cada uno sigue funcionando sin Internet.'}</p>
+    ${off ? `<p class="bk warn">Sin conexión: ${inv ? 'volvé a abrir el link cuando haya Internet.' : 'cuando haya Internet, entrá con Google desde Opciones → Nube y sincronización.'}</p>` : `<button class="ggb" data-act="nube-google">${G_SVG} Continuar con Google</button>${NubeAuth.err ? `<p class="bverr">${ESC(NubeAuth.err)}</p>` : ''}`}
+    ${inv ? '<button class="ggl2" data-act="nube-inv-no">No, gracias</button>' : '<button class="ggl2" data-act="nube-solo">Usar GSA solo en este teléfono</button>'}
+    <p class="nbnota">GSA no pide ni guarda tu contraseña de Google: el ingreso lo hace Google.</p>`);
+};
+viewStart = function () { // eslint-disable-line no-func-assign
+  const ult = UI.modoUlt, sp = Nube.vinculado() && Rol.base() === 'supervisor', clave = !Rol.esSup(), mail = NubeAuth.user ? NubeAuth.email() : '';
+  const card = (m, cls, ic, t, d, key) => `<button class="who ${cls}" data-act="modo-entrar" data-v="${m}"><span class="whoi">${ic}</span><span class="whob"><b>${t}</b><small>${d}</small>${ult && ult.m === m ? '<span class="chip neutral">Último uso</span>' : ''}</span><span class="whoc">${ICON.chev}</span>${key ? `<span class="whok">${ICON.key}</span>` : ''}</button>`;
+  return `<main class="start3"><div class="stbg"></div><div class="stin"><div class="stlogo">${GSA_SVG}</div><h1>GSA</h1><p class="stsub">Gestión de Stock Asistida · ${ESC(Nube.vinculado() && Nube.v.wsNombre ? Nube.v.wsNombre : 'Almacén')}</p><p class="stq">${saludo()}. ¿Quién va a usar la app?</p>
+    ${card('usuario', 'usuario', ICON.user, 'Usuario del almacén', 'Contar, recibir mercadería y registrar retiros. Pantallas simples, paso a paso.')}
+    ${card('admin', sp ? 'supervisor' : 'admin', ICON.crown, sp ? 'Supervisor' : 'Administrador', 'Todo lo anterior más pedidos, Excel, informes, precios, inteligencia y configuración.', clave)}
+    ${mail ? `<p class="ctast">${ESC(mail)} · <button data-act="nube-cuenta">Cambiar</button></p>` : ''}<p class="stv">Versión ${APP_VERSION} · se puede cambiar de modo en cualquier momento desde Opciones</p></div></main>`;
+};
+A['nube-cuenta'] = () => NubeUI.abrir(true);
+{
+  /* un paso menos al abrir: sigue conectado (o local, si así se eligió). Se cambia en Opciones → Nube. Solo pregunta si venció la sesión de Google */
+  const h0 = NubeUI.hoy.bind(NubeUI); NubeUI.hoy = async function () { const off = navigator.onLine === false || NubeArranque.red === 'offline'; if (!NubeAuth.user && !off) return h0(); return NubeUI.elegir(Nube.v.modo === 'local' ? 'local' : 'nube'); };
+}
+document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '.ggb{display:flex;align-items:center;justify-content:center;gap:.8rem;width:100%;min-height:3.6rem;border:0;border-radius:18px;background:#fff;color:#1F2A30;font:inherit;font-size:1.08rem;font-weight:700;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);cursor:pointer;margin:.4rem 0}.ggl{width:26px;height:26px}.ggl2{background:none;border:0;color:#CFE8E3;font:inherit;text-decoration:underline;min-height:2.8rem;width:100%;cursor:pointer}.ctast{color:#fff;opacity:.85;font-size:.86rem;margin:.4rem 0 0;overflow-wrap:anywhere}.ctast button{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;padding:.5rem .2rem;cursor:pointer}.who.supervisor .whoi{background:linear-gradient(135deg,#2B8A9A,#18505A)}.who.supervisor{animation-delay:.36s}' }));
 
 NubeUI.splash('Inicializando GSA');
 boot().then(() => { if (S.dbOk) return NubeArranque.correr(); }).catch(e => console.error(e)).finally(() => { Splash.hide(); NubeArranque.despues().catch(console.error).finally(() => Inicio.despues().catch(console.error)); });
