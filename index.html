@@ -121,6 +121,7 @@ body.noscroll .main{overflow:hidden}
 .gnote{margin:.1rem 0 .7rem;color:var(--mut);font-size:.9rem;word-break:break-word}
 .it.controlado .gnote{color:#0B4220}
 .fld .seg{margin-top:.3rem}
+.mkprev{display:grid;place-items:center;min-height:6.5rem;padding:.8rem;margin:.2rem 0 .7rem;background:#fff;border:2px solid var(--line);border-radius:14px;color:#6B7580}.mkprev img{max-width:100%;max-height:7rem;display:block}.mkpick{cursor:pointer;margin-bottom:.5rem}.mknota{margin-top:-.5rem}.dmsg .fld{text-align:left;margin-top:.9rem}.dmsg .fn,.dmsg .bk{text-align:left}
 .frw2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .frw{display:flex;gap:.4rem;align-items:stretch;margin-top:.25rem}.frw input{margin-top:0;flex:1 1 5rem;min-width:0}
 .fqb{flex:none;min-width:3rem;border:2px solid var(--line);border-radius:12px;background:var(--surf2);color:var(--ink);font:inherit;font-weight:700;font-size:.98rem}
@@ -1701,7 +1702,7 @@ html[data-easy="1"] .dc4artt b{font-size:1.12rem}html[data-easy="1"] .dc4num{fon
 <text class="spl-tx" x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></g></svg>
     <div class="spl-name">GSA</div>
     <div class="spl-sub">Gestión de Stock Asistida</div>
-    <div class="spl-ver">Almacén · versión 4.0.0</div>
+    <div class="spl-ver">Almacén · versión 4.0.1</div>
     <div class="spl-bar"><i></i></div>
     <div class="spl-msg" id="splmsg" aria-live="polite">Inicializando GSA</div>
   </div>
@@ -3543,7 +3544,7 @@ Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/L
 /* =====================================================================
    CONTROL DE STOCK — módulo núcleo
    ===================================================================== */
-const APP_VERSION = '4.0.0'; /* 4.0.0: nube por paquetes (1 escritura por tanda, 1 lectura por teléfono) y el mismo ingreso que GTT · 3.9.11: «Restablecer de fábrica» respeta los datos de GTT · 3.9.10: etiquetas del gráfico sin pisar puntos ni líneas · 3.9.9: cantidades a la vista con un decimal · 3.9.8: selección en Realizar pedidos (copiar los tildados y marcarlos juntos como pedidos) · 3.9.7: los pedidos con cantidad cambiada a mano salen de la lista si un conteo deja el stock sobre el P.P.; motivo en cada pedido; proyección en el gráfico · 3.9.6: frecuencia de conteo por grupo (reconfigura sus ítems sin romper la frecuencia inteligente) · 3.9.5: menos lecturas y escrituras en Firebase · 3.9.4: «Ya se pidió» queda en camino y, si aun con lo que viene el stock sigue en el punto de pedido, el ítem vuelve a «Realizar pedidos» con lo que falta (descontando lo pendiente de entrega) · 3.9.3: lector de remitos con memoria precargada, ítems ocasionales, panel del supervisor · 3.9.2: sesión con la cuenta de Google, administrador único, modo administrador con contraseña en cualquier teléfono, verificación de conteos dudosos · 3.9.1: frecuencia de conteo inteligente o fija por artículo, calendario que proyecta el punto de pedido y los cambios de consumo, metas autorreguladas, indicador de nube solo sin sincronizar · 3.9.0: usuarios con mail y contraseña para los tres roles, permisos por rol, autor en todos los registros, indicador de sincronización · 3.8.6: limpieza del historial con resumen, tiempos de entrega por proveedor, olas difuminadas · 3.8.5: lectura de remitos reforzada, sin Microsoft 365, conexión incluida, Actualizar, respaldos automáticos · 3.8.4: ordenar el almacén y varios proveedores por artículo · 3.8.3: pestaña Novedades del administrador · 3.8.2: metas por ingreso (2 días después de la fecha estimada y el día siguiente a un ingreso atrasado) · 3.8.1: nube más fácil (invitación con QR y link, crear en una pantalla, Excel a la nube) · 3.8.0: nube con Firebase (cuenta Google, espacios, invitaciones, roles, sincronización por registro con operaciones pendientes) · 3.7.2: tope de notificaciones en el teléfono (como mucho 3 seguidas y 1 h de pausa; la campana guarda todas) · 3.7.1: revisión del remito en tarjetas (artículo en la app, cómo lo llama el proveedor, cantidad a ingresar; todo editable en la tarjeta) · 3.7.0: revisión de fórmulas: un solo modelo de riesgo (binomial negativa y retiros de tamaño aleatorio, plazo log-normal, pedido demorado según la probabilidad de llegar, stock estimado con la parte registrada, P.P. de hoy con los días sin contar, objetivo = P.P. + ciclo sin reserva, detector único de golpes, consumo esporádico) · 3.6.0: modo Easy 3.0, opciones agrupadas con buscador, gráficos 3D y movimiento, indicador de remito conocido por artículo, confiabilidad de entregas y ficha del proveedor, lectura de remitos más fuerte y aprendizaje de las correcciones · 3.5.0: diseño para pantallas grandes, ayuda con recorridos guiados, asistente y panel completo · 3.4.0: lectura de remitos y facturas (OCR), aprendizaje de proveedores, artículos y unidades, recepción precargada, cantidades decimales · 3.3.1: el Excel guarda también las cuentas de administrador (huellas), todas las preferencias y el historial del dólar · 3.3.0: lotes y vencimientos, una alerta por artículo, centro de notificaciones y calendario de conteos · 3.2.0: analítica (predicción, anomalías, confiabilidad, fecha de quiebre, estacionalidad), presupuesto y gastos por grupo con gráficos circulares, panel ejecutivo, objetivos, simulador de abastecimiento, «Podrías adelantar compras». 3.1.0: varios administradores (contraseña con PBKDF2), cobertura propia por ítem, «No pedir» que vuelve solo, compras anticipadas, stock negativo sin recortes, alta rotación, auditoría matemática. 3.0.2: ícono de los grupos con todos los emojis (más de 1.900, en categorías, con buscador en español; muestra solo los que el teléfono puede dibujar). 3.0.1: interfaz nueva con modo usuario y modo administrador (pantalla de inicio que pregunta quién usa la app, cambio de modo en Opciones); navegación por secciones con botón central de escaneo; lector QR con la cámara en vivo (la foto queda como respaldo); ítems en tarjetas o en lista tipo tabla con edición de varios ítems a la vez; confirmaciones que muestran el impacto de cada opción; asistentes guiados (conteo, recepción, retiro, pedidos, presupuesto, parametrización); precios en dólares con equivalente en pesos (valor del dólar en Opciones) e informes en las dos monedas; prioridad 1-2-3 (imprescindible, importante, secundario); plazos de entrega por proveedor y por artículo (mediana, mínimo y máximo de cada ocasión); consumo de golpe y consumo no lineal (excepcional / sigue en aumento); pedidos por proveedor (copiar, editar, juntar pedidos sin riesgo de quiebre), revocados por presupuesto; avisos cada 1 h 30 de 7 a 14 h de lunes a sábado según el modo; PDF de valorización del almacén; «pañol» pasa a llamarse «almacén»; sigue leyendo las copias de la 2.6.4. 2.6.4: «Consumos inteligentes» (Más → P.P. inteligente): consumo de cada ítem autorregulado o fijo, con AUMENTAR/DISMINUIR/MANTENER/REVISAR; P.P. fijo; con P.P. y consumo fijos la app calcula todo con esos valores; Indicadores: riesgo de quiebre en 2 semanas con el consumo medido por la app; Pedidos: hasta cuándo alcanza el stock. 2.6.3: metas extra (5, con puntos extra) cuando hay menos de 5 metas, elegidas por el índice de importancia de control (1-100: riesgo de quiebre según consumo, stock y demora del proveedor, más días sin contar), que se muestra en cada ítem; «Desactivar»/«Activar» ítems de temporada (fuera del control, sin consumo en ese tiempo, fondo amarillo); en «Realizar pedidos» mantener presionado abre el menú del ítem; historial de pedidos con «Marcar varios» y «Marcar todo»; consumo: un ingreso cargado después de un conteo que ya lo incluía ya no se cuenta dos veces. 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la contraseña de administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
+const APP_VERSION = '4.0.1'; /* 4.0.1: logo y nombre de la empresa, y nombre de los informes · 4.0.0: nube por paquetes (1 escritura por tanda, 1 lectura por teléfono) y el mismo ingreso que GTT · 3.9.11: «Restablecer de fábrica» respeta los datos de GTT · 3.9.10: etiquetas del gráfico sin pisar puntos ni líneas · 3.9.9: cantidades a la vista con un decimal · 3.9.8: selección en Realizar pedidos (copiar los tildados y marcarlos juntos como pedidos) · 3.9.7: los pedidos con cantidad cambiada a mano salen de la lista si un conteo deja el stock sobre el P.P.; motivo en cada pedido; proyección en el gráfico · 3.9.6: frecuencia de conteo por grupo (reconfigura sus ítems sin romper la frecuencia inteligente) · 3.9.5: menos lecturas y escrituras en Firebase · 3.9.4: «Ya se pidió» queda en camino y, si aun con lo que viene el stock sigue en el punto de pedido, el ítem vuelve a «Realizar pedidos» con lo que falta (descontando lo pendiente de entrega) · 3.9.3: lector de remitos con memoria precargada, ítems ocasionales, panel del supervisor · 3.9.2: sesión con la cuenta de Google, administrador único, modo administrador con contraseña en cualquier teléfono, verificación de conteos dudosos · 3.9.1: frecuencia de conteo inteligente o fija por artículo, calendario que proyecta el punto de pedido y los cambios de consumo, metas autorreguladas, indicador de nube solo sin sincronizar · 3.9.0: usuarios con mail y contraseña para los tres roles, permisos por rol, autor en todos los registros, indicador de sincronización · 3.8.6: limpieza del historial con resumen, tiempos de entrega por proveedor, olas difuminadas · 3.8.5: lectura de remitos reforzada, sin Microsoft 365, conexión incluida, Actualizar, respaldos automáticos · 3.8.4: ordenar el almacén y varios proveedores por artículo · 3.8.3: pestaña Novedades del administrador · 3.8.2: metas por ingreso (2 días después de la fecha estimada y el día siguiente a un ingreso atrasado) · 3.8.1: nube más fácil (invitación con QR y link, crear en una pantalla, Excel a la nube) · 3.8.0: nube con Firebase (cuenta Google, espacios, invitaciones, roles, sincronización por registro con operaciones pendientes) · 3.7.2: tope de notificaciones en el teléfono (como mucho 3 seguidas y 1 h de pausa; la campana guarda todas) · 3.7.1: revisión del remito en tarjetas (artículo en la app, cómo lo llama el proveedor, cantidad a ingresar; todo editable en la tarjeta) · 3.7.0: revisión de fórmulas: un solo modelo de riesgo (binomial negativa y retiros de tamaño aleatorio, plazo log-normal, pedido demorado según la probabilidad de llegar, stock estimado con la parte registrada, P.P. de hoy con los días sin contar, objetivo = P.P. + ciclo sin reserva, detector único de golpes, consumo esporádico) · 3.6.0: modo Easy 3.0, opciones agrupadas con buscador, gráficos 3D y movimiento, indicador de remito conocido por artículo, confiabilidad de entregas y ficha del proveedor, lectura de remitos más fuerte y aprendizaje de las correcciones · 3.5.0: diseño para pantallas grandes, ayuda con recorridos guiados, asistente y panel completo · 3.4.0: lectura de remitos y facturas (OCR), aprendizaje de proveedores, artículos y unidades, recepción precargada, cantidades decimales · 3.3.1: el Excel guarda también las cuentas de administrador (huellas), todas las preferencias y el historial del dólar · 3.3.0: lotes y vencimientos, una alerta por artículo, centro de notificaciones y calendario de conteos · 3.2.0: analítica (predicción, anomalías, confiabilidad, fecha de quiebre, estacionalidad), presupuesto y gastos por grupo con gráficos circulares, panel ejecutivo, objetivos, simulador de abastecimiento, «Podrías adelantar compras». 3.1.0: varios administradores (contraseña con PBKDF2), cobertura propia por ítem, «No pedir» que vuelve solo, compras anticipadas, stock negativo sin recortes, alta rotación, auditoría matemática. 3.0.2: ícono de los grupos con todos los emojis (más de 1.900, en categorías, con buscador en español; muestra solo los que el teléfono puede dibujar). 3.0.1: interfaz nueva con modo usuario y modo administrador (pantalla de inicio que pregunta quién usa la app, cambio de modo en Opciones); navegación por secciones con botón central de escaneo; lector QR con la cámara en vivo (la foto queda como respaldo); ítems en tarjetas o en lista tipo tabla con edición de varios ítems a la vez; confirmaciones que muestran el impacto de cada opción; asistentes guiados (conteo, recepción, retiro, pedidos, presupuesto, parametrización); precios en dólares con equivalente en pesos (valor del dólar en Opciones) e informes en las dos monedas; prioridad 1-2-3 (imprescindible, importante, secundario); plazos de entrega por proveedor y por artículo (mediana, mínimo y máximo de cada ocasión); consumo de golpe y consumo no lineal (excepcional / sigue en aumento); pedidos por proveedor (copiar, editar, juntar pedidos sin riesgo de quiebre), revocados por presupuesto; avisos cada 1 h 30 de 7 a 14 h de lunes a sábado según el modo; PDF de valorización del almacén; «pañol» pasa a llamarse «almacén»; sigue leyendo las copias de la 2.6.4. 2.6.4: «Consumos inteligentes» (Más → P.P. inteligente): consumo de cada ítem autorregulado o fijo, con AUMENTAR/DISMINUIR/MANTENER/REVISAR; P.P. fijo; con P.P. y consumo fijos la app calcula todo con esos valores; Indicadores: riesgo de quiebre en 2 semanas con el consumo medido por la app; Pedidos: hasta cuándo alcanza el stock. 2.6.3: metas extra (5, con puntos extra) cuando hay menos de 5 metas, elegidas por el índice de importancia de control (1-100: riesgo de quiebre según consumo, stock y demora del proveedor, más días sin contar), que se muestra en cada ítem; «Desactivar»/«Activar» ítems de temporada (fuera del control, sin consumo en ese tiempo, fondo amarillo); en «Realizar pedidos» mantener presionado abre el menú del ítem; historial de pedidos con «Marcar varios» y «Marcar todo»; consumo: un ingreso cargado después de un conteo que ya lo incluía ya no se cuenta dos veces. 2.6.0: «Configurar grupo» (mantener presionado el grupo): días que debe durar el stock y % de reserva por grupo (sin configurar: 60 días y 20 %); pedidos: cambiar cantidad, aplazar o «No pedir» nunca cambian el P.P.; «No pedir» lo vuelve a contar dentro de la semana; botón «Restablecer lista»; en el historial de pedidos, mantener presionado para eliminar y deshacer; la lista se recalcula al cambiar datos del ítem; «Realizar pedidos» solo con ítems igual o por debajo del P.P. que se ve (salen solos si el P.P. baja o llega mercadería; «No pedir» viaja en el Excel); en «Realizar pedidos» cada ítem muestra el valor de lo que se pide (y el total); al cambiar la cantidad el ítem queda en su lugar hasta «Pedido realizado», «Aplazar» o «No pedir»; P.P. 0 = pedir cuando se agota (se pide 1 o el lote mínimo; el modelo no lo cambia); combinación revisada (reloj híbrido para ordenar cambios aunque un teléfono tenga la hora mal, desempates iguales en todos los teléfonos, P.P. inicial/orden/frecuencia recomendada también se combinan, la importación completa conserva las marcas de cambio del archivo, lápidas completas en la hoja BORRADOS, correcciones y marcas de grupos en el Excel, aviso de hora desfasada); los dos informes piden la clave del administrador; en el historial del ítem, manteniendo presionado un registro y con la contraseña de administrador se corrige o elimina (queda marcado y llega a los otros teléfonos); «Descargar informe»: PDF mensual con índice navegable (tocás un ítem y va a su hoja) y una hoja por ítem con gráfico de consumos, ingresos, stock y punto de pedido de 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes; «Valorizar pañol»: Excel tipo presupuesto en AR$ con cantidad, precio unitario, subtotal y valor total; nuevo dato «Valor de la unidad (AR$)» en cada ítem (formulario y Excel); se siguen importando las copias de la 2.5.x. 2.5.1: Administración del inventario revisada (clave del administrador, «Deshacer la última operación» con la copia temporal, avisos con trabajo compartido, «Limpiar memoria» solo en este teléfono o en todos); metas también sábados y domingos como puntos extra que no cortan la racha, y los conteos fuera de las metas suman puntos extra. 2.5.0: trabajo compartido con Microsoft 365: varios teléfonos sincronizan el inventario a través de una carpeta compartida de OneDrive o SharePoint (cuentas de cualquier empresa); al importar la copia de otro teléfono se puede «Combinar» sin pisar nada; marcas de cambio por dato y lápidas de lo borrado para que las copias combinadas no se pisen. 2.4.3: la frecuencia de control y el plazo de entrega cargados a mano funcionan como el P.P.: son el punto de partida y la app los va acercando de a poco a lo que indican los conteos y los pedidos recibidos (antes la frecuencia elegida bloqueaba la recomendación 60 días y el plazo cargado dejaba de usarse con 3 pedidos recibidos). 2.4.2: cambiar el P.P. a mano ya no se pisa: el P.P. inteligente lo toma como un cambio de consumo o de plazos y sigue ajustando desde ese valor (sirve para prepararse para una temporada); botón «Aplazar 1 semana» en cada pedido por realizar (con confirmación que muestra el stock y los días que alcanza); cambiar la cantidad a pedir ya no pide la clave del administrador; opción de calcular el punto de pedido con una regla simple (consumo de media cobertura o del plazo, el mayor, más la reserva). 2.4.1: la frecuencia de control se corrige sola (activada por defecto): se acorta enseguida cuando los conteos muestran más diferencia de la esperada y se alarga de a poco cuando coinciden; la frecuencia recomendada tiene en cuenta los retiros sin registrar y el tamaño de los retiros; un ítem que se movió en el último año ya no pasa a 90 días por consumo bajo; el piso del punto de pedido toma el mayor retiro de los últimos 2 años. 2.4.0: modelo de reposición: el punto de pedido (cuándo pedir) y el stock objetivo (cuánto pedir: 60 días + 20 % por defecto) se calculan solos con un pronóstico de consumo con crecimiento y seguridad estadística; la cantidad a pedir descuenta lo que ya está en camino; los pedidos atrasados dejan de contarse; revisión diaria por stock estimado; ítems críticos, lote mínimo y múltiplo de compra. 2.3.1: los textos de algunas ventanas (etiquetas QR, agregar desde Excel, resumen de ronda) ya no cortan palabras por la mitad. 2.3.0: frecuencia de control libre con frecuencia recomendada por ítem, consumo mensual aproximado que la app va corrigiendo, metas elegidas por jerarquía de necesidades. 2.1.2: asistente de retiros (tercer botón con aura naranja), retiro de varios ítems en una sola foto. 2.1.1: lista para publicar como app (GitHub Pages + APK), pantalla adaptable al girar el teléfono y en tablets, compatibilidad con Android viejos. */ /* 2.1.0: retiros, varios QR por foto, resumen de ronda, consumos inusuales, tendencias, calendario de metas, historial de pedidos, agregar/combinar desde Excel, etiquetas QR en PDF, clave configurable, modo depósito, app instalable y notificaciones. 2.0.1: anular pedidos pendientes y «No pedir». 2.0.0: la app pasa a llamarse GSA · Gestión de Stock Asistida (ícono y pantalla de inicio animada) */
 const APP_NAME = 'GSA · Gestión de Stock Asistida';
 const GSA_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><path d="M92 168 L140 104 H372 L420 168 Z" fill="#2FB8A3"/><path d="M140 104 H372 L388 126 H124 Z" fill="#FFFFFF" opacity=".35"/><rect x="72" y="162" width="368" height="266" rx="28" fill="#0B6E5E"/><rect x="72" y="162" width="368" height="44" rx="20" fill="#095548"/><rect x="206" y="176" width="100" height="16" rx="8" fill="#FFFFFF"/><rect x="100" y="226" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><rect x="100" y="392" width="312" height="7" rx="3.5" fill="#FFFFFF" opacity=".55"/><text x="256" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="128" letter-spacing="4" fill="#FFFFFF">GSA</text></svg>';
 const BACKUP_FORMAT = 14; /* 14 (3.6.0) = hoja APRENDIZAJE REGLAS; renglones de documentos con lo recibido contra lo que decía el remito */ const _BF13 = 13; /* 13 (3.4.0) = unidad interna y decimales (ITEMS), documento de origen (INGRESOS), hojas PROVEEDORES ALIAS, ARTICULOS ALIAS, EQUIVALENCIAS, DOCUMENTOS y APRENDIZAJE HISTORIAL; cuit_empresa. 12 (3.3.1) = hojas ADMINISTRADORES e HISTORIAL DÓLAR; preferencias_json, alertas_enviadas_json, adelantar_ignorados_json y recordatorio en CONFIGURACIÓN. 11 (3.3.0) = lote de cada ingreso (INGRESOS), «Controla lotes y vencimientos» y correcciones de lotes (ITEMS), hojas LOTES (informativa), CALENDARIO y NOTIFICACIONES. 10 (3.2.0) = GRUPOS: presupuesto mensual; PEDIDOS: precio y grupo del momento del pedido; hoja OBJETIVOS. 9 (3.1.0) = en ITEMS: cobertura propia, decisión «No pedir», detalle del pedido (compra anticipada), alta rotación y stock registrado (puede ser negativo); en PEDIDOS: administrador que lo hizo; en CONFIGURACIÓN: alta rotación; sin huellas de contraseñas. Los formatos 1 a 8 siguen importándose. 8 (3.0.1) = en ITEMS: valor de la unidad en US$, precio cargado con su moneda y tipo de cambio, prioridad 1-2-3; en HISTORIAL COMPLETO: consumo del tramo excepcional o en aumento; en CONFIGURACIÓN: valor del dólar. Los formatos 1 a 7 siguen importándose.
@@ -6894,7 +6895,7 @@ const Exporter = {
         (AD.ign || []).map(a => [a.id, 'ignorar', a.prov || '', a.txt || '', '', null, null, a.n || 1, a.estado, a.por || '', a.creado || null, a.mod || null, null]),
         (AD.tok || []).map(a => [a.id, 'abreviatura', '', a.a, a.b, null, null, a.n || 1, a.estado, '', a.creado || null, a.mod || null, null]),
         (AD.fmt || []).map(a => [a.id, 'formato', a.prov || '', '', '', null, null, a.docs || 0, a.estado || 'activa', '', a.creado || null, a.mod || null, JSON.stringify({ ini: a.ini || 0, fin: a.fin || 0, cod: a.cod || 0, n: a.n || 0, tipo: a.tipo || {}, pv: a.pv || [], docs: a.docs || 0 })])) };
-    return { sheets: [gs, is, hs, igs, rts, pls, ms, mts, mps, cps, ins, pps, cs, bs, obs, lts, cal, nts, adm, dlh, apv, aar, aeq, dcs, ahi, arg], counts: { grupos: grupos.length, items: items.length, historial: hist.length, fechas: dates.length, metasPers: cgl.length } };
+    return { sheets: [gs, is, hs, igs, rts, pls, ms, mts, mps, cps, ins, pps, cs, bs, obs, lts, cal, nts, adm, dlh, apv, aar, aeq, dcs, ahi, arg, Marca.hoja()], counts: { grupos: grupos.length, items: items.length, historial: hist.length, fechas: dates.length, metasPers: cgl.length } };
   },
 
   /* PEDIDOS: historial de movimientos de pedidos (desde 2.1.0) */
@@ -7406,7 +7407,7 @@ const Importer = {
     const ck = String(config['clave admin huella'] || '').trim().toLowerCase(), cm = /^([0-9a-f]{24}):([0-9a-f]{64})$/.exec(ck);
     const adminClave = cm ? { s: cm[1], h: cm[2], at: now } : null;
     return {
-      fileName: file.name, counts, errors, warnings, notas, prefs, adminClave, dolar, presupuesto, rotCfg, presuG, objetivos, planFijos, notifs, admins, dolarHist, alertSig, adelIgn, recMes, aprende, docs,
+      fileName: file.name, counts, errors, warnings, notas, prefs, adminClave, dolar, presupuesto, rotCfg, presuG, objetivos, planFijos, notifs, admins, dolarHist, alertSig, adelIgn, recMes, aprende, docs, marca: Marca.deHoja(by),
       current: { grupos: cur.grupos.length, items: cur.items.length, historial: cur.historial.length },
       model: { grupos, items, historial, metas, custom, ppCfg, borrados: (() => { let o = {}; try { const x = JSON.parse(config['borrados json'] || '{}'); if (x && typeof x === 'object' && !Array.isArray(x)) o = x; } catch (_) { }
         if (by.borrados) Importer.table(by.borrados, ['ID borrado', 'Borrado el (ISO)'], 'BORRADOS').forEach(rec => { const k = Importer.str(rec.get('ID borrado')), at = Importer.str(rec.get('Borrado el (ISO)')); if (k && at && (!o[k] || o[k] < at)) o[k] = at; });
@@ -7450,6 +7451,7 @@ const Importer = {
       if (prev.adelIgn && typeof Adel !== 'undefined') { let ch = false; Object.keys(prev.adelIgn).forEach(id => { const d = prev.adelIgn[id]; if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !(Adel.ign[id] >= d)) { Adel.ign[id] = d; ch = true; } }); if (ch) await Meta.set('adelIgn', Adel.ign); }
       if (prev.aprende && typeof Aprende !== 'undefined' && Aprende.combinar(prev.aprende)) await Aprende.save(); /* 3.4.0 */
       if (prev.docs && prev.docs.length && typeof Docs !== 'undefined' && Docs.combinar(prev.docs)) await Docs.save();
+      if (prev.marca) await Marca.combinar(prev.marca); /* 4.0.1 */
       if (prev.recMes && !(Reminder.confirmedMonth >= prev.recMes)) { Reminder.confirmedMonth = prev.recMes; await Meta.set('recordatorio', { confirmedMonth: prev.recMes, confirmadoEn: U.localISO() }); }
     } catch (e) { console.error(e); }
   },
@@ -7677,7 +7679,7 @@ const Sync = {
   async estado() {
     const data = { grupos: await DB.getAll('grupos'), items: await DB.getAll('items'), historial: await DB.getAll('historial'),
       metas: Metas.data, custom: CustomGoals.data, borrados: Tomb.v,
-      cfg: { ppCfg: PPCfg.v, ppCfgAt: (await Meta.get('ppCfgAt')) || '', admins: Admins.l, rotCfg: Rot.cfg, presu: Presu.v, objetivos: Obj.l, plan: Plan.fijos, aprende: Aprende.d, docs: Docs.l } };
+      cfg: { ppCfg: PPCfg.v, ppCfgAt: (await Meta.get('ppCfgAt')) || '', admins: Admins.l, rotCfg: Rot.cfg, presu: Presu.v, objetivos: Obj.l, plan: Plan.fijos, aprende: Aprende.d, docs: Docs.l, marca: Marca.v } };
     return data;
   },
   async gz(str) {
@@ -7705,6 +7707,7 @@ const Sync = {
       if (m.cfg.plan && Plan.combinar(m.cfg.plan)) { await Plan.save(true); cfgCh = true; } /* 3.3.0 */
       if (m.cfg.aprende && Aprende.combinar(m.cfg.aprende)) { await Aprende.save(); cfgCh = true; } /* 3.4.0 */
       if (m.cfg.docs && Docs.combinar(m.cfg.docs)) { await Docs.save(); cfgCh = true; }
+      if (m.cfg.marca && await Marca.combinar(m.cfg.marca)) cfgCh = true;
       if (m.cfg.admin && m.cfg.admin.h && !Admins.hay()) { if (await Admins.adoptar(m.cfg.admin)) cfgCh = true; } /* otro teléfono con la 3.0 */
     }
     const n = p.grupos.length + p.gruposUpd.length + p.nI + p.nIu + p.historial.length + (p.delH || []).length + p.nMet + p.nCus + p.del.length + p.delG.length;
@@ -9319,7 +9322,7 @@ const AddXl = {
     p.inMetas = m.metas; p.inCustom = m.custom;
     const mm = AddXl.mergeMetas(Metas.data, m.metas, cur.historial.concat(p.historial), today); p.metas = mm.md; p.nMet = mm.n;
     const cc = AddXl.mergeCustom(CustomGoals.data, m.custom, tomb); p.custom = cc.cg; p.nCus = cc.n;
-    p.extra = { objetivos: prev.objetivos || [], presuG: prev.presuG || null, rotCfg: prev.rotCfg || null, planFijos: prev.planFijos || null, prev331: { admins: prev.admins || [], dolarHist: prev.dolarHist || [], alertSig: prev.alertSig || null, adelIgn: prev.adelIgn || null, recMes: prev.recMes || null, aprende: prev.aprende || null, docs: prev.docs || [] } }; /* 3.2.0: datos de configuración que también se combinan · 3.3.0: fechas fijadas */
+    p.extra = { objetivos: prev.objetivos || [], presuG: prev.presuG || null, rotCfg: prev.rotCfg || null, planFijos: prev.planFijos || null, prev331: { admins: prev.admins || [], dolarHist: prev.dolarHist || [], alertSig: prev.alertSig || null, adelIgn: prev.adelIgn || null, recMes: prev.recMes || null, aprende: prev.aprende || null, docs: prev.docs || [], marca: prev.marca || null } }; /* 3.2.0: datos de configuración que también se combinan · 3.3.0: fechas fijadas */
     return p;
   },
   /* Se aplica en una sola transacción, volviendo a combinar cada ítem con lo que hay en ese momento (si justo se guardó algo, no se pierde) */
@@ -9534,7 +9537,9 @@ const PdfW = {
   rgb(hex) { const n = parseInt(hex.replace('#', ''), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255].map(v => +v.toFixed(3)).join(' '); }
 };
 class PdfDoc {
-  constructor() { this.W = 595.28; this.H = 841.89; this.pages = []; this.p = null; this.marks = []; }
+  constructor() { this.W = 595.28; this.H = 841.89; this.pages = []; this.p = null; this.marks = []; this.imgs = []; }
+  imagen(j) { this.imgs.push(j); return this.imgs.length; }
+  img(id, x, y, w, h) { this.p.ops.push(`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${this.Y(y + h)} cm /I${id} Do Q`); }
   page() { this.p = { ops: [], links: [] }; this.pages.push(this.p); return this.pages.length - 1; }
   Y(y) { return +(this.H - y).toFixed(2); }
   rect(x, y, w, h, o = {}) {
@@ -9562,11 +9567,12 @@ class PdfDoc {
     const objs = ['<< /Type /Catalog /Pages 2 0 R /Outlines 3 0 R /PageMode /UseOutlines >>', null, null,
       '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
     const nPages = this.pages.length;
-    const P0 = 6, pObj = i => P0 + i * 2;
+    this.imgs.forEach(m => objs.push({ dict: `<< /Type /XObject /Subtype /Image /Width ${m.w} /Height ${m.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${m.bytes.length} >>`, data: m.bytes }));
+    const P0 = 6 + this.imgs.length, pObj = i => P0 + i * 2, xo = this.imgs.length ? ` /XObject << ${this.imgs.map((_, i) => `/I${i + 1} ${6 + i} 0 R`).join(' ')} >>` : '';
     for (let i = 0; i < nPages; i++) {
       const pg = this.pages[i], s = pg.ops.join('\n'), z = await deflate(s);
       const annots = pg.links.length ? ` /Annots [${pg.links.map(l => `<< /Type /Annot /Subtype /Link /Rect [${l.r.join(' ')}] /Border [0 0 0] /Dest [${pObj(l.page)} 0 R /Fit] >>`).join(' ')}]` : '';
-      objs[pObj(i) - 1] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents ${pObj(i) + 1} 0 R${annots} >>`;
+      objs[pObj(i) - 1] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >>${xo} >> /Contents ${pObj(i) + 1} 0 R${annots} >>`;
       objs[pObj(i)] = z ? { dict: `<< /Length ${z.length} /Filter /FlateDecode >>`, data: z } : { dict: `<< /Length ${s.length} >>`, data: enc(s) };
     }
     objs[1] = `<< /Type /Pages /Kids [${this.pages.map((_, i) => pObj(i) + ' 0 R').join(' ')}] /Count ${nPages} >>`;
@@ -9626,22 +9632,23 @@ const Informe = {
   num(v, d = 0) { if (v == null) return '—'; const r = Math.round(v * 10 ** d) / 10 ** d; return r.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d }); },
   lista() { return S.grupos.slice().sort((a, b) => (a.orden || 0) - (b.orden || 0)).flatMap(g => Repo.itemsOf(g.id).map(it => ({ it, g }))); },
   /* ---------- PDF ---------- */
-  async pdf(y, m, prog) {
+  async pdf(y, m, prog, T = Marca.nombre('inf')) {
     const L = Informe.lista(); if (!L.length) throw new UserError('Todavía no hay ítems en el inventario.');
-    const doc = new PdfDoc(), W = doc.W, MX = 42, CW = W - 2 * MX, MES = `${Informe.MESES[m]} ${y}`, gen = U.fmtDateTime(U.localISO());
+    const doc = new PdfDoc(), W = doc.W, MX = 42, CW = W - 2 * MX, MES = `${Informe.MESES[m]} ${y}`, gen = U.fmtDateTime(U.localISO()), lg = Marca.pdf(doc), TM = `${MES} · ${T}`;
     const C = { dark: '#12373F', teal: '#0F766E', grey: '#6B7580', light: '#9AA3AD', line: '#E3E6EA', soft: '#F5F7F9', cons: '#E08A3C', ing: '#3C8DBC', pp: '#C62828', ok: '#1A7F37' };
     const PER = 26, nIdx = Math.ceil(L.length / PER), pIdx = 1, pItem = k => 1 + nIdx + k;
     const D = L.map((x, k) => { if (prog && k % 10 === 0) prog(k, L.length); return Informe.datos(x.it, y, m); });
     const estado = (d, it) => it && it.inactivo ? ['Desactivado', '#FFF4CC', '#8A6100'] : d.sel.stock == null ? ['Sin datos', '#EEF0F3', '#55606B'] : d.sel.pp != null && d.sel.stock <= d.sel.pp ? ['Bajo P.P.', '#FDECEA', C.pp] : ['OK', '#E3F4E8', C.ok];
-    const foot = (n) => { doc.line(MX, 806, W - MX, 806, '#EEF0F3'); doc.text(MX, 818, `GSA · Gestión de Stock Asistida · informe de ${MES} · generado el ${gen}`, { size: 7.5, color: C.light }); doc.text(W - MX, 818, `Página ${n}`, { size: 7.5, color: C.light, align: 'right' }); };
+    const foot = (n) => { doc.line(MX, 806, W - MX, 806, '#EEF0F3'); doc.text(MX, 818, PdfW.fit(`${Marca.pie()} · informe de ${MES} · generado el ${gen}`, 7.5, false, CW - 60), { size: 7.5, color: C.light }); doc.text(W - MX, 818, `Página ${n}`, { size: 7.5, color: C.light, align: 'right' }); };
     /* Portada */
     doc.page(); doc.rect(0, 0, W, doc.H, { fill: C.dark });
     const bajos = D.filter((d, k) => estado(d, L[k].it)[0] === 'Bajo P.P.').length, sinr = D.filter(d => d.prom == null).length;
-    doc.text(MX + 8, 300, 'GSA · GESTIÓN DE STOCK ASISTIDA', { size: 10, bold: true, color: '#9FD8CF' });
-    doc.text(MX + 8, 345, 'Informe de stock', { size: 34, bold: true, color: '#FFFFFF' });
+    const TL = PdfW.wrap(T, 34, true, CW - 16, 3), ty = 345 - (TL.length - 1) * 39; Marca.placa(doc, lg, MX + 8, 64);
+    doc.text(MX + 8, ty - 45, 'GSA · GESTIÓN DE STOCK ASISTIDA', { size: 10, bold: true, color: '#9FD8CF' });
+    TL.forEach((l, i) => doc.text(MX + 8, ty + i * 39, l, { size: 34, bold: true, color: '#FFFFFF' }));
     doc.text(MX + 8, 375, MES, { size: 18, color: '#9FD8CF' });
     const nom = typeof Sync !== 'undefined' && Sync.cfg && Sync.cfg.nombre ? Sync.cfg.nombre : 'Inventario';
-    [[`${nom} · ${L.length} ${U.plural(L.length, 'ítem', 'ítems')} en ${S.grupos.filter(g => Repo.itemsOf(g.id).length).length} grupos`, 0], [`Generado el ${gen}`, 0], [`${bajos} ${U.plural(bajos, 'ítem quedó', 'ítems quedaron')} en el punto de pedido o por debajo al cierre del mes`, 1], [`${sinr} ${U.plural(sinr, 'ítem', 'ítems')} sin registros suficientes para el promedio de 3 meses`, 1]]
+    [[`${Marca.v.empresa ? Marca.v.empresa + ' · ' : ''}${nom} · ${L.length} ${U.plural(L.length, 'ítem', 'ítems')} en ${S.grupos.filter(g => Repo.itemsOf(g.id).length).length} grupos`, 0], [`Generado el ${gen}`, 0], [`${bajos} ${U.plural(bajos, 'ítem quedó', 'ítems quedaron')} en el punto de pedido o por debajo al cierre del mes`, 1], [`${sinr} ${U.plural(sinr, 'ítem', 'ítems')} sin registros suficientes para el promedio de 3 meses`, 1]]
       .forEach(([t], i) => doc.text(MX + 8, 420 + i * 18, t, { size: 11, color: '#DDE7EA' }));
     doc.rect(MX + 8, 520, 250, 30, { fill: '#0F766E', r: 15 }); doc.text(MX + 133, 539.5, 'Ver el índice de ítems  ›', { size: 11, bold: true, color: '#FFFFFF', align: 'center' }); doc.link(MX + 8, 520, 250, 30, pIdx);
     doc.text(MX + 8, 580, 'En el índice tocá un ítem para ir a su hoja; en cada hoja, «‹ Índice» vuelve al índice.', { size: 9, color: '#9FD8CF' });
@@ -9649,7 +9656,7 @@ const Informe = {
     /* Índice */
     for (let q = 0; q < nIdx; q++) {
       doc.page();
-      doc.text(MX, 40, `Informe de stock · ${MES}`, { size: 8.5, color: C.light }); doc.text(W - MX, 40, nIdx > 1 ? `Índice ${q + 1} de ${nIdx}` : 'Índice', { size: 8.5, color: C.light, align: 'right' }); doc.line(MX, 48, W - MX, 48, C.line);
+      const xr = Marca.esquina(doc, lg, W - MX); doc.text(MX, 40, PdfW.fit(TM, 8.5, false, xr - MX - 80), { size: 8.5, color: C.light }); doc.text(xr, 40, nIdx > 1 ? `Índice ${q + 1} de ${nIdx}` : 'Índice', { size: 8.5, color: C.light, align: 'right' }); doc.line(MX, 48, W - MX, 48, C.line);
       doc.text(MX, 80, 'Índice de ítems', { size: 20, bold: true, color: C.dark }); doc.text(MX, 97, `Ordenado por grupo · stock y P.P. al cierre de ${MES} · tocá un ítem para ir a su hoja`, { size: 9, color: C.grey });
       const cx = [MX + 8, MX + 28, MX + 330, MX + 410, MX + 460, W - MX - 8];
       doc.rect(MX, 110, CW, 22, { fill: '#E7F5F3', r: 4 });
@@ -9678,7 +9685,7 @@ const Informe = {
       const it = x.it, d = D[k], s = d.sel, e = estado(d, it); doc.page(); const pg = pItem(k);
       let gm = G.get(x.g.id); if (!gm) G.set(x.g.id, gm = doc.mark(x.g.nombre, pg)); doc.mark(it.descripcion, pg, gm);
       doc.text(MX, 40, '‹ Índice', { size: 9, bold: true, color: C.teal }); doc.link(MX - 4, 28, 60, 18, pIdx + Math.floor(k / PER));
-      doc.text(W / 2, 40, `Informe de stock · ${MES}`, { size: 8.5, color: C.light, align: 'center' }); doc.text(W - MX, 40, `Ítem ${k + 1} de ${L.length}`, { size: 8.5, color: C.light, align: 'right' });
+      const xr = Marca.esquina(doc, lg, W - MX), tt = PdfW.fit(TM, 8.5, false, xr - MX - 160); doc.text(MX + 66, 40, tt, { size: 8.5, color: C.light }); doc.text(xr, 40, `Ítem ${k + 1} de ${L.length}`, { size: 8.5, color: C.light, align: 'right' });
       doc.line(MX, 48, W - MX, 48, C.line);
       doc.text(MX, 74, PdfW.fit(x.g.nombre.toUpperCase(), 8.5, true, 380), { size: 8.5, bold: true, color: C.teal });
       const tl = PdfW.wrap(it.descripcion, 18, true, 400, 2); tl.forEach((t, i) => doc.text(MX, 96 + i * 21, t, { size: 18, bold: true, color: C.dark }));
@@ -9764,6 +9771,7 @@ function openInforme() {
     <p class="fn">PDF con un índice de todos los ítems y una hoja por ítem: gráfico de consumos, ingresos, stock y punto de pedido de los últimos 12 meses, consumo promedio de 3 meses, consumo e ingresos del mes elegido.</p>
     <div class="frw2"><label class="fld">Mes<select name="m">${Informe.MESES.map((t, i) => `<option value="${i}"${i === prev.getMonth() ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
     <label class="fld">Año<select name="y">${years.map(y => `<option value="${y}"${y === prev.getFullYear() ? ' selected' : ''}>${y}</option>`).join('')}</select></label></div>
+    ${Marca.campo('inf')}
     <p class="fn" data-info>${S.items.length} ${U.plural(S.items.length, 'ítem', 'ítems')} · unas ${S.items.length + 1 + Math.ceil(S.items.length / 26)} páginas A4</p>
     <div class="btnrow"><button class="btn primary" data-act="informe-go">${ICON.down} Descargar PDF</button><button class="btn ghost" data-act="layer-close">Cancelar</button></div>`, 'center');
   Layer.open(n);
@@ -9771,10 +9779,11 @@ function openInforme() {
 async function genInforme(ov) {
   const m = +ov.querySelector('[name=m]').value, y = +ov.querySelector('[name=y]').value, now = new Date();
   if (new Date(y, m, 1) > now) { toast('Ese mes todavía no empezó: elegí este mes o uno anterior.', 'bad'); return; }
-  Layer.close(ov._h); showBusy('Armando el informe…');
+  const T0 = ov.querySelector('[name=nom]').value; Layer.close(ov._h); showBusy('Armando el informe…');
   try {
-    const blob = await Informe.pdf(y, m, (a, b, hoja) => { const t = $('#busyMsg'); if (t) t.textContent = `${hoja ? 'Dibujando hojas' : 'Calculando consumos'}… ${a} de ${b}`; });
-    const name = `Informe_de_stock_${Informe.MESES[m]}_${y}.pdf`; hideBusy();
+    const T = await Marca.usar('inf', T0);
+    const blob = await Informe.pdf(y, m, (a, b, hoja) => { const t = $('#busyMsg'); if (t) t.textContent = `${hoja ? 'Dibujando hojas' : 'Calculando consumos'}… ${a} de ${b}`; }, T);
+    const name = `${Marca.archivo(T)}_${Informe.MESES[m]}_${y}.pdf`; hideBusy();
     const r = await Exporter.share(new File([blob], name, { type: 'application/pdf', lastModified: Date.now() }));
     if (r.status === 'shared' || r.status === 'cancelled') return;
     Exporter.download(blob, name); toast(`PDF descargado: ${name}`);
@@ -11587,7 +11596,7 @@ async function boot() {
     S.ultimaCopia = (await Meta.get('ultimaCopia')) || null;
     await StorageInfo.check();
     await Repo.sweepExpired(); await Reminder.load(); await Admins.load();
-    try { await Money.load(); await Presu.load(); await Avisos.load(); await Money.migrar(); await Money.anclar(); } catch (e) { console.error(e); } /* 3.0.1 */
+    try { await Money.load(); await Marca.load(); await Presu.load(); await Avisos.load(); await Money.migrar(); await Money.anclar(); } catch (e) { console.error(e); } /* 3.0.1 */
     try { await Rot.load(); } catch (e) { console.error(e); } /* 3.1.0 */
     try { await AlertaIt.load(); await NotifC.load(); await Plan.load(); } catch (e) { console.error(e); } /* 3.3.0 */
     try { await Aprende.load(); await Docs.load(); } catch (e) { console.error(e); } /* 3.4.0 */
@@ -12373,6 +12382,7 @@ function viewMas() {
       C3.row({ act: 'presupuesto', ic: ICON.cart, t: 'Presupuesto mensual de compras', d: Presu.v && Presu.v.usd > 0 ? `${Money.f(Presu.v.usd)} por mes · usado ${Money.f(Presu.gastado())}` : 'Opcional: para ver el impacto de cada pedido y recortar lo que puede esperar' })])}
     ${grp('Informes', [C3.row({ act: 'informe', ic: ICON.down, t: 'Informe mensual (PDF)', d: 'Índice navegable y una hoja por ítem con gráfico de 12 meses, en dólares y pesos' }),
       C3.row({ act: 'valorizar', ic: ICON.dollar, t: 'Valorizar almacén', d: `PDF de presentación y Excel tipo presupuesto, en US$ y AR$ · ${S.items.filter(i => Money.usd(i) != null).length} de ${S.items.length} ítems con precio` }),
+      C3.row({ act: 'marca', ic: ICON.building || ICON.folder, t: 'Logo y nombre de la empresa', d: ESC(Marca.resumen()) }),
       C3.row({ act: 'qrpdf', ic: ICON.qr, t: 'Etiquetas QR (PDF A4)', d: '6, 12 o 24 por hoja con líneas de corte' })])}
     ${grp('Excel y copias de seguridad', [`<p class="bk ${bn.k}">${bn.t}</p>`,
       C3.row({ act: 'export', ic: ICON.up, t: 'Exportar Excel', d: 'Respaldo completo (.xlsx) para compartir o guardar' }),
@@ -13077,7 +13087,7 @@ const Valor = {
   filas() {
     return Informe.lista().map(({ it, g }) => { const q = Valor.stock(it), u = Money.usd(it), p = Money.precio(it); return { it, g, q, u, a: u != null && Money.dolar > 0 ? u * Money.dolar : (p && p.mon === 'ARS' ? p.v : null), p, subU: u != null && q != null ? u * Math.max(0, q) : null }; });
   },
-  async xlsx() {
+  async xlsx(T = Marca.nombre('val')) {
     const F = Valor.filas(); if (!F.length) throw new UserError('Todavía no hay ítems en el inventario.');
     const E = Xlsx.xmlEsc, now = U.localISO(), dl = Money.dolar > 0 ? Money.dolar : null;
     const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + `<styleSheet xmlns="${NS_MAIN}">` +
@@ -13099,7 +13109,7 @@ const Valor = {
     const cell = (c, v, s = 0, t) => { const ref = c + r; if (v == null || v === '') return `<c r="${ref}" s="${s}"/>`; if (t === 'f') return `<c r="${ref}" s="${s}"${typeof v.v === 'string' ? ' t="str"' : ''}><f>${E(v.f)}</f>${v.v == null ? '' : `<v>${E(v.v)}</v>`}</c>`; if (typeof v === 'number') return `<c r="${ref}" s="${s}"><v>${v}</v></c>`; return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${E(v)}</t></is></c>`; };
     const row = (cells, ht) => { rows.push(`<row r="${r}"${ht ? ` ht="${ht}" customHeight="1"` : ''}>${cells.join('')}</row>`); r++; };
     const nom = typeof Sync !== 'undefined' && Sync.cfg && Sync.cfg.nombre ? Sync.cfg.nombre : 'Almacén';
-    r = 2; row([cell('B', 'GSA · Gestión de Stock Asistida', 1)]); row([cell('B', 'Valorización del almacén', 2)], 26);
+    r = 2; row([cell('B', `${Marca.v.empresa ? Marca.v.empresa + ' · ' : ''}GSA · Gestión de Stock Asistida`, 1)]); row([cell('B', T, 2)], 26);
     row([cell('B', `${nom} · stock al ${U.fmtDateTime(now)} · valores en US$ y AR$${dl ? ` (US$ 1 = $ ${Money.num(dl)})` : ' (sin valor del dólar cargado)'}`, 3)]); r++;
     const hr = r; row([cell('B', 'N°', 4), cell('C', 'Ítem', 5), cell('D', 'Código', 4), cell('E', 'Cantidad en stock', 4), cell('F', 'Precio unitario (US$)', 4), cell('G', 'Subtotal (US$)', 4), cell('H', 'Precio unitario (AR$)', 4), cell('I', 'Subtotal (AR$)', 4)], 32);
     const first = r; let n = 0, lastG = null, totU = 0, conPrecio = 0, sinPrecio = 0, sinStock = 0;
@@ -13121,9 +13131,9 @@ const Valor = {
     const sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + `<worksheet xmlns="${NS_MAIN}" xmlns:r="${NS_REL}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>` +
       `<sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="${hr}" topLeftCell="A${hr + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` +
       '<sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="2" customWidth="1"/><col min="2" max="2" width="6" customWidth="1"/><col min="3" max="3" width="48" customWidth="1"/><col min="4" max="4" width="12" customWidth="1"/><col min="5" max="5" width="12" customWidth="1"/><col min="6" max="9" width="18" customWidth="1"/></cols>' +
-      `<sheetData>${rows.join('')}</sheetData><pageMargins left="0.4" right="0.4" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
-    const zip = new JSZip();
-    zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>');
+      `<sheetData>${rows.join('')}</sheetData><pageMargins left="0.4" right="0.4" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>${Marca.v.logo ? '<drawing r:id="rId1"/>' : ''}</worksheet>`;
+    const zip = new JSZip(); Marca.xlsx(zip);
+    zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'.replace(/<Override PartName="\/xl\/drawings[^>]*>/, x => (Marca.v.logo ? x : '')));
     zip.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
     zip.file('xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${NS_MAIN}" xmlns:r="${NS_REL}"><sheets><sheet name="Valorización" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'Valorización'!$${hr}:$${hr}</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`);
     zip.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
@@ -13132,21 +13142,22 @@ const Valor = {
     return { blob, total: totU, n, conPrecio, sinPrecio };
   },
   /* PDF de presentación: portada con el valor total, resumen por grupo con barras, los ítems de más valor y el detalle por grupo */
-  async pdf() {
+  async pdf(T = Marca.nombre('val')) {
     const F = Valor.filas(); if (!F.length) throw new UserError('Todavía no hay ítems en el inventario.');
-    const doc = new PdfDoc(), W = doc.W, H = doc.H, MX = 40, CW = W - 2 * MX, now = U.localISO(), dl = Money.dolar > 0 ? Money.dolar : null;
+    const doc = new PdfDoc(), W = doc.W, H = doc.H, MX = 40, CW = W - 2 * MX, now = U.localISO(), dl = Money.dolar > 0 ? Money.dolar : null, lg = Marca.pdf(doc);
     const C = { dark: '#12373F', brand: '#0B6E5E', brand2: '#2FB8A3', grey: '#6B7580', light: '#9AA3AD', line: '#E3E6EA', soft: '#F3F7F7', warn: '#B26A00', warnbg: '#FFF4CC' };
     const fU = v => v == null ? '—' : 'US$ ' + Informe.num(v, 2), fA = v => v == null ? '—' : '$ ' + Informe.num(v, 2);
     const tot = F.reduce((s, x) => s + (x.subU || 0), 0), con = F.filter(x => x.u != null).length, sinQ = F.filter(x => x.q == null).length;
     const byG = new Map(); F.forEach(x => { let o = byG.get(x.g.id); if (!o) byG.set(x.g.id, o = { g: x.g, usd: 0, n: 0, con: 0, rows: [] }); o.n++; o.rows.push(x); if (x.subU != null) { o.usd += x.subU; o.con++; } });
     const G = Array.from(byG.values());
     const nom = typeof Sync !== 'undefined' && Sync.cfg && Sync.cfg.nombre ? Sync.cfg.nombre : 'Almacén';
-    let pn = 0; const foot = () => { pn++; doc.line(MX, 806, W - MX, 806, '#EEF0F3'); doc.text(MX, 818, `GSA · Valorización del almacén · ${U.fmtDateTime(now)}`, { size: 7.5, color: C.light }); doc.text(W - MX, 818, `Página ${pn}`, { size: 7.5, color: C.light, align: 'right' }); };
+    let pn = 0; const foot = () => { pn++; Marca.esquina(doc, lg, W - MX); doc.line(MX, 806, W - MX, 806, '#EEF0F3'); doc.text(MX, 818, PdfW.fit(`${Marca.pie()} · ${T} · ${U.fmtDateTime(now)}`, 7.5, false, CW - 60), { size: 7.5, color: C.light }); doc.text(W - MX, 818, `Página ${pn}`, { size: 7.5, color: C.light, align: 'right' }); };
     /* portada */
     doc.page(); doc.rect(0, 0, W, H, { fill: C.dark }); doc.rect(0, 0, W, 300, { fill: '#0F4A52' }); doc.rect(0, 296, W, 6, { fill: C.brand2 });
-    doc.text(MX + 6, 120, 'GSA · GESTIÓN DE STOCK ASISTIDA', { size: 10, bold: true, color: '#9FD8CF' });
-    doc.text(MX + 6, 165, 'Valorización', { size: 40, bold: true, color: '#FFFFFF' }); doc.text(MX + 6, 205, 'del almacén', { size: 40, bold: true, color: '#FFFFFF' });
-    doc.text(MX + 6, 240, `${nom} · ${U.fmtDateTime(now)}`, { size: 12, color: '#CFE9E4' });
+    const TL = PdfW.wrap(T, lg ? 32 : 40, true, lg ? CW - 20 : 330, lg ? 2 : 3), th = lg ? 36 : 40, ty = 205 - (TL.length - 1) * th; if (lg) Marca.placa(doc, lg, MX + 6, 24);
+    if (!lg) doc.text(MX + 6, ty - 45, 'GSA · GESTIÓN DE STOCK ASISTIDA', { size: 10, bold: true, color: '#9FD8CF' });
+    TL.forEach((l, i) => doc.text(MX + 6, ty + i * th + (lg ? 20 : 0), l, { size: lg ? 32 : 40, bold: true, color: '#FFFFFF' }));
+    doc.text(MX + 6, lg ? 256 : 240, `${Marca.v.empresa ? Marca.v.empresa + ' · ' : ''}${nom} · ${U.fmtDateTime(now)}`, { size: 12, color: '#CFE9E4' });
     doc.rect(MX, 340, CW, 150, { fill: '#163F47', r: 16 });
     doc.text(MX + 24, 372, 'VALOR TOTAL', { size: 10, bold: true, color: '#9FD8CF' });
     doc.text(MX + 24, 420, fU(tot), { size: 34, bold: true, color: '#FFFFFF' });
@@ -13203,12 +13214,12 @@ const Valor = {
 async function genValor() {
   Lock.free();
   if (!Money.dolar) toast('No hay valor del dólar cargado: los pesos no se van a mostrar. Cargalo en Más → Valor del dólar.', 'bad');
-  const ch = await choiceDialog({ title: 'Valorizar almacén', msg: `Valor total hoy: <b>${Money.fU(Valor.total().usd)}</b>${Money.dolar ? ` · ${Money.fA(Valor.total().usd * Money.dolar)}` : ''}${Valor.total().sd >= 1 ? ` (± ${Money.fU(Valor.total().sd)}: es el stock estimado, con lo que se consumió sin registrar desde cada conteo)` : ''}.`,
-    options: [['pdf', 'PDF de presentación', 'primary', 'Portada con el total, resumen por grupo, los de mayor valor y el detalle, en US$ y AR$.', ICON.down], ['xls', 'Excel tipo presupuesto', 'outline', 'Cantidad, precio unitario y subtotal en US$ y AR$, con fórmulas.', ICON.rows], ['x', 'Cancelar', 'ghost']] });
+  const pr0 = choiceDialog({ title: 'Valorizar almacén', msg: `Valor total hoy: <b>${Money.fU(Valor.total().usd)}</b>${Money.dolar ? ` · ${Money.fA(Valor.total().usd * Money.dolar)}` : ''}${Valor.total().sd >= 1 ? ` (± ${Money.fU(Valor.total().sd)}: es el stock estimado, con lo que se consumió sin registrar desde cada conteo)` : ''}.${Marca.campo('val')}`,
+    options: [['pdf', 'PDF de presentación', 'primary', 'Portada con el total, resumen por grupo, los de mayor valor y el detalle, en US$ y AR$.', ICON.down], ['xls', 'Excel tipo presupuesto', 'outline', 'Cantidad, precio unitario y subtotal en US$ y AR$, con fórmulas.', ICON.rows], ['x', 'Cancelar', 'ghost']] }), in0 = Array.from(document.querySelectorAll('.ov [name=nom]')).pop(), ch = await pr0;
   if (ch !== 'pdf' && ch !== 'xls') return;
   showBusy('Valorizando el almacén…');
   try {
-    const r0 = ch === 'pdf' ? await Valor.pdf() : await Valor.xlsx(), name = `Valorizacion_almacen_${U.dateKey()}.${ch === 'pdf' ? 'pdf' : 'xlsx'}`; hideBusy();
+    const T = await Marca.usar('val', in0 && in0.value), r0 = ch === 'pdf' ? await Valor.pdf(T) : await Valor.xlsx(T), name = `${T === Marca.NOM.val ? 'Valorizacion_almacen' : Marca.archivo(T)}_${U.dateKey()}.${ch === 'pdf' ? 'pdf' : 'xlsx'}`; hideBusy();
     if (!r0.conPrecio) toast('Ningún ítem tiene precio cargado todavía: el total da 0. Cargalo al editar cada ítem o en la lista tipo tabla.', 'bad');
     const r = await Exporter.share(new File([r0.blob], name, { type: ch === 'pdf' ? 'application/pdf' : XLSX_MIME, lastModified: Date.now() }));
     if (r.status === 'shared' || r.status === 'cancelled') return;
@@ -14814,6 +14825,7 @@ Object.assign(A, {
   'ctx-ingreso'(el) { const id = el.dataset.id; Layer.closeAllThen(() => { Lock.free(); openQRControl(id, { modo: 'ingreso', lista: true }); }); },
   'ped-recibir'(el) { const id = el.dataset.id; Layer.closeAllThen(() => { Lock.free(); openQRControl(id, { modo: 'ingreso', lista: true }); }); },
   async informe() { Lock.free(); if (!(await Admin.pedir('Descargar el informe es una tarea del administrador.'))) return; Layer.closeAllThen(() => openInforme()); },
+  async marca() { Lock.free(); if (!(await Admin.pedir('El logo y el nombre de la empresa los carga el administrador.'))) return; Layer.closeAllThen(() => Marca.abrir()); },
   async valorizar() { Lock.free(); if (!(await Admin.pedir('Valorizar el almacén es una tarea del administrador.'))) return; Layer.closeAllThen(() => genValor()); },
   async export() { if (!Modo.admin() && !(await Admin.pedir('Exportar el Excel es una tarea del administrador.'))) return; await doExport(); },
   'pp-open'(el) { openPPDetail(el.dataset.id); },
@@ -15478,6 +15490,7 @@ const OPC = {
         row('addxl', ICON.plus, 'Agregar ítems desde Excel', 'Suma ítems de una tabla o combina la copia de otro teléfono', 'addxl', null, 'cargar articulos tabla'),
         row('informe', ICON.down, 'Informe mensual (PDF)', 'Índice navegable y una hoja por ítem con gráfico de 12 meses', 'informe', null, 'reporte pdf imprimir'),
         row('valorizar', ICON.dollar, 'Valorizar almacén', 'PDF de presentación y Excel tipo presupuesto, en US$ y AR$', 'valorizar', null, 'valor plata inventario precio'),
+        row('marca', ICON.building || ICON.folder, 'Logo y nombre de la empresa', ESC(Marca.resumen()), 'marca', null, 'logo empresa marca informe membrete caratula'),
         row('qrpdf', ICON.qr, 'Etiquetas QR (PDF A4)', '6, 12 o 24 por hoja con líneas de corte', 'qrpdf', null, 'imprimir etiqueta codigo'),
         row('undo', ICON.undo, 'Deshacer la última operación', S.tempInfo ? `Antes de: ${ESC(S.tempInfo.motivo)} (${U.fmtDateTime(S.tempInfo.creadoEn)})` : 'Todavía no hay nada para deshacer', 'undo-op', null, 'volver atras recuperar', { cls: S.tempInfo ? '' : 'dis' })] },
       pantalla, contar,
@@ -16940,7 +16953,7 @@ const Nube = {
    que falte (por ejemplo, después de combinar una copia en Excel o de un corte en medio de una escritura).
    ===================================================================== */
 const NubeOps = {
-  META: { metas: 'm', metasCustom: 'c', borrados: 'x', ppCfg: 'fc', ppCfgAt: 'fc', presupuesto: 'fc', objetivos: 'fc', rotCfg: 'fc', planConteo: 'fc', aprende: 'fa', docs: 'fa', admins: 'priv' },
+  META: { metas: 'm', metasCustom: 'c', borrados: 'x', ppCfg: 'fc', ppCfgAt: 'fc', presupuesto: 'fc', objetivos: 'fc', rotCfg: 'fc', planConteo: 'fc', marca: 'fc', aprende: 'fa', docs: 'fa', admins: 'priv' },
   prev: {}, n: 0, cuenta: { pendiente: 0, local: 0, rechazada: 0 }, todo: true, hash: {}, _hs: null, listo: false, /* todo: al abrir siempre se concilia una vez */
   ok() { return !!(DB.db && DB.db.objectStoreNames && DB.db.objectStoreNames.contains('syncops')); },
   activo() { return NubeOps.ok() && Nube.vinculado() && !(typeof NubeSync !== 'undefined' && NubeSync.aplicando); },
@@ -17040,7 +17053,7 @@ const NubeOps = {
     if (k === 'm') return (Metas.data && Metas.data.dias && Metas.data.dias[id]) || null;
     if (k === 'c') return CustomGoals.data || null;
     if (k === 'x') return Tomb.v[id] ? { id, at: Tomb.v[id] } : null;
-    if (k === 'fc') return { ppCfg: PPCfg.v, ppCfgAt: NubeOps._ppAt || '', presu: Presu.v, objetivos: Obj.l, rotCfg: Rot.cfg, plan: Plan.fijos };
+    if (k === 'fc') return Object.assign({ ppCfg: PPCfg.v, ppCfgAt: NubeOps._ppAt || '', presu: Presu.v, objetivos: Obj.l, rotCfg: Rot.cfg, plan: Plan.fijos }, Marca.hay() ? { marca: Marca.v } : {});
     if (k === 'fa') return { aprende: Aprende.d, docs: Docs.l };
     if (k === 'priv') return { admins: Admins.l };
     return null;
@@ -17306,6 +17319,7 @@ const NubeSync = {
     if (Array.isArray(c.objetivos) && Obj.combinar(c.objetivos)) { await Obj.guardar(); ch = true; }
     if (c.rotCfg && c.rotCfg.at && (!Rot.cfg || !Rot.cfg.at || c.rotCfg.at > Rot.cfg.at)) { const v = Rot.norm(c.rotCfg); v.at = c.rotCfg.at; await Meta.set('rotCfg', v); Rot.cfg = v; Rot._c.clear(); ch = true; }
     if (c.plan && Plan.combinar(c.plan)) { await Plan.save(true); ch = true; }
+    if (c.marca && await Marca.combinar(c.marca, true)) ch = true; /* 4.0.1 */
     if (c.aprende && Aprende.combinar(c.aprende)) { await Aprende.save(); ch = true; }
     if (c.docs && Docs.combinar(c.docs)) { await Docs.save(); ch = true; }
     return ch;
@@ -17628,7 +17642,7 @@ const NubeEsp = {
         if (modo === 'espacio') {
           await Importer.snapshotTemp('sumarse al espacio «' + Nube.v.wsNombre + '»');
           await Stamp.quiet(() => DB.tx(['grupos', 'items', 'historial', 'meta'], 'readwrite', t => { ['grupos', 'items', 'historial'].forEach(n => t.objectStore(n).clear()); t.objectStore('meta').put({ key: 'metas', value: { dias: {} } }); t.objectStore('meta').put({ key: 'metasCustom', value: { list: [], done: {} } }); t.objectStore('meta').put({ key: 'borrados', value: {} }); }));
-          Metas.data = { dias: {} }; CustomGoals.data = { list: [], done: {} }; Tomb.v = {}; await Repo.load(); await Analytics.load();
+          Metas.data = { dias: {} }; CustomGoals.data = { list: [], done: {} }; Tomb.v = {}; if (Marca.hay()) await Marca.guardar(null); await Repo.load(); await Analytics.load();
         }
         await Sync.combinar(cmp.m);
         for (const c of cmp.cfgs) await NubeSync.combinarCfg(c);
@@ -19924,7 +19938,7 @@ const Autoriza = {
 /* ---------- permisos: lo que es solo del administrador ---------- */
 const Permisos = {
   /* gestión de usuarios y espacios, y lo que borra o reemplaza el inventario entero */
-  ADMIN: new Set(['admin-key', 'usr-abrir', 'fabrica', 'clean', 'reset-stock', 'blank-ind', 'limp-abrir', 'limp-ok', 'limp-seguir',
+  ADMIN: new Set(['marca', 'admin-key', 'usr-abrir', 'fabrica', 'clean', 'reset-stock', 'blank-ind', 'limp-abrir', 'limp-ok', 'limp-seguir',
     'nube-admin', 'nube-admtab', 'nube-dev', 'nube-perm', 'nube-usr', 'nube-renombrar', 'nube-invitar', 'nube-inv-revocar', 'nube-inv-qr', 'nube-inv-link', 'nube-inv-copiar', 'nube-inv-copiarlink', 'nube-inv-compartir',
     'nube-cfg', 'nube-crear', 'nube-unir', 'nube-entrar', 'nube-espacios', 'nube-cambiar', 'nube-desvincular', 'nube-migrar', 'nube-copia', 'nube-escanear', 'nube-solo', 'nube-conectar', 'nube-local']),
   /* lo de supervisor para arriba (además de lo que ya pide el modo completo) */
@@ -22486,6 +22500,90 @@ const PPEvid = {
     return t;
   };
 })();
+
+/* =====================================================================
+   GSA 4.0.1 · LOGO Y NOMBRE DE LA EMPRESA, Y NOMBRE DE LOS INFORMES (como en GTT)
+   Meta 'marca' = { empresa, logo: { d, w, h }, at, inf, val, nAt }. Viaja con los ajustes del administrador (registro fc_), así que queda
+   igual en todos los teléfonos sin reglas nuevas en Firebase. «at» fecha el logo y la empresa; «nAt», los nombres: gana lo más nuevo de cada uno.
+   ===================================================================== */
+const Marca = {
+  TOPE: 90000, NOM: { inf: 'Informe de stock', val: 'Valorización del almacén' },
+  v: null, cero: () => ({ empresa: '', logo: null, at: '', inf: '', val: '', nAt: '' }),
+  norm(x) {
+    const o = Marca.cero(); if (!x || typeof x !== 'object') return o; const t = (s, n) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n);
+    o.empresa = t(x.empresa, 60); o.inf = t(x.inf, 90); o.val = t(x.val, 90); o.at = t(x.at, 40); o.nAt = t(x.nAt, 40); const g = x.logo;
+    if (g && typeof g.d === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(g.d) && g.d.length <= Marca.TOPE * 2 && g.w > 0 && g.h > 0) o.logo = { d: g.d, w: Math.round(g.w), h: Math.round(g.h) };
+    return o;
+  },
+  async load() { Marca.v = Marca.norm(await Meta.get('marca')); },
+  hay: () => !!(Marca.v && (Marca.v.at || Marca.v.nAt)),
+  async guardar(v, ajeno) { v = Marca.norm(v); if (ajeno && typeof NubeOps !== 'undefined' && NubeOps.prev) NubeOps.prev.marca = JSON.stringify(v); /* llegó de otro teléfono: no hay nada propio para subir */ await Meta.set('marca', v); Marca.v = v; },
+  /* nombre del informe: queda el último usado, en todos los teléfonos */
+  nombre: k => (Marca.v && Marca.v[k]) || Marca.NOM[k],
+  async usar(k, t) { t = String(t || '').replace(/\s+/g, ' ').trim().slice(0, 90) || Marca.NOM[k]; const g = t === Marca.NOM[k] ? '' : t; if ((Marca.v[k] || '') !== g) await Marca.guardar(Object.assign({}, Marca.v, { [k]: g, nAt: U.localISO() })); return t; },
+  async combinar(x, nube) {
+    if (!x || typeof x !== 'object') return false; const r = Marca.norm(x), v = Object.assign({}, Marca.v || Marca.cero()); let ch = false;
+    if (r.at && r.at > v.at) { v.empresa = r.empresa; v.logo = r.logo; v.at = r.at; ch = true; }
+    if (r.nAt && r.nAt > v.nAt) { v.inf = r.inf; v.val = r.val; v.nAt = r.nAt; ch = true; }
+    if (ch) await Marca.guardar(v, nube); return ch;
+  },
+  /* la imagen elegida: fondo blanco, hasta 640 px y liviana (viaja por la nube y va en cada informe) */
+  async leer(f) {
+    if (!f || (f.type && !/^image\//.test(f.type))) throw new UserError('Elegí una imagen (JPG o PNG).');
+    const url = URL.createObjectURL(f); try {
+      const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new UserError('No se pudo abrir esa imagen. Probá con un JPG o un PNG.')); i.src = url; }), W = im.naturalWidth || 600, H = im.naturalHeight || 300;
+      for (const [max, q] of [[640, 0.92], [640, 0.82], [480, 0.82], [360, 0.78], [240, 0.7]]) {
+        const k = Math.min(1, max / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k)); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
+        const d = c.toDataURL('image/jpeg', q); if (d.length <= Marca.TOPE) return { d, w: c.width, h: c.height };
+      }
+      throw new UserError('Esa imagen es demasiado pesada. Probá con otra.');
+    } finally { URL.revokeObjectURL(url); }
+  },
+  bytes: () => Uint8Array.from(atob(Marca.v.logo.d.split(',')[1]), c => c.charCodeAt(0)),
+  archivo(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 60).replace(/^_+|_+$/g, '') || 'Informe'; },
+  /* ---------- en los PDF ---------- */
+  pdf: d => (Marca.v.logo ? d.imagen({ bytes: Marca.bytes(), w: Marca.v.logo.w, h: Marca.v.logo.h }) : 0),
+  /* carátula: logo sobre placa blanca */
+  placa(d, lg, x, y) { if (!lg) return; const m = d.imgs[lg - 1], k = Math.min(168 / m.w, 74 / m.h), w = m.w * k, h = m.h * k; d.rect(x, y, w + 28, h + 24, { fill: '#FFFFFF', r: 12 }); d.img(lg, x + 14, y + 12, w, h); },
+  /* en cada hoja: arriba a la derecha. Devuelve hasta dónde puede llegar el texto de esa línea */
+  esquina(d, lg, xr) { if (!lg) return xr; const m = d.imgs[lg - 1], k = Math.min(92 / m.w, 29 / m.h), w = m.w * k, h = m.h * k; d.img(lg, xr - w, 13 + (29 - h) / 2, w, h); return xr - w - 12; },
+  pie: () => (Marca.v.empresa ? Marca.v.empresa + ' · GSA' : 'GSA · Gestión de Stock Asistida'),
+  /* ---------- en el Excel de la valorización: dibujo anclado arriba a la derecha ---------- */
+  xlsx(zip) {
+    const m = Marca.v.logo; if (!m) return; const k = Math.min(190 / m.w, 80 / m.h), E = 9525, cx = Math.round(m.w * k * E), cy = Math.round(m.h * k * E), R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    zip.file('xl/media/logo.jpeg', Marca.bytes());
+    zip.file('xl/worksheets/_rels/sheet1.xml.rels', `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/drawing" Target="../drawings/drawing1.xml"/></Relationships>`);
+    zip.file('xl/drawings/_rels/drawing1.xml.rels', `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/image" Target="../media/logo.jpeg"/></Relationships>`);
+    zip.file('xl/drawings/drawing1.xml', `${H}<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:oneCellAnchor><xdr:from><xdr:col>7</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>60000</xdr:rowOff></xdr:from><xdr:ext cx="${cx}" cy="${cy}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo" descr="Logo de la empresa"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip xmlns:r="${R}" r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`);
+  },
+  /* ---------- en la copia de seguridad (Excel): hoja INFORMES, con el logo en partes ---------- */
+  hoja() {
+    const v = Marca.v || Marca.cero(), r = []; if (Marca.hay()) { r.push(['empresa', v.empresa], ['fecha_logo_y_empresa', v.at], ['nombre_informe_mensual', v.inf], ['nombre_valorizacion', v.val], ['fecha_nombres', v.nAt]);
+      if (v.logo) { r.push(['logo_ancho', String(v.logo.w)], ['logo_alto', String(v.logo.h)]); for (let i = 0; i * 30000 < v.logo.d.length; i++) r.push(['logo_' + (i + 1), v.logo.d.slice(i * 30000, (i + 1) * 30000)]); } }
+    return { name: 'INFORMES', header: ['Dato', 'Contenido'], types: ['txt', 'txt'], widths: [24, 40], rows: r };
+  },
+  deHoja(by) {
+    if (!by.informes) return null; const c = {}; by.informes.rows.slice(1).forEach(r => { if (r && r[0] != null) c[U.hkey(r[0])] = r[1] == null ? '' : String(r[1]); });
+    let d = ''; for (let i = 1; c['logo ' + i]; i++) d += c['logo ' + i];
+    const v = Marca.norm({ empresa: c.empresa, at: c['fecha logo y empresa'], inf: c['nombre informe mensual'], val: c['nombre valorizacion'], nAt: c['fecha nombres'], logo: d ? { d, w: +c['logo ancho'], h: +c['logo alto'] } : null }); return v.at || v.nAt ? v : null;
+  },
+  /* ---------- pantallas ---------- */
+  campo: k => `<label class="fld">Nombre del informe<input name="nom" maxlength="90" autocomplete="off" value="${ESC(Marca.nombre(k))}"></label><p class="fn mknota">Va en la carátula y en cada hoja. Queda guardado para la próxima vez.</p>${Marca.v.logo ? '' : '<p class="bk warn">Falta el logo de la empresa: se carga en Opciones → Excel, copias e informes → Logo y nombre de la empresa.</p>'}`,
+  resumen: () => (Marca.v && (Marca.v.logo || Marca.v.empresa) ? [Marca.v.empresa || 'Sin nombre', Marca.v.logo ? 'logo cargado' : 'sin logo'].join(' · ') : 'Salen en los informes en PDF y en la valorización en Excel'),
+  abrir() {
+    let lg = Marca.v.logo;
+    const n = overlay(`<h3>Logo y nombre de la empresa</h3><p class="fn">Salen en la carátula y en cada hoja de los informes, desde cualquier teléfono.</p>
+      <form autocomplete="off"><div class="mkprev" data-prev></div><label class="btn outline block mkpick">${ICON.folder}<span data-pt></span><input type="file" accept="image/*" data-f hidden></label><button type="button" class="btn ghost block" data-q>Quitar el logo</button>
+      <label class="fld">Empresa<input name="e" maxlength="60" value="${ESC(Marca.v.empresa)}" placeholder="Ej.: Cagnoli S.A."></label>
+      <div class="btnrow"><button class="btn primary" type="submit">Guardar</button><button class="btn ghost" type="button" data-act="layer-close">Cancelar</button></div></form>`, 'center');
+    const q = s => n.querySelector(s), ver = () => { q('[data-prev]').innerHTML = lg ? `<img src="${lg.d}" alt="Logo de la empresa">` : '<span>Sin logo</span>'; q('[data-pt]').textContent = lg ? 'Cambiar el logo' : 'Elegir el logo'; q('[data-q]').hidden = !lg; };
+    q('[data-f]').addEventListener('change', async ev => { const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (!f) return; try { lg = await Marca.leer(f); ver(); } catch (e) { fail(e); } });
+    q('[data-q]').addEventListener('click', () => { lg = null; ver(); });
+    q('form').addEventListener('submit', async ev => { ev.preventDefault(); try { await Marca.guardar(Object.assign({}, Marca.v, { empresa: q('[name=e]').value, logo: lg, at: U.localISO() })); Layer.close(n._h); render(); Sfx.ok(); toast('Guardado: sale en los próximos informes'); } catch (e) { fail(e); } });
+    ver(); Layer.open(n);
+  }
+};
+Marca.v = Marca.cero();
 
 /* =====================================================================
    GSA 4.0 · CAMBIAR LA UNIDAD DE UN ÍTEM CON TODO SU HISTORIAL (kg → baldes de 20 L)
